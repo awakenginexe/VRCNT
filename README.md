@@ -44,6 +44,28 @@ for conversations where latency matters: speech should become readable
 translation quickly, without a slow cloud provider freezing the rest of the
 session.
 
+## Tutorial video
+
+<p align="center">
+  <strong>English</strong><br />
+  <a href="https://youtu.be/yQXK_tsoWOg">
+    <img src="https://img.youtube.com/vi/yQXK_tsoWOg/maxresdefault.jpg" alt="VRCNT tutorial (English)" width="720" />
+  </a><br />
+  <a href="https://youtu.be/yQXK_tsoWOg">
+    <img alt="Watch on YouTube" src="https://img.shields.io/badge/▶_Watch_on_YouTube-English-FF0000?style=for-the-badge&logo=youtube&logoColor=white&labelColor=08070B" />
+  </a>
+</p>
+
+<p align="center">
+  <strong>ภาษาไทย</strong><br />
+  <a href="https://youtu.be/PhLawsPc0qA">
+    <img src="https://img.youtube.com/vi/PhLawsPc0qA/maxresdefault.jpg" alt="VRCNT tutorial (ภาษาไทย)" width="720" />
+  </a><br />
+  <a href="https://youtu.be/PhLawsPc0qA">
+    <img alt="ดูบน YouTube" src="https://img.shields.io/badge/▶_ดูบน_YouTube-ภาษาไทย-FF0000?style=for-the-badge&logo=youtube&logoColor=white&labelColor=08070B" />
+  </a>
+</p>
+
 ## VRCNT 5.13.0 preview
 
 <p align="center">
