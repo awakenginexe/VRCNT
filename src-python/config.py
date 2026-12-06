@@ -37,6 +37,10 @@ try:
 except Exception:  # pragma: no cover - optional runtime
     transcription_lang = {}  # type: ignore
 
+from models.overlay.overlay_palette import (
+    OVERLAY_USER_COLOR_DEFAULTS,
+    derive_overlay_color_palette,
+)
 from models.transcription.transcription_language_policy import (
     normalize_language_profiles,
 )
@@ -497,7 +501,7 @@ OVERLAY_BACKGROUND_MODES = ("transparent_black", "solid_black")
 OVERLAY_STYLE_DEFAULTS = {
     "small": {
         "background_opacity": 71,
-        "border_enabled": True,
+        "border_enabled": False,
         "text_outline_enabled": False,
         "text_outline_width": 0,
         "canvas_width": 3940,
@@ -505,7 +509,7 @@ OVERLAY_STYLE_DEFAULTS = {
     },
     "large": {
         "background_opacity": 71,
-        "border_enabled": True,
+        "border_enabled": False,
         "text_outline_enabled": False,
         "text_outline_width": 0,
         "canvas_width": 1312,
@@ -604,22 +608,7 @@ APP_COLOR_PALETTE_DEFAULTS = {
     "translation": "#34D399",
 }
 
-OVERLAY_COLOR_PALETTE_DEFAULTS = {
-    "primary": "#00E5FF",
-    "secondary": "#67F3FF",
-    "background": "#000000",
-    "panel": "#0A1016",
-    "border": "#00E5FF",
-    "text": "#F4F7FA",
-    "textMuted": "#B0BAC6",
-    "sent": "#00E5FF",
-    "received": "#E680DC",
-    "translation": "#E680DC",
-    "success": "#5BE2B5",
-    "warning": "#F2B84B",
-    "error": "#FF7180",
-    "info": "#67E8F9",
-}
+OVERLAY_COLOR_PALETTE_DEFAULTS = derive_overlay_color_palette(OVERLAY_USER_COLOR_DEFAULTS)
 
 _HEX_COLOR_PATTERN = re.compile(r"^#?([0-9a-f]{3}|[0-9a-f]{6})$", re.IGNORECASE)
 
@@ -665,7 +654,8 @@ def _app_color_palette_validator(val, inst):
 
 
 def _overlay_color_palette_validator(val, inst):
-    return _normalize_color_palette(val, OVERLAY_COLOR_PALETTE_DEFAULTS)
+    source = val if isinstance(val, dict) else {}
+    return derive_overlay_color_palette({role: _normalize_color_hex(source.get(role)) for role in OVERLAY_USER_COLOR_DEFAULTS})
 
 def _main_window_geometry_validator(val, inst):
     if not isinstance(val, dict):

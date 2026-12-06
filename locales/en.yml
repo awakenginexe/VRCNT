@@ -392,12 +392,14 @@ main_page:
             sync_detail: "These colors are shared by the Desktop Overlay and both VR Overlay modes."
             contrast_warning: "This color may be difficult to read against the selected overlay background."
             groups:
+                overlay: "Overlay colors"
                 brand: "Brand and accents"
                 surfaces: "Surfaces and backgrounds"
                 content: "Text and controls"
                 messages: "Message directions"
                 status: "Status feedback"
             group_descriptions:
+                overlay: "Background, text, and the label colors for sent and received messages."
                 brand: "The primary visual identity of the overlay."
                 surfaces: "The transparent background and panel fill."
                 content: "Text, muted text, and borders."

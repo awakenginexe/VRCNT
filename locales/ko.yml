@@ -392,12 +392,14 @@ main_page:
             sync_detail: "이 색상은 데스크톱 오버레이와 두 VR 오버레이 모드에서 공유됩니다."
             contrast_warning: "선택한 오버레이 배경에서 읽기 어려울 수 있습니다."
             groups:
+                overlay: "오버레이 색상"
                 brand: "브랜드 및 강조 색상"
                 surfaces: "표면 및 배경"
                 content: "텍스트 및 컨트롤"
                 messages: "메시지 방향"
                 status: "상태 피드백"
             group_descriptions:
+                overlay: "배경, 텍스트, 보낸 메시지와 받은 메시지의 라벨 색상입니다."
                 brand: "오버레이의 기본 시각적 아이덴티티입니다."
                 surfaces: "투명한 배경과 패널 채우기입니다."
                 content: "텍스트, 약한 텍스트, 테두리입니다."

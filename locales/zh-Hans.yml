@@ -392,12 +392,14 @@ main_page:
             sync_detail: "这些颜色由桌面叠加层和两种 VR 叠加层模式共享。"
             contrast_warning: "此颜色在所选叠加层背景上可能难以阅读。"
             groups:
+                overlay: "叠加层颜色"
                 brand: "品牌和强调色"
                 surfaces: "表面和背景"
                 content: "文本和控件"
                 messages: "消息方向"
                 status: "状态反馈"
             group_descriptions:
+                overlay: "背景、文字，以及发送和接收消息的标签颜色。"
                 brand: "叠加层的主要视觉标识。"
                 surfaces: "透明背景和面板填充。"
                 content: "文本、弱化文本和边框。"

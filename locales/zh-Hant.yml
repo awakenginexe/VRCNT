@@ -392,12 +392,14 @@ main_page:
             sync_detail: "這些色彩由桌面覆蓋層與兩種 VR 覆蓋層模式共用。"
             contrast_warning: "此色彩在所選覆蓋層背景上可能難以閱讀。"
             groups:
+                overlay: "覆蓋層色彩"
                 brand: "品牌與強調色"
                 surfaces: "表面與背景"
                 content: "文字與控制項"
                 messages: "訊息方向"
                 status: "狀態回饋"
             group_descriptions:
+                overlay: "背景、文字，以及傳送和接收訊息的標籤色彩。"
                 brand: "覆蓋層的主要視覺識別。"
                 surfaces: "透明背景與面板填色。"
                 content: "文字、弱化文字與邊框。"

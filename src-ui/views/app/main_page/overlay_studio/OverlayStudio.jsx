@@ -9,6 +9,7 @@ import {
     DESKTOP_OVERLAY_MAX_MESSAGE_LOGS,
     DESKTOP_OVERLAY_SETTINGS_CHANNEL,
     DEFAULT_OVERLAY_COLOR_PALETTE,
+    deriveOverlayColorPalette,
     estimateDesktopOverlayFitHeight,
     getContrastRatio,
     getOverlayCssVariables,
@@ -51,6 +52,7 @@ const overlayRoleLabelKeys = {
 };
 
 const overlayGroupLabelKeys = {
+    overlay: "overlay",
     brand: "brand",
     surfaces: "surfaces",
     content: "content",
@@ -117,7 +119,7 @@ export const OverlayStudio = () => {
         ? currentIsEnabledOverlayLargeLog.data === true
         : currentIsEnabledOverlaySmallLog.data === true;
     const overlayPalette = useMemo(
-        () => normalizeColorPalette(currentOverlayColorPalette.data, DEFAULT_OVERLAY_COLOR_PALETTE),
+        () => deriveOverlayColorPalette(currentOverlayColorPalette.data),
         [currentOverlayColorPalette.data],
     );
     const overlayVariables = useMemo(

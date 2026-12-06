@@ -110,6 +110,23 @@ class OverlayImageStyleTests(unittest.TestCase):
             for call in rounded_rectangle.call_args_list
         ))
 
+    def test_matte_defaults_draw_no_border_and_small_corners(self):
+        import config as config_module
+        from models.overlay import overlay_image
+
+        for mode in ("small", "large"):
+            self.assertFalse(overlay_image.OVERLAY_STYLE_DEFAULTS[mode]["border_enabled"], mode)
+            self.assertFalse(config_module.OVERLAY_STYLE_DEFAULTS[mode]["border_enabled"], mode)
+
+        with patch.object(ImageDraw.ImageDraw, "rounded_rectangle", autospec=True) as rounded_rectangle:
+            self.renderer.createOverlayImageSmallLog("hello", "English", overlay_style={"canvas_width": 640, "canvas_height": 300})
+            self.renderer.createOverlayImageLargeLog("receive", "hello", "English", overlay_style={"canvas_width": 800, "canvas_height": 300})
+
+        radii = [call.kwargs.get("radius") for call in rounded_rectangle.call_args_list]
+        self.assertIn(28, radii)
+        self.assertIn(12, radii)
+        self.assertTrue(all(call.kwargs.get("outline") is None for call in rounded_rectangle.call_args_list))
+
 
 if __name__ == "__main__":
     unittest.main()
