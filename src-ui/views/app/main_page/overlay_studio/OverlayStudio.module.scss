@@ -443,53 +443,127 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    margin: 1rem 0;
+    margin: 1rem 0 0.6rem;
     padding: 1rem;
     border-radius: var(--lg_radius_card);
     // A grey stand-in for the VR world, so the black overlay panel is visible against it.
     background: #2E3440;
 }
 
+// The panel's width. A fixed canvas height can make the panel tall, so cap it at 28rem high.
+.vr_stage {
+    container-type: inline-size;
+    width: 100%;
+    max-width: calc(28rem * (var(--vr-aspect)));
+}
+
+// Sizes below are the canvas pixels overlay_image.py draws with, so the preview keeps
+// the headset's proportions: on a wider canvas the same text looks smaller.
 .vr_frame {
-    width: min(100%, 21rem);
-    display: grid;
-    gap: 0.5rem;
-    padding: 1.1rem;
+    --vr-unit: calc(100cqi / var(--vr-canvas-width));
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    aspect-ratio: var(--vr-aspect);
+    // A fixed height crops the text around its middle, as the rendered image does.
+    overflow: hidden;
     border: 0.1rem solid var(--vr-border);
-    border-radius: 0.7rem;
-    background: rgba(0, 0, 0, var(--vr-background-opacity));
-    box-shadow: none;
-    color: var(--dark_100_color);
+    border-radius: calc(var(--vr-unit) * 28);
+    background: color-mix(in srgb, var(--vr-background) calc(var(--vr-background-opacity) * 100%), transparent);
+    color: var(--vr-text);
+
+    &[data-mode="large"] {
+        border-radius: calc(var(--vr-unit) * 12);
+    }
 
     &[data-border-enabled="false"] {
         border-color: transparent;
-        box-shadow: none;
     }
 
     &[data-enabled="false"] {
         opacity: 0.52;
         filter: grayscale(0.6);
     }
+}
 
-    span,
-    small {
-        color: var(--vr-accent);
-        font-size: 0.9rem;
-        font-weight: 850;
-    }
+.vr_content {
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--vr-unit) * 26);
+    padding: calc(var(--vr-unit) * 36);
+    -webkit-text-stroke: calc(var(--vr-unit) * var(--vr-outline-width) * 2) var(--vr-border);
+    paint-order: stroke fill;
 
-    strong {
+    p {
+        margin: 0;
         overflow-wrap: anywhere;
-        font-size: calc(1rem * var(--vr-message-text-scale, 1));
-        line-height: 1.35;
-        text-shadow: var(--vr-text-outline, none);
+        line-height: 1.25;
     }
 
-    small {
-        color: var(--dark_400_color);
-        letter-spacing: 0;
-        text-transform: none;
+    .vr_frame[data-mode="small"] & {
+        gap: 0;
+        padding: calc(var(--vr-unit) * 50);
+        text-align: center;
     }
+}
+
+.vr_line {
+    font-size: calc(var(--vr-unit) * 92 * var(--vr-message-text-scale));
+}
+
+.vr_waiting {
+    color: var(--vr-text-muted);
+    text-align: center;
+    font-size: calc(var(--vr-unit) * 46 * var(--vr-message-text-scale));
+
+    .vr_frame[data-mode="small"] & {
+        font-size: calc(var(--vr-unit) * 92 * var(--vr-message-text-scale));
+    }
+}
+
+.vr_entry {
+    display: flex;
+    flex-direction: column;
+
+    header {
+        display: flex;
+        gap: calc(var(--vr-unit) * 16);
+        padding: calc(var(--vr-unit) * 18) calc(var(--vr-unit) * 36);
+        font-size: calc(var(--vr-unit) * 26);
+        color: var(--vr-received);
+    }
+
+    time {
+        color: var(--vr-text-muted);
+    }
+
+    &[data-direction="send"] {
+        text-align: right;
+
+        header {
+            justify-content: flex-end;
+            color: var(--vr-sent);
+        }
+    }
+}
+
+.vr_original {
+    padding: calc(var(--vr-unit) * 18);
+    color: var(--vr-text-muted);
+    font-size: calc(var(--vr-unit) * 26 * var(--vr-message-text-scale));
+}
+
+.vr_translation {
+    padding: calc(var(--vr-unit) * 36);
+    font-size: calc(var(--vr-unit) * 46 * var(--vr-message-text-scale));
+}
+
+.vr_caption {
+    margin: 0;
+    color: var(--dark_400_color);
+    font-size: 0.9rem;
+    text-align: center;
 }
 
 .vr_controls {

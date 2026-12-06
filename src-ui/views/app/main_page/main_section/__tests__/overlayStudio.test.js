@@ -80,11 +80,50 @@ test("VR preview draws the panel the way the headset does", () => {
     const styles = readSource("../../overlay_studio/OverlayStudio.module.scss");
     const frame = styles.match(/\.vr_frame\s*\{([\s\S]*?)\n\}/)?.[1] ?? "";
 
-    // Same alpha and border color as the rendered VR image, on a canvas light enough to see black.
-    assert.match(frame, /background:\s*rgba\(0, 0, 0, var\(--vr-background-opacity\)\)/);
+    // Same background color, alpha and border color as the rendered VR image,
+    // on a canvas light enough to see black.
+    assert.match(frame, /background:\s*color-mix\(in srgb, var\(--vr-background\) calc\(var\(--vr-background-opacity\) \* 100%\), transparent\)/);
     assert.match(frame, /border:\s*0\.1rem solid var\(--vr-border\)/);
     assert.match(studio, /"--vr-border": overlayPalette\.border/);
+    assert.match(studio, /"--vr-background": overlayPalette\.background/);
     assert.doesNotMatch(styles, /\.vr_canvas\s*\{[^}]*background:\s*#050409/);
+});
+
+test("VR preview shows the same messages and proportions as the headset", () => {
+    const studio = readSource("../../overlay_studio/OverlayStudio.jsx");
+    const styles = readSource("../../overlay_studio/OverlayStudio.module.scss");
+    const frame = styles.match(/\.vr_frame\s*\{([\s\S]*?)\n\}/)?.[1] ?? "";
+
+    // Multiple lines lists up to three messages, in the order the overlay uses.
+    assert.match(studio, /selectVrOverlayPreviewEntries\(/);
+    assert.match(studio, /mode: vrMode/);
+    assert.match(studio, /newestFirst: activeVrSettings\.log_order === "newest_first"/);
+    assert.match(studio, /receivedOnly: currentOverlayShowOnlyReceivedMessages\.data === true/);
+    assert.match(studio, /vrPreviewEntries\.map\(/);
+    assert.doesNotMatch(studio, /lastVisibleText/);
+
+    // Width and height change the panel: its shape follows the canvas, and text
+    // keeps its pixel size, so a wider canvas makes the text look smaller.
+    assert.match(studio, /\.\.\.createVrOverlayPreviewStyle\(activeVrSettings\)/);
+    assert.match(studio, /className=\{styles\.vr_stage\}[\s\S]*className=\{styles\.vr_frame\}/);
+    assert.match(frame, /aspect-ratio:\s*var\(--vr-aspect\)/);
+    assert.match(frame, /--vr-unit:\s*calc\(100cqi \/ var\(--vr-canvas-width\)\)/);
+    // The stage is the panel's width, so 100cqi inside the panel is one panel width.
+    assert.match(styles.match(/\.vr_stage\s*\{([\s\S]*?)\n\}/)?.[1] ?? "", /container-type:\s*inline-size/);
+});
+
+test("VR settings can go back to their defaults", () => {
+    const studio = readSource("../../overlay_studio/OverlayStudio.jsx");
+    const reset = studio.match(/const resetActiveVrSettings = \(\) => \{[\s\S]*?\n    \};/)?.[0] ?? "";
+    const settingsCard = studio.slice(
+        studio.indexOf("className={styles.vr_settings_card}"),
+        studio.indexOf("className={styles.overlay_colors_card}"),
+    );
+
+    assert.match(reset, /setOverlayLargeLogSettings\(ui_configs\.overlay_large_log_default_settings\)/);
+    assert.match(reset, /setOverlaySmallLogSettings\(ui_configs\.overlay_small_log_default_settings\)/);
+    assert.match(settingsCard, /onClick=\{resetActiveVrSettings\}/);
+    assert.match(settingsCard, /t\("config_page\.vr\.restore_default_settings"\)/);
 });
 
 test("Overlay Studio splits Desktop and VR into tabs with everyday controls first", () => {

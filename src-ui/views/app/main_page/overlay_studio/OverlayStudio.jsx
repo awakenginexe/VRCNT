@@ -5,6 +5,7 @@ import { ColorRoleEditor } from "@common_components";
 import {
     applyDesktopOverlayGeometry,
     createDesktopOverlayPayload,
+    createVrOverlayPreviewStyle,
     DESKTOP_OVERLAY_DEFAULT_SETTINGS,
     DESKTOP_OVERLAY_MAX_MESSAGE_LOGS,
     DESKTOP_OVERLAY_SETTINGS_CHANNEL,
@@ -18,6 +19,7 @@ import {
     OVERLAY_COLOR_ROLE_GROUPS,
     openDesktopOverlayWindow,
     readDesktopOverlaySettings,
+    selectVrOverlayPreviewEntries,
     sendDesktopOverlayControl,
     writeDesktopOverlaySettings,
 } from "@logics_common";
@@ -48,11 +50,10 @@ const vrSettingsFor = (mode, smallSettings, largeSettings) => (
     mode === "large" ? largeSettings : smallSettings
 );
 
-const lastVisibleText = (messageLogs, translationsOnly) => {
-    const lastLog = messageLogs.at?.(-1) ?? messageLogs[messageLogs.length - 1];
-    if (!lastLog) return "";
-    const translation = lastLog.messages?.translations?.find((item) => item?.message)?.message;
-    return translation || (translationsOnly ? "" : lastLog.messages?.original?.message) || "";
+const vrTrackerLabelKeys = {
+    HMD: "config_page.vr.hmd",
+    LeftHand: "config_page.vr.left_hand",
+    RightHand: "config_page.vr.right_hand",
 };
 
 export const OverlayStudio = () => {
@@ -154,10 +155,12 @@ export const OverlayStudio = () => {
         const intervalId = setInterval(sendSampleText, 1000);
         return () => clearInterval(intervalId);
     }, [isSampleTextEnabled]);
-    const vrPreviewText = lastVisibleText(
-        currentMessageLogs.data ?? [],
-        currentOverlayShowOnlyTranslatedMessages.data === true,
-    );
+    const vrPreviewEntries = selectVrOverlayPreviewEntries(currentMessageLogs.data, {
+        mode: vrMode,
+        translationsOnly: currentOverlayShowOnlyTranslatedMessages.data === true,
+        receivedOnly: currentOverlayShowOnlyReceivedMessages.data === true,
+        newestFirst: activeVrSettings.log_order === "newest_first",
+    });
 
     useEffect(() => {
         const applyIncomingSettings = (nextSettings) => setDesktopSettings(normalizeDesktopOverlaySettings(nextSettings));
@@ -260,6 +263,11 @@ export const OverlayStudio = () => {
         const nextSettings = { ...activeVrSettings, [key]: value };
         if (vrMode === "large") setOverlayLargeLogSettings(nextSettings);
         else setOverlaySmallLogSettings(nextSettings);
+    };
+
+    const resetActiveVrSettings = () => {
+        if (vrMode === "large") setOverlayLargeLogSettings(ui_configs.overlay_large_log_default_settings);
+        else setOverlaySmallLogSettings(ui_configs.overlay_small_log_default_settings);
     };
 
     const selectTarget = (nextTarget) => {
@@ -368,25 +376,63 @@ export const OverlayStudio = () => {
                                 <div
                                     className={styles.vr_canvas}
                                     style={{
-                                        "--vr-accent": overlayPalette.primary,
+                                        ...createVrOverlayPreviewStyle(activeVrSettings),
+                                        "--vr-background": overlayPalette.background,
+                                        "--vr-text": overlayPalette.text,
+                                        "--vr-text-muted": overlayPalette.textMuted,
+                                        "--vr-sent": overlayPalette.sent,
+                                        "--vr-received": overlayPalette.received,
                                         "--vr-border": overlayPalette.border,
                                         "--vr-background-opacity": activeVrSettings.background_opacity / 100,
                                         "--vr-message-text-scale": activeVrSettings.message_text_scale ?? 1,
-                                        "--vr-text-outline": activeVrSettings.text_outline_enabled
-                                            ? `0 0 ${activeVrSettings.text_outline_width}px #000`
-                                            : "none",
+                                        "--vr-outline-width": activeVrSettings.text_outline_enabled
+                                            ? activeVrSettings.text_outline_width
+                                            : 0,
                                     }}
                                 >
-                                    <div
-                                        className={styles.vr_frame}
-                                        data-enabled={activeVrEnabled}
-                                        data-border-enabled={activeVrSettings.border_enabled}
-                                    >
-                                        <span>{activeVrSettings.tracker ?? "HMD"}</span>
-                                        <strong>{vrPreviewText || t("main_page.desktop_overlay.waiting")}</strong>
-                                        <small>{t("main_page.overlay_studio.vr_scale", { scale: Math.round((activeVrSettings.ui_scaling ?? 1) * 100) })}</small>
+                                    <div className={styles.vr_stage}>
+                                        <div
+                                            className={styles.vr_frame}
+                                            data-mode={vrMode}
+                                            data-enabled={activeVrEnabled}
+                                            data-border-enabled={activeVrSettings.border_enabled}
+                                        >
+                                            <div className={styles.vr_content}>
+                                                {vrPreviewEntries.length === 0 && (
+                                                    <p className={styles.vr_waiting}>{t("main_page.desktop_overlay.waiting")}</p>
+                                                )}
+                                                {vrPreviewEntries.map((entry) => (vrMode === "large" ? (
+                                                    <article key={entry.id} className={styles.vr_entry} data-direction={entry.direction}>
+                                                        {/* The headset draws these two labels in English too. */}
+                                                        <header>
+                                                            <time>{entry.time}</time>
+                                                            <span>{entry.direction === "send" ? "Send" : "Receive"}</span>
+                                                        </header>
+                                                        {entry.translations.length > 0 ? (
+                                                            <>
+                                                                {entry.original && <p className={styles.vr_original}>{entry.original}</p>}
+                                                                {entry.translations.map((text, index) => (
+                                                                    <p key={index} className={styles.vr_translation}>{text}</p>
+                                                                ))}
+                                                            </>
+                                                        ) : (
+                                                            <p className={styles.vr_translation}>{entry.original}</p>
+                                                        )}
+                                                    </article>
+                                                ) : (
+                                                    [entry.original, ...entry.translations].filter(Boolean).map((text, index) => (
+                                                        <p key={`${entry.id}-${index}`} className={styles.vr_line}>{text}</p>
+                                                    ))
+                                                )))}
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
+                                <p className={styles.vr_caption}>
+                                    {t(vrTrackerLabelKeys[activeVrSettings.tracker] ?? vrTrackerLabelKeys.HMD)}
+                                    {" · "}
+                                    {t("main_page.overlay_studio.vr_scale", { scale: Math.round((activeVrSettings.ui_scaling ?? 1) * 100) })}
+                                </p>
                             </section>
                         )}
                     </div>
@@ -468,7 +514,12 @@ export const OverlayStudio = () => {
                             </section>
                         ) : (
                             <section className={styles.vr_settings_card} aria-labelledby="vr-settings-heading">
-                                <h2 id="vr-settings-heading">{t("main_page.overlay_studio.vr_settings")}</h2>
+                                <header className={styles.card_header}>
+                                    <h2 id="vr-settings-heading">{t("main_page.overlay_studio.vr_settings")}</h2>
+                                    <button type="button" className={styles.secondary_button} onClick={resetActiveVrSettings}>
+                                        {t("config_page.vr.restore_default_settings")}
+                                    </button>
+                                </header>
                                 <div className={styles.vr_controls} id="vr-overlay-controls" role="tabpanel">
                                     <RangeControl
                                         label={t("main_page.overlay_studio.opacity")}
