@@ -13,13 +13,13 @@
 </p>
 
 <p align="center">
-  <a data-virustotal-file="VRCNT.Setup.exe" href="https://www.virustotal.com/gui/file/51c60415389622a5c5ab509af94f43b29776473a805a614f3dd1bcb2ba8e9e8a">
+  <a data-virustotal-file="VRCNT.Setup.exe" href="https://www.virustotal.com/gui/file/cc5bb50984206c8d5882c493094952ea547a87f7d182e061bd1de5cd37601427">
     <img alt="VirusTotal scan for VRCNT.Setup.exe" src="VirusTotal-Setup.svg" />
   </a>
-  <a data-virustotal-file="VRCNT.exe" href="https://www.virustotal.com/gui/file/9692129961f7bb4700dc918812bbc040abf41ad153fcc009e215f7264c815c6a">
+  <a data-virustotal-file="VRCNT.exe" href="https://www.virustotal.com/gui/file/944b13fa6f4bd0a77b19d3017ca513c1843b0cc180a8b3ea7a615d78e9d999b9">
     <img alt="VirusTotal における VRCNT.exe のスキャン結果" src="VirusTotal-VRCNT.svg" />
   </a>
-  <a data-virustotal-file="VRCNT-backend.exe" href="https://www.virustotal.com/gui/file/e86cf2c2a03521a25e2c8039e05afed8709bff48d4fede621d00bd513b77141e">
+  <a data-virustotal-file="VRCNT-backend.exe" href="https://www.virustotal.com/gui/file/2d78f73450fbd37dc12b2823b160a3abce559cbfe0bb48ab75c6c4ed495e00cc">
     <img alt="VirusTotal における VRCNT-backend.exe のスキャン結果" src="VirusTotal-backend.svg" />
   </a>
 </p>
