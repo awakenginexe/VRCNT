@@ -37,4 +37,3 @@ export * from "./fontPackDownloads.js";
 export * from "./managedFontRuntime.js";
 export * from "./fontPackManagement.js";
 export * from "./translationModelPolicy.js";
-export * from "./useCustomBackground.js";

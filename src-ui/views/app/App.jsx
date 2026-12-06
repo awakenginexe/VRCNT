@@ -20,7 +20,6 @@ import {
     CornerRadiusController,
     PerformanceModeController,
     ColorThemeController,
-    BackgroundWallpaperController,
 } from "./_app_controllers";
 
 import styles from "./App.module.scss";
@@ -42,7 +41,6 @@ import {
 
 import {
     useBlockingOperation,
-    useCustomBackground,
     isColorResetMigrationRequired as shouldRequireColorResetMigration,
     useInitStatus,
     useIsBackendReady,
@@ -60,11 +58,22 @@ import {
     beginQuickWakeUpRestore,
     resetQuickWakeUpRestore,
 } from "@logics_common/quickWakeUpState.js";
+// Removed features left data behind in localStorage (a custom wallpaper can be megabytes); drop it once at startup.
+const RETIRED_STORAGE_KEYS = ["vrcnt_wallpaper_custom_v1"];
+const clearRetiredStorage = () => {
+    try {
+        RETIRED_STORAGE_KEYS.forEach((key) => window.localStorage?.removeItem(key));
+    } catch {
+        // Storage can be unavailable; there is nothing to clean then.
+    }
+};
+
 
 export const App = () => {
     const { i18n } = useI18n();
     const isTauri = isTauriRuntime();
-    const { bgImage, blur, dim } = useCustomBackground();
+
+    useEffect(clearRetiredStorage, []);
 
     return (
         <div className={styles.container}>
@@ -74,21 +83,6 @@ export const App = () => {
                     <feDisplacementMap in="SourceGraphic" in2="noise" scale="18" xChannelSelector="R" yChannelSelector="G" />
                 </filter>
             </svg>
-            <div
-                className={styles.background_layer}
-                style={{
-                    backgroundImage: `url("${bgImage}")`,
-                    filter: `blur(${blur}px)`,
-                }}
-                aria-hidden="true"
-            />
-            <div
-                className={styles.background_overlay}
-                style={{
-                    backgroundColor: `rgba(6, 8, 16, ${dim / 100})`,
-                }}
-                aria-hidden="true"
-            />
             <AppErrorBoundary >
                 <KeyEventController />
                 {isTauri && <RuntimeSwitchReceiptController />}
@@ -104,7 +98,6 @@ export const App = () => {
                 <CornerRadiusController />
                 <PerformanceModeController />
                 <ColorThemeController />
-                <BackgroundWallpaperController />
                 <DesktopOverlayBridge />
                 <Contents key={i18n.language} />
 
