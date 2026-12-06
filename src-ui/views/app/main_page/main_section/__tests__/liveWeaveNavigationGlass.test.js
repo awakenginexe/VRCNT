@@ -25,9 +25,7 @@ test("nav strip is the flat black canvas with a hairline", () => {
     assert.match(block, /border-bottom:\s*0\.1rem solid var\(--palette_border_color\)/);
 });
 
-test("tabs are text-only and readable", () => {
-    assert.doesNotMatch(nav, /navigation_icon/);
-    assert.doesNotMatch(styles, /navigation_icon/);
+test("tabs are readable", () => {
     const block = rule(".navigation_item");
     assert.ok(remValue(block, "font-size") >= 1);
     assert.match(block, /border-radius:\s*0/);

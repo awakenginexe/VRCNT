@@ -36,6 +36,38 @@ test("the approved shell exposes every top-level destination through one route a
     assert.doesNotMatch(navigation, /item\.id === "setup"/);
 });
 
+test("every top-level tab shows its own line icon before the label", () => {
+    const navigation = read(
+        "src-ui", "views", "app", "main_page", "main_section",
+        "live_weave_navigation", "LiveWeaveNavigation.jsx",
+    );
+    const start = navigation.indexOf("const NAVIGATION_ITEMS = [");
+    const items = [...navigation.slice(start, navigation.indexOf("];", start)).matchAll(/\{ id: "([a-z_]+)"[^}]*\}/g)];
+    assert.equal(items.length, 7);
+
+    const icons = new Map([...navigation.matchAll(/import (\w+) from "@images\/(nav_[a-z_]+\.svg)\?react";/g)]
+        .map(([, name, file]) => [name, file]));
+    const used = items.map(([entry, id]) => {
+        const icon = entry.match(/Icon: (\w+)/)?.[1];
+        assert.ok(icons.has(icon), `${id} has a nav icon`);
+        return icon;
+    });
+    assert.equal(new Set(used).size, 7, "each tab has a different icon");
+
+    for (const file of icons.values()) {
+        const svg = read("src-ui", "views", "assets", file);
+        assert.match(svg, /fill="none"/, file);
+        assert.match(svg, /stroke="currentColor"/, file);
+    }
+    assert.match(navigation, /<item\.Icon className=\{styles\.navigation_icon\} aria-hidden="true" \/>\s*\{t\(item\.labelKey\)\}/);
+    const styles = read(
+        "src-ui", "views", "app", "main_page", "main_section",
+        "live_weave_navigation", "LiveWeaveNavigation.module.scss",
+    );
+    // The app's global svg fill would otherwise paint the line icons solid.
+    assert.match(styles, /\n\.navigation_icon \{[^}]*fill: none;/);
+});
+
 test("runtime state starts without prototype telemetry, languages, or conversation messages", () => {
     const store = read("src-ui", "logics", "store.js");
 

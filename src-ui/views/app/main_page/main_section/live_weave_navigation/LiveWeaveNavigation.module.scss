@@ -136,7 +136,20 @@
     &[data-active="true"] {
         color: var(--dark_100_color);
         border-bottom-color: var(--accent_color);
+
+        .navigation_icon {
+            color: var(--accent_color);
+        }
     }
+}
+
+// Line icons: the app's global svg fill would paint them solid.
+.navigation_icon {
+    flex: none;
+    width: 1.15rem;
+    height: 1.15rem;
+    fill: none;
+    stroke: currentColor;
 }
 
 .update_button {

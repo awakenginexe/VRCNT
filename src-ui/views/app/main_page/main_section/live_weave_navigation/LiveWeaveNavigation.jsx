@@ -20,16 +20,23 @@ import { DesktopOverlayButton } from "../../sidebar_section/desktop_overlay_butt
 import logoBadge from "@images/vrcnt_logo_badge.png";
 import MicSvg from "@images/mic.svg?react";
 import HeadphonesSvg from "@images/headphones.svg?react";
+import NavLiveSvg from "@images/nav_live.svg?react";
+import NavSpeechRecognitionSvg from "@images/nav_speech_recognition.svg?react";
+import NavTranslatorSvg from "@images/nav_translator.svg?react";
+import NavOverlaySvg from "@images/nav_overlay.svg?react";
+import NavOscSvg from "@images/nav_osc.svg?react";
+import NavCustomizeSvg from "@images/nav_customize.svg?react";
+import NavSettingsSvg from "@images/nav_settings.svg?react";
 import styles from "./LiveWeaveNavigation.module.scss";
 
 const NAVIGATION_ITEMS = [
-    { id: "live", labelKey: "main_page.live_weave.navigation.live" },
-    { id: "models", labelKey: "main_page.live_weave.navigation.models", configTab: "model_and_provider" },
-    { id: "translation_models", labelKey: "main_page.live_weave.navigation.translation_models" },
-    { id: "overlay", labelKey: "main_page.live_weave.navigation.overlay", configTab: "vr" },
-    { id: "osc", labelKey: "main_page.live_weave.navigation.osc" },
-    { id: "customize", labelKey: "main_page.live_weave.navigation.customize" },
-    { id: "settings", labelKey: "main_page.live_weave.navigation.settings", configTab: "appearance" },
+    { id: "live", labelKey: "main_page.live_weave.navigation.live", Icon: NavLiveSvg },
+    { id: "models", labelKey: "main_page.live_weave.navigation.models", configTab: "model_and_provider", Icon: NavSpeechRecognitionSvg },
+    { id: "translation_models", labelKey: "main_page.live_weave.navigation.translation_models", Icon: NavTranslatorSvg },
+    { id: "overlay", labelKey: "main_page.live_weave.navigation.overlay", configTab: "vr", Icon: NavOverlaySvg },
+    { id: "osc", labelKey: "main_page.live_weave.navigation.osc", Icon: NavOscSvg },
+    { id: "customize", labelKey: "main_page.live_weave.navigation.customize", Icon: NavCustomizeSvg },
+    { id: "settings", labelKey: "main_page.live_weave.navigation.settings", configTab: "appearance", Icon: NavSettingsSvg },
 ];
 
 export const LiveWeaveNavigation = () => {
@@ -147,6 +154,7 @@ export const LiveWeaveNavigation = () => {
                             aria-disabled={!canManualNavigate}
                             onClick={() => openItem(item)}
                         >
+                            <item.Icon className={styles.navigation_icon} aria-hidden="true" />
                             {t(item.labelKey)}
                         </button>
                     );
