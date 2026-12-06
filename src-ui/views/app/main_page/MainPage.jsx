@@ -1,6 +1,7 @@
 import clsx from "clsx";
-import { useSyncExternalStore } from "react";
+import { useState, useSyncExternalStore } from "react";
 import styles from "./MainPage.module.scss";
+import { pageKeyFor, slideDirection } from "./pageSlide.js";
 import { MainSection } from "./main_section/MainSection";
 import { GuidedSetup } from "./guided_setup/GuidedSetup";
 import { ModelsHub } from "./models/ModelsHub";
@@ -25,6 +26,14 @@ export const MainPage = () => {
         getOnboardingTourSnapshot,
     );
     const isProductTourActive = onboardingSnapshot.active && onboardingSnapshot.phase === "tour";
+    const route = currentExperienceRoute.data;
+    const [shownRoute, setShownRoute] = useState(route);
+    const [slide, setSlide] = useState(null);
+    if (route !== shownRoute) {
+        // Only a change of page animates; Settings opening over Live keeps Live still.
+        setSlide(pageKeyFor(route) === pageKeyFor(shownRoute) ? slide : slideDirection(shownRoute, route));
+        setShownRoute(route);
+    }
 
     return (
         <div className={clsx(styles.page, styles.main_page, {
@@ -36,12 +45,14 @@ export const MainPage = () => {
                 inert={isProductTourActive ? "" : undefined}
                 aria-hidden={isProductTourActive || undefined}
             >
-                {currentExperienceRoute.data === "setup" ? <GuidedSetup /> :
-                    currentExperienceRoute.data === "engines" || currentExperienceRoute.data === "models" ? <ModelsHub /> :
-                                currentExperienceRoute.data === "translation_models" ? <TranslationModelsHub /> :
-                                    currentExperienceRoute.data === "overlay" ? <OverlayStudio /> :
-                                        currentExperienceRoute.data === "osc" ? <OscStudio /> :
-                                            currentExperienceRoute.data === "customize" ? <ColorCustomization /> : <MainSection />}
+                <div key={pageKeyFor(route)} className={styles.route_view} data-slide={slide ?? undefined}>
+                    {currentExperienceRoute.data === "setup" ? <GuidedSetup /> :
+                        currentExperienceRoute.data === "engines" || currentExperienceRoute.data === "models" ? <ModelsHub /> :
+                            currentExperienceRoute.data === "translation_models" ? <TranslationModelsHub /> :
+                                currentExperienceRoute.data === "overlay" ? <OverlayStudio /> :
+                                    currentExperienceRoute.data === "osc" ? <OscStudio /> :
+                                        currentExperienceRoute.data === "customize" ? <ColorCustomization /> : <MainSection />}
+                </div>
             </div>
             <OnboardingTour />
         </div>
