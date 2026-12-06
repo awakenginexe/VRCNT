@@ -75,6 +75,78 @@ test("keeps independent preview and settings stacks", () => {
     assert.match(styles, /@media \(max-width: 64rem\)[\s\S]*\.studio_grid\s*\{[\s\S]*grid-template-columns:\s*1fr/);
 });
 
+test("VR preview draws the panel the way the headset does", () => {
+    const studio = readSource("../../overlay_studio/OverlayStudio.jsx");
+    const styles = readSource("../../overlay_studio/OverlayStudio.module.scss");
+    const frame = styles.match(/\.vr_frame\s*\{([\s\S]*?)\n\}/)?.[1] ?? "";
+
+    // Same alpha and border color as the rendered VR image, on a canvas light enough to see black.
+    assert.match(frame, /background:\s*rgba\(0, 0, 0, var\(--vr-background-opacity\)\)/);
+    assert.match(frame, /border:\s*0\.1rem solid var\(--vr-border\)/);
+    assert.match(studio, /"--vr-border": overlayPalette\.border/);
+    assert.doesNotMatch(styles, /\.vr_canvas\s*\{[^}]*background:\s*#050409/);
+});
+
+test("Overlay Studio splits Desktop and VR into tabs with everyday controls first", () => {
+    const studio = readSource("../../overlay_studio/OverlayStudio.jsx");
+    const styles = readSource("../../overlay_studio/OverlayStudio.module.scss");
+    const slice = (from, to) => {
+        const start = studio.indexOf(`className={styles.${from}}`);
+        const end = studio.indexOf(`className={styles.${to}}`, start);
+        assert.ok(start >= 0 && end > start, `${from} should come before ${to}`);
+        return studio.slice(start, end);
+    };
+    const split = (card) => {
+        const index = card.indexOf("<details");
+        assert.ok(index > 0, "settings card should end with a More options section");
+        return [card.slice(0, index), card.slice(index)];
+    };
+
+    // One tab list picks which overlay the page is about; Desktop opens first.
+    assert.match(studio, /className=\{styles\.target_tabs\}\s+role="tablist"/);
+    assert.match(studio, /\["desktop", t\("main_page\.overlay_studio\.tab_desktop"\)\]/);
+    assert.match(studio, /\["vr", t\("main_page\.overlay_studio\.tab_vr"\)\]/);
+    assert.match(studio, /useState\("desktop"\)/);
+    assert.match(styles, /\.target_tabs\s*\{/);
+
+    // The preview cards carry the main actions: open/fit for Desktop, on/off and mode for VR.
+    assert.match(slice("desktop_card", "vr_card"), /onClick=\{openDesktopOverlay\}/);
+    assert.doesNotMatch(slice("hero", "target_tabs"), /openDesktopOverlay/);
+    const vrCard = slice("vr_card", "control_grid");
+    assert.match(vrCard, /toggleActiveVrOverlay/);
+    assert.match(vrCard, /className=\{styles\.mode_tabs\}/);
+
+    // Rare settings wait in a closed More options section.
+    assert.doesNotMatch(studio, /<details[^>]*\sopen/);
+    assert.match(studio, /<summary>\{t\("main_page\.overlay_studio\.more_options"\)\}<\/summary>/);
+
+    const [desktopEveryday, desktopMore] = split(slice("geometry_card", "vr_settings_card"));
+    for (const setting of [/geometry\.width/, /geometry\.autoHeight/, /desktopSettings\.opacity/, /messageTextScale/]) {
+        assert.match(desktopEveryday, setting);
+    }
+    assert.doesNotMatch(desktopEveryday, /overlay_studio\.max_height/);
+    assert.match(desktopMore, /overlay_studio\.max_height/);
+
+    const [vrEveryday, vrMore] = split(slice("vr_settings_card", "overlay_colors_card"));
+    for (const setting of [/"background_opacity"/, /"message_text_scale"/, /toggleOverlayShowOnlyTranslatedMessages/, /toggleOverlayShowOnlyReceivedMessages/]) {
+        assert.match(vrEveryday, setting);
+    }
+    // Both tabs call the background slider the same thing.
+    assert.match(vrEveryday, /t\("main_page\.overlay_studio\.opacity"\)/);
+    assert.doesNotMatch(studio, /background_transparency/);
+    for (const setting of [/"canvas_width"/, /"canvas_height"/, /"tracker"/, /"x_pos"/, /"border_enabled"/, /"text_outline_enabled"/, /sample_text_panel/]) {
+        assert.doesNotMatch(vrEveryday, setting);
+        assert.match(vrMore, setting);
+    }
+
+    for (const locale of ["en", "ja", "ko", "th", "zh-Hans", "zh-Hant"]) {
+        const source = readSource(`../../../../../../locales/${locale}.yml`);
+        for (const key of ["target_tabs", "tab_desktop", "tab_vr", "more_options", "desktop_settings", "vr_settings"]) {
+            assert.match(source, new RegExp(`\\s${key}:`), `${locale} is missing ${key}`);
+        }
+    }
+});
+
 test("overlay message text size is localized and independent from overall overlay scale", () => {
     const studio = readSource("../../overlay_studio/OverlayStudio.jsx");
     const vrSettings = readSource("../../../config_page/setting_section/setting_box/vr/Vr.jsx");
