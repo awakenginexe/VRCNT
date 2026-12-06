@@ -89,20 +89,16 @@
     width: fit-content;
     max-width: 92%;
     padding: 0.65rem 0.75rem;
-    border: 0.1rem solid rgba(var(--overlay_border_color_rgb), 0.22);
+    border: 0.1rem solid var(--overlay_border_color);
     border-radius: 0.7rem;
-    background: rgba(255, 255, 255, 0.045);
+    background: var(--overlay_panel_color);
 
     &.sent {
         align-self: flex-end;
-        border-color: rgba(var(--overlay_sent_color_rgb), 0.42);
-        background: color-mix(in srgb, var(--overlay_sent_color) 10%, var(--overlay_panel_color));
     }
 
     &.received {
         align-self: flex-start;
-        border-color: rgba(var(--overlay_received_color_rgb), 0.3);
-        background: color-mix(in srgb, var(--overlay_received_color) 7%, var(--overlay_panel_color));
     }
 }
 
@@ -125,18 +121,6 @@
 }
 
 .message_card.translation .message_meta {
-    color: var(--overlay_translation_color);
-}
-
-.message_card.sent .translated_message {
-    color: var(--overlay_sent_color);
-}
-
-.message_card.received .translated_message {
-    color: var(--overlay_received_color);
-}
-
-.message_card.translation .translated_message {
     color: var(--overlay_translation_color);
 }
 

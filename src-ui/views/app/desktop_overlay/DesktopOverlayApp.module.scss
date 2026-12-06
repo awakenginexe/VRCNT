@@ -152,20 +152,16 @@
     width: fit-content;
     max-width: min(86%, 58rem);
     padding: 0.9rem 1rem;
-    border: 0.1rem solid rgba(var(--overlay_border_color_rgb), 0.28);
+    border: 0.1rem solid var(--overlay_border_color);
     border-radius: var(--lg_radius_card);
     background: var(--overlay_panel_color);
 
     &.sent {
         margin-left: auto;
-        border-color: rgba(var(--overlay_sent_color_rgb), 0.42);
-        background: color-mix(in srgb, var(--overlay_sent_color) 10%, var(--overlay_panel_color));
     }
 
     &.received {
         margin-right: auto;
-        border-color: rgba(var(--overlay_received_color_rgb), 0.28);
-        background: color-mix(in srgb, var(--overlay_received_color) 7%, var(--overlay_panel_color));
     }
 }
 
@@ -188,18 +184,6 @@
 }
 
 .message_card.translation .message_meta {
-    color: var(--overlay_translation_color);
-}
-
-.message_card.sent .translated_message {
-    color: var(--overlay_sent_color);
-}
-
-.message_card.received .translated_message {
-    color: var(--overlay_received_color);
-}
-
-.message_card.translation .translated_message {
     color: var(--overlay_translation_color);
 }
 
@@ -331,7 +315,7 @@
 
     &::after {
         transform: translateX(1.9rem);
-        background: var(--accent_gradient);
+        background: var(--overlay_primary_color);
         box-shadow: none;
     }
 }
