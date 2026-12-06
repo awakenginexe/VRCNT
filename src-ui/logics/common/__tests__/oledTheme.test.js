@@ -125,6 +125,30 @@ test("My language uses the translation color and message labels use speak and li
     assert.doesNotMatch(category, /uppercase/);
 });
 
+const blockAt = (source, opener, closer = "\n}") => {
+    const start = source.indexOf(opener);
+    assert.notEqual(start, -1, opener);
+    return source.slice(start, source.indexOf(closer, start));
+};
+const roleOutline = /border:\s*0\.1rem solid color-mix\(in srgb, var\(--role\)/;
+
+test("language chips are outlined in their service color", () => {
+    assert.match(blockAt(cardStyles, ".language_chip {"), roleOutline);
+    const railChip = blockAt(blockAt(cardStyles, ".role_card.variant_live_rail {"), ".language_chip {", "\n    }");
+    assert.match(railChip, roleOutline);
+    assert.doesNotMatch(railChip, /border(-color)?:\s*rgba\(/);
+});
+
+test("My language is outlined in the translation color and greys out while Translation is off", () => {
+    const selectorDir = "src-ui/views/app/main_page/sidebar_section/language_settings/language_selector_open_button";
+    const myLanguage = blockAt(readSource(`${selectorDir}/LanguageSelectorOpenButton.module.scss`), '&[data-selector-key="your_translation_language"] {', "\n    }");
+    assert.match(myLanguage, /&\[data-inactive\]\s*\{\s*--role:\s*var\(--palette_text_subtle_color\)/);
+    assert.match(blockAt(myLanguage, ".dropdown_menu_container {", "\n        }"), roleOutline);
+    assert.match(readSource(`${selectorDir}/LanguageSelectorOpenButton.jsx`), /data-inactive=\{is_turned_on === false \? "" : undefined\}/);
+    const rail = readSource("src-ui/views/app/main_page/main_section/live_control_rail/LiveControlRail.jsx");
+    assert.match(rail, /is_turned_on=\{currentTranslationStatus\.data\}\s*selector_key="your_translation_language"/);
+});
+
 const engineLabelPath = "src-ui/views/app/main_page/sidebar_section/language_settings/transcription_engine_label/TranscriptionEngineLabel.module.scss";
 const engineLabelUsesRoles = (source) => /\.live_role_card\[data-group="speaking"\]\s*\{\s*--role:\s*var\(--role_speak_color\)/.test(source)
     && /\.live_role_card\[data-group="target"\]\s*\{\s*--role:\s*var\(--role_listen_color\)/.test(source)

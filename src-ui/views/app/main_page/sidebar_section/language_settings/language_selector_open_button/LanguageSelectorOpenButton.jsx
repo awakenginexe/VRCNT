@@ -95,7 +95,11 @@ export const LanguageSelectorOpenButton = ({
     const country_text = displayEntry?.country ?? t("main_page.language_panels.loading");
 
     return (
-        <div data-selector-key={selector_key} className={clsx(styles.container, styles[`variant_${variant}`])}>
+        <div
+            data-selector-key={selector_key}
+            data-inactive={is_turned_on === false ? "" : undefined}
+            className={clsx(styles.container, styles[`variant_${variant}`])}
+        >
             {show_title && (
                 <div className={styles.title_container}>
                     <TurnedOnSvgComponent className={category_class_names} />

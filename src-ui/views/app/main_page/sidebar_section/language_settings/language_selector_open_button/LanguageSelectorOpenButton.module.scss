@@ -179,6 +179,8 @@
     &[data-selector-key="your_translation_language"] {
         --role: var(--role_translate_color);
 
+        &[data-inactive] { --role: var(--palette_text_subtle_color); }
+
         .category_svg,
         .title,
         .selected_language,
@@ -187,12 +189,12 @@
         }
 
         .dropdown_menu_container {
-            border: 0.1rem solid var(--palette_border_color);
+            border: 0.1rem solid color-mix(in srgb, var(--role) 55%, transparent);
             background: var(--surface_2_color);
-            border-radius: var(--lg_radius_pill);
+            border-radius: var(--lg_radius_card);
 
             &:hover {
-                border-color: color-mix(in srgb, var(--role) 50%, transparent);
+                border-color: color-mix(in srgb, var(--role) 85%, transparent);
                 background: var(--surface_3_color);
             }
         }

@@ -80,13 +80,14 @@
     min-width: 0;
     min-height: 4.6rem;
     overflow: hidden;
-    border: 0.1rem solid rgba(var(--accent_color_rgb), 0.14);
+    // The outline names the service the language belongs to.
+    border: 0.1rem solid color-mix(in srgb, var(--role) 55%, transparent);
     border-radius: var(--lg_radius_card);
     background: var(--surface_2_color);
 
     &.state_paused,
     &.state_outgoing-only {
-        border-color: rgba(var(--accent_color_rgb), 0.08);
+        border-color: color-mix(in srgb, var(--role) 25%, transparent);
         background: color-mix(in srgb, var(--surface_2_color) 88%, var(--dark_900_color));
     }
 }
@@ -381,15 +382,15 @@
     .language_chip {
         min-height: 4.2rem;
         flex-basis: 100%;
-        border-radius: 0.45rem;
+        border-radius: var(--lg_radius_card);
         background: rgba(255, 255, 255, 0.04);
-        border: 0.1rem solid rgba(255, 255, 255, 0.08);
+        border: 0.1rem solid color-mix(in srgb, var(--role) 55%, transparent);
         box-shadow: none;
         transition: all 0.2s ease;
 
         &:hover {
             background: rgba(255, 255, 255, 0.08);
-            border-color: rgba(255, 255, 255, 0.18);
+            border-color: color-mix(in srgb, var(--role) 85%, transparent);
         }
     }
 
