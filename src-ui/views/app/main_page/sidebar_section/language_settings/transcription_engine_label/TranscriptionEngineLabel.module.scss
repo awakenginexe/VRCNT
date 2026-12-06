@@ -213,6 +213,7 @@
     }
 
     .live_role_card {
+        --role: var(--accent_color);
         position: relative;
         min-width: 0;
         width: 100%;
@@ -252,6 +253,8 @@
     }
 
     // Same colors as the Speaking and Listening switches these engines serve.
+    .live_role_card[data-group="speaking"] { --role: var(--role_speak_color); }
+    .live_role_card[data-group="target"] { --role: var(--role_listen_color); }
 
     .live_role_copy {
         min-width: 0;
@@ -262,7 +265,7 @@
 
     .live_role_heading {
         overflow: hidden;
-        color: var(--accent_color);
+        color: var(--role);
         font-size: 0.9rem;
         font-weight: 900;
         text-overflow: ellipsis;
@@ -307,7 +310,7 @@
 
     .live_role_change {
         flex: 0 0 auto;
-        color: var(--accent_color);
+        color: var(--role);
         font-size: 0.9rem;
         font-weight: 800;
     }

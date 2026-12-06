@@ -177,12 +177,13 @@
 
     // "My language" is where translations land, so it carries the translation color.
     &[data-selector-key="your_translation_language"] {
+        --role: var(--role_translate_color);
 
         .category_svg,
         .title,
         .selected_language,
         .arrow_left_svg {
-            color: var(--accent_color);
+            color: var(--role);
         }
 
         .dropdown_menu_container {
@@ -191,7 +192,7 @@
             border-radius: var(--lg_radius_pill);
 
             &:hover {
-                border-color: color-mix(in srgb, var(--accent_color) 50%, transparent);
+                border-color: color-mix(in srgb, var(--role) 50%, transparent);
                 background: var(--surface_3_color);
             }
         }

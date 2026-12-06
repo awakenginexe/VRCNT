@@ -40,7 +40,7 @@ test("the app and desktop overlay use one editable semantic visual system", () =
     assert.match(messageContainer, /@include liquid_glass\(card/);
     assert.doesNotMatch(messageLog, /color:\s*var\(--success_bc_color\)/);
     assert.doesNotMatch(messageLog, /color-mix\(in srgb,\s*var\(--success_bc_color\)/);
-    assert.match(messageLog, /&\.sent_message\s*\{\s*color:\s*var\(--accent_color\)/);
+    assert.match(messageLog, /&\.sent_message\s*\{\s*color:\s*var\(--role_speak_color\)/);
     assert.doesNotMatch(messageSubMenu, /var\(--sent_400_color\)/);
     assert.match(messageSubMenu, /color:\s*var\(--accent_color\)/);
     assert.match(messageSubMenu, /background-color:\s*var\(--accent_color\)/);

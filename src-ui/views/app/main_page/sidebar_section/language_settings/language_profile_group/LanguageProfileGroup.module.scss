@@ -1,17 +1,21 @@
 @import "@scss_mixins";
 
 .role_card {
+    --role: var(--accent_color);
     display: flex;
     flex-direction: column;
     gap: 0.9rem;
     width: 100%;
     padding: 1.2rem;
-    border: 0.1rem solid color-mix(in srgb, var(--accent_color) 32%, var(--palette_border_color));
+    border: 0.1rem solid color-mix(in srgb, var(--role) 32%, var(--palette_border_color));
     border-radius: var(--lg_radius_card);
     background: var(--surface_1_color);
 }
 
 // Same color as the service switch that feeds this card; grey while that service is off.
+.role_card[data-group="speaking"] { --role: var(--role_speak_color); }
+.role_card[data-group="target"] { --role: var(--role_listen_color); }
+.role_card[data-inactive] { --role: var(--palette_text_subtle_color); }
 
 .role_header,
 .role_identity,
@@ -35,11 +39,11 @@
 .role_icon {
     width: 1.6rem;
     flex-shrink: 0;
-    color: var(--accent_color);
+    color: var(--role);
 }
 
 .role_title {
-    color: var(--accent_color);
+    color: var(--role);
     font-size: 1.15rem;
     font-weight: 900;
     line-height: 1.25;
@@ -327,20 +331,20 @@
     transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 
     .language_count {
-        border: 0.1rem solid color-mix(in srgb, var(--accent_color) 30%, transparent);
-        background: color-mix(in srgb, var(--accent_color) 12%, transparent);
-        color: var(--accent_color);
+        border: 0.1rem solid color-mix(in srgb, var(--role) 30%, transparent);
+        background: color-mix(in srgb, var(--role) 12%, transparent);
+        color: var(--role);
         border-radius: var(--lg_radius_pill);
     }
 
     .add_button {
-        border-color: color-mix(in srgb, var(--accent_color) 32%, transparent);
-        color: var(--accent_color);
+        border-color: color-mix(in srgb, var(--role) 32%, transparent);
+        color: var(--role);
         border-radius: var(--lg_radius_pill);
 
         &:hover {
-            border-color: color-mix(in srgb, var(--accent_color) 60%, transparent);
-            background: color-mix(in srgb, var(--accent_color) 14%, transparent);
+            border-color: color-mix(in srgb, var(--role) 60%, transparent);
+            background: color-mix(in srgb, var(--role) 14%, transparent);
         }
     }
 

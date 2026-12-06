@@ -26,6 +26,11 @@
     --palette_received_color: #A78BFA;
     --palette_translation_color: #34D399;
 
+    /* Fixed role colors: a service, its language card and its messages share one color. Not user-editable. */
+    --role_speak_color: #38BDF8;
+    --role_listen_color: #A78BFA;
+    --role_translate_color: #34D399;
+
     --accent_color: var(--palette_primary_color);
     --accent_color_rgb: 56, 189, 248;
     --accent_secondary_color: var(--palette_secondary_color);

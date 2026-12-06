@@ -64,6 +64,7 @@
 }
 
 .preview_status {
+    --role: var(--accent_color);
     display: grid;
     grid-template-columns: auto 1fr;
     gap: 0.35rem;
@@ -78,8 +79,13 @@
     height: 0.45rem;
     margin-top: 0.2rem;
     border-radius: 50%;
-    background: var(--accent_color);
+    background: var(--role);
 }
+
+// The dots mirror the service colors in the live sidebar so the preview shows the same links.
+.preview_status[data-role="translate"] { --role: var(--role_translate_color); }
+.preview_status[data-role="speak"] { --role: var(--role_speak_color); }
+.preview_status[data-role="listen"] { --role: var(--role_listen_color); }
 
 .preview_status b {
     grid-column: 2;

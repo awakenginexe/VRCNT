@@ -38,13 +38,13 @@
     }
 
     .switch_container.is_active {
-        background: color-mix(in srgb, var(--accent_color) 10%, var(--surface_2_color));
-        border-color: var(--accent_color);
+        background: color-mix(in srgb, var(--role) 10%, var(--surface_2_color));
+        border-color: var(--role);
         box-shadow: none;
     }
 
     .switch_container.is_active:hover {
-        background: color-mix(in srgb, var(--accent_color) 14%, var(--surface_2_color));
+        background: color-mix(in srgb, var(--role) 14%, var(--surface_2_color));
     }
 
     .switch_container.is_disabled,
@@ -163,7 +163,7 @@
     }
 
     .switch_container.is_active {
-        background: color-mix(in srgb, var(--accent_color) 8%, transparent);
+        background: color-mix(in srgb, var(--role) 8%, transparent);
     }
 }
 
@@ -186,6 +186,7 @@
     box-shadow: none;
     cursor: pointer;
     transition: var(--transition_ui);
+    --role: var(--accent_color);
     &:hover {
         background: var(--surface_3_color);
         border-color: rgba(var(--accent_color_rgb), 0.34);
@@ -236,11 +237,16 @@
         background: rgba(255, 255, 255, 0.02);
     }
     &.is_active {
-        background: color-mix(in srgb, var(--accent_color) 8%, var(--surface_2_color));
-        border-color: color-mix(in srgb, var(--accent_color) 55%, var(--palette_border_color));
+        background: color-mix(in srgb, var(--role) 8%, var(--surface_2_color));
+        border-color: color-mix(in srgb, var(--role) 55%, var(--palette_border_color));
         box-shadow: none;
     }
 }
+
+// Each service keeps one color wherever it appears: its switch, its language card and its message label.
+.switch_container[data-function="transcription_send"] { --role: var(--role_speak_color); }
+.switch_container[data-function="transcription_receive"] { --role: var(--role_listen_color); }
+.switch_container[data-function="translation"] { --role: var(--role_translate_color); }
 
 @keyframes main_function_switch_pending_breathe {
     0%,
@@ -348,7 +354,7 @@ $pending_label_color: var(--dark_400_color);
         display: none;
     }
     &.is_active {
-        color: var(--accent_color);
+        color: var(--role);
     }
     &.is_pending {
         color: var(--warning_color);
@@ -371,8 +377,8 @@ $pending_label_color: var(--dark_400_color);
     border: 0.15rem solid var(--dark_500_color);
     border-radius: 50%;
     &.is_active {
-        border-color: var(--accent_color);
-        background: var(--accent_color);
+        border-color: var(--role);
+        background: var(--role);
     }
     &.is_pending {
         border-color: var(--warning_color);
@@ -400,7 +406,7 @@ $pending_label_color: var(--dark_400_color);
         height: 2rem;
         color: var(--dark_200_color);
     }
-    &.is_active:not(.is_pending) { color: var(--accent_color); }
+    &.is_active:not(.is_pending) { color: var(--role); }
 }
 
 .switch_indicator {
@@ -411,7 +417,7 @@ $pending_label_color: var(--dark_400_color);
     width: 0.2rem;
     height: 2.6rem;
     border-radius: 99rem;
-    background-color: var(--accent_color);
+    background-color: var(--role);
     box-shadow: none;
     display: none;
     &.is_compact_mode.is_active {
@@ -436,8 +442,8 @@ $pending_label_color: var(--dark_400_color);
         display: none;
     }
     &.is_active {
-        border-color: var(--accent_color);
-        background: color-mix(in srgb, var(--accent_color) 16%, transparent);
+        border-color: var(--role);
+        background: color-mix(in srgb, var(--role) 16%, transparent);
         box-shadow: none;
     }
 }
@@ -451,7 +457,7 @@ $pending_label_color: var(--dark_400_color);
 
     .toggle_control.is_active & {
         transform: translateX(1.35rem);
-        background: var(--accent_color);
+        background: var(--role);
     }
 
     .switch_container.is_mouse_down & {

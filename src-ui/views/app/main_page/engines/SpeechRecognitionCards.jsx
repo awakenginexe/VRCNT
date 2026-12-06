@@ -230,7 +230,7 @@ export const SpeechRecognitionCards = () => {
         >
             <div className={styles.source_grid}>
                 <SourceRuntimeCard
-                    accent="violet"
+                    role="speak"
                     badge={t("main_page.engines_workspace.microphone_badge")}
                     title={t("main_page.engines_workspace.outgoing_title")}
                     detail={t("main_page.engines_workspace.outgoing_detail")}
@@ -261,7 +261,7 @@ export const SpeechRecognitionCards = () => {
                         : t("main_page.engines_workspace.runtime_settings_note")}
                 />
                 <SourceRuntimeCard
-                    accent="teal"
+                    role="listen"
                     badge={t("main_page.engines_workspace.desktop_badge")}
                     title={t("main_page.engines_workspace.incoming_title")}
                     detail={t("main_page.engines_workspace.incoming_detail")}

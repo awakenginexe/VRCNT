@@ -89,12 +89,16 @@
 }
 
 .source_card {
+    --role: var(--accent_color);
     min-width: 0;
     padding: 1.15rem;
-    border-color: color-mix(in srgb, var(--accent_color) 32%, var(--palette_border_color));
+    border-color: color-mix(in srgb, var(--role) 32%, var(--palette_border_color));
 }
 
-.source_card .card_title { color: var(--accent_color); }
+// Outgoing is the player's own voice and incoming is other people, matching the Speaking and Listening switches.
+.source_card[data-role="speak"] { --role: var(--role_speak_color); }
+.source_card[data-role="listen"] { --role: var(--role_listen_color); }
+.source_card .card_title { color: var(--role); }
 
 .card_header,
 .section_heading {

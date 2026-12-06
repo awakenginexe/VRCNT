@@ -34,6 +34,12 @@ test("canvas token is true black", () => {
     assert.equal(token("--palette_canvas_color"), "#000000");
 });
 
+test("role color tokens are #38BDF8, #A78BFA, #34D399", () => {
+    assert.equal(token("--role_speak_color"), "#38BDF8");
+    assert.equal(token("--role_listen_color"), "#A78BFA");
+    assert.equal(token("--role_translate_color"), "#34D399");
+});
+
 test("glow, sheen and elevation tokens are off", () => {
     for (const name of ["--lg_sheen", "--lg_highlight", "--lg_edge_shadow", "--glow_shadow", "--shadow_card", "--shadow_soft", "--filter_accent_glow", "--bg_radial_gradient"]) {
         assert.equal(token(name), "none", name);
@@ -86,6 +92,70 @@ test("performance mode is gone", () => {
 
 test("startup drops the stored performance mode flag", () => {
     assert.match(readSource("src-ui/views/app/App.jsx"), /RETIRED_STORAGE_KEYS = \[[^\]]*"enable_performance_mode"/);
+});
+
+const switchStyles = readSource("src-ui/views/app/main_page/sidebar_section/main_function_switch/MainFunctionSwitch.module.scss");
+const cardDir = "src-ui/views/app/main_page/sidebar_section/language_settings/language_profile_group";
+const cardStyles = readSource(`${cardDir}/LanguageProfileGroup.module.scss`);
+
+test("each service switch carries its role color", () => {
+    for (const [fn, role] of [["transcription_send", "speak"], ["transcription_receive", "listen"], ["translation", "translate"]]) {
+        assert.match(switchStyles, new RegExp(String.raw`\[data-function="${fn}"\]\s*\{\s*--role:\s*var\(--role_${role}_color\)`), fn);
+    }
+    assert.doesNotMatch(switchStyles, /inset 0\.35rem|linear-gradient|#38bdf8|#a78bfa|#34d399/i);
+});
+
+test("language cards share their service color and grey out when it is off", () => {
+    assert.match(cardStyles, /\[data-group="speaking"\]\s*\{\s*--role:\s*var\(--role_speak_color\)/);
+    assert.match(cardStyles, /\[data-group="target"\]\s*\{\s*--role:\s*var\(--role_listen_color\)/);
+    assert.match(cardStyles, /\[data-inactive\]\s*\{\s*--role:/);
+    assert.doesNotMatch(cardStyles, /border-left:\s*0\.35rem|#38bdf8|#a78bfa/i);
+    assert.match(readSource(`${cardDir}/LanguageProfileGroup.jsx`), /data-inactive=\{isActive === false \? "" : undefined\}/);
+});
+
+test("My language uses the translation color and message labels use speak and listen colors", () => {
+    const selector = readSource("src-ui/views/app/main_page/sidebar_section/language_settings/language_selector_open_button/LanguageSelectorOpenButton.module.scss");
+    assert.match(selector, /\[data-selector-key="your_translation_language"\]\s*\{\s*--role:\s*var\(--role_translate_color\)/);
+    assert.doesNotMatch(selector, /#fbbf24|251,\s*191,\s*36/i);
+
+    const messages = readSource("src-ui/views/app/main_page/main_section/message_container/log_box/message_container/MessageContainer.module.scss");
+    const category = messages.slice(messages.indexOf(".category {"), messages.indexOf("\n}", messages.indexOf(".category {")));
+    assert.match(category, /&\.sent_message\s*\{\s*color:\s*var\(--role_speak_color\)/);
+    assert.match(category, /&\.received_message\s*\{[^}]*color:\s*var\(--role_listen_color\)/);
+    assert.doesNotMatch(category, /uppercase/);
+});
+
+const engineLabelPath = "src-ui/views/app/main_page/sidebar_section/language_settings/transcription_engine_label/TranscriptionEngineLabel.module.scss";
+const engineLabelUsesRoles = (source) => /\.live_role_card\[data-group="speaking"\]\s*\{\s*--role:\s*var\(--role_speak_color\)/.test(source)
+    && /\.live_role_card\[data-group="target"\]\s*\{\s*--role:\s*var\(--role_listen_color\)/.test(source)
+    && !/#38bdf8|#a78bfa|0\.35rem solid/i.test(source);
+
+test("live engine picks use the speak and listen colors", () => {
+    assert.ok(engineLabelUsesRoles(readSource(engineLabelPath)));
+});
+
+test("speech recognition cards use the speak and listen colors", () => {
+    const engineDir = "src-ui/views/app/main_page/engines";
+    const styles = readSource(`${engineDir}/EnginesWorkspace.module.scss`);
+    assert.match(styles, /\.source_card\[data-role="speak"\]\s*\{\s*--role:\s*var\(--role_speak_color\)/);
+    assert.match(styles, /\.source_card\[data-role="listen"\]\s*\{\s*--role:\s*var\(--role_listen_color\)/);
+    assert.doesNotMatch(styles, /border-left-width|#a78bfa|#5be2b5/i);
+    for (const file of ["EnginesWorkspace.jsx", "SpeechRecognitionCards.jsx"]) {
+        const source = readSource(`${engineDir}/${file}`);
+        assert.doesNotMatch(source, /accent="(violet|teal)"/, file);
+        assert.match(source, /role="speak"[\s\S]*role="listen"/, file);
+    }
+});
+
+test("the palette preview shows each service in its own color", () => {
+    const previewDir = "src-ui/views/app/main_page/color_customization";
+    const styles = readSource(`${previewDir}/ColorThemePreview.module.scss`);
+    for (const [role, token] of [["translate", "role_translate_color"], ["speak", "role_speak_color"], ["listen", "role_listen_color"]]) {
+        assert.match(styles, new RegExp(`\\.preview_status\\[data-role="${role}"\\]\\s*\\{\\s*--role:\\s*var\\(--${token}\\)`), role);
+    }
+    assert.match(styles, /\.preview_status span\s*\{[^}]*background:\s*var\(--role\)/);
+    const markup = readSource(`${previewDir}/ColorThemePreview.jsx`);
+    assert.match(markup, /data-role="translate"[^\n]*copy\.translation[\s\S]*data-role="speak"[^\n]*copy\.speaking[\s\S]*data-role="listen"[^\n]*copy\.listening/);
 });
 
 // Gradients that carry information stay: color picker planes, range fills with hard stops,
