@@ -17,25 +17,6 @@ test("motion tokens stay centralized and honor reduced motion", () => {
     assert.match(root, /@media \(prefers-reduced-motion:\s*reduce\)/);
 });
 
-test("saved Performance Mode is applied before React paints", () => {
-    const html = read("index.html");
-    const controller = read(
-        "src-ui",
-        "views",
-        "app",
-        "_app_controllers",
-        "PerformanceModeController.jsx",
-    );
-
-    assert.match(html, /localStorage\.getItem\("enable_performance_mode"\)/);
-    assert.ok(
-        html.indexOf("enable_performance_mode") < html.indexOf('<div id="root">'),
-        "the pre-paint preference script must run before the app root mounts",
-    );
-    assert.match(controller, /useLayoutEffect/);
-    assert.match(controller, /dataset\.performanceMode/);
-});
-
 test("premium motion is attached to the app's key interactive surfaces", () => {
     const settings = read(
         "src-ui",

@@ -75,6 +75,19 @@ test("startup drops the stored wallpaper", () => {
     assert.match(readSource("src-ui/views/app/App.jsx"), /"vrcnt_wallpaper_custom_v1"/);
 });
 
+test("performance mode is gone", () => {
+    // App.jsx keeps the retired "enable_performance_mode" key only to delete it.
+    const offenders = sources.filter((file) => /(?<!enable_)performance_mode|PerformanceMode/.test(readSource(file)));
+    assert.deepEqual(offenders, []);
+    for (const locale of ["en", "ja", "ko", "th", "zh-Hans", "zh-Hant"]) {
+        assert.doesNotMatch(readSource(`locales/${locale}.yml`), /performance_mode/, locale);
+    }
+});
+
+test("startup drops the stored performance mode flag", () => {
+    assert.match(readSource("src-ui/views/app/App.jsx"), /RETIRED_STORAGE_KEYS = \[[^\]]*"enable_performance_mode"/);
+});
+
 // Gradients that carry information stay: color picker planes, range fills with hard stops,
 // the indeterminate progress sweep and the sidebar's scroll fade.
 const isFunctionalGradient = (file, declaration, before) => file.endsWith("color_picker/ColorPicker.module.scss")

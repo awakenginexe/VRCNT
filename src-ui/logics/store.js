@@ -248,7 +248,6 @@ export const { atomInstance: Atom_DeepSeekAuthStatus, useHook: useStore_DeepSeek
     configured: false,
     health: "not_configured",
 }, "DeepSeekAuthStatus");
-export const { atomInstance: Atom_EnablePerformanceMode, useHook: useStore_EnablePerformanceMode } = createAtomWithHook(localStorage.getItem("enable_performance_mode") === "true", "EnablePerformanceMode", {is_state_ok: true});
 
 // Main Page
 // Common

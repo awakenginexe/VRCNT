@@ -18,7 +18,6 @@ import {
     FontFamilyController,
     TransparencyController,
     CornerRadiusController,
-    PerformanceModeController,
     ColorThemeController,
 } from "./_app_controllers";
 
@@ -58,8 +57,9 @@ import {
     beginQuickWakeUpRestore,
     resetQuickWakeUpRestore,
 } from "@logics_common/quickWakeUpState.js";
+
 // Removed features left data behind in localStorage (a custom wallpaper can be megabytes); drop it once at startup.
-const RETIRED_STORAGE_KEYS = ["vrcnt_wallpaper_custom_v1"];
+const RETIRED_STORAGE_KEYS = ["vrcnt_wallpaper_custom_v1", "enable_performance_mode"];
 const clearRetiredStorage = () => {
     try {
         RETIRED_STORAGE_KEYS.forEach((key) => window.localStorage?.removeItem(key));
@@ -67,7 +67,6 @@ const clearRetiredStorage = () => {
         // Storage can be unavailable; there is nothing to clean then.
     }
 };
-
 
 export const App = () => {
     const { i18n } = useI18n();
@@ -90,7 +89,6 @@ export const App = () => {
                 <FontFamilyController />
                 <TransparencyController />
                 <CornerRadiusController />
-                <PerformanceModeController />
                 <ColorThemeController />
                 <DesktopOverlayBridge />
                 <Contents key={i18n.language} />

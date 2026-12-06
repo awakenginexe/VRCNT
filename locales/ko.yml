@@ -949,9 +949,6 @@ config_page:
                 sent: "보낸 메시지 강조 색상입니다."
                 received: "받은 메시지 강조 색상입니다."
                 translation: "번역 메시지 강조 색상입니다."
-        performance_mode:
-            label: "성능 모드"
-            desc: "CPU 및 GPU 사용량을 줄이기 위해 배경 흐림(글래스모피즘) 및 발광 효과를 비활성화합니다."
 
     translation:
         ctranslate2_weight_type:

@@ -6,13 +6,10 @@ import styles from "./WindowTitleBar.module.scss";
 import XMarkSvg from "@images/cancel.svg?react";
 import SquareSvg from "@images/square.svg?react";
 import LineSvg from "@images/line.svg?react";
-import PerformanceIcon from "@images/mui_discover_tune.svg?react";
 import logoBadge from "@images/vrcnt_logo_badge.png";
-import { useStore_EnablePerformanceMode } from "@store";
 
 export const WindowTitleBar = () => {
     const { asyncCloseApp, asyncToggleMaximizeApp, asyncMinimizeApp } = useWindow();
-    const { currentEnablePerformanceMode, updateEnablePerformanceMode } = useStore_EnablePerformanceMode();
     const [runtime, setRuntime] = useState(getCachedRuntimeState);
 
     useEffect(() => {
@@ -32,12 +29,6 @@ export const WindowTitleBar = () => {
             isCurrent = false;
         };
     }, []);
-
-    const togglePerformanceMode = () => {
-        const nextVal = !currentEnablePerformanceMode.data;
-        updateEnablePerformanceMode(nextVal);
-        localStorage.setItem("enable_performance_mode", nextVal ? "true" : "false");
-    };
 
     const presentation = getRuntimePresentation(runtime);
     const runtimeVariant = presentation.status === "active" ? presentation.currentVariant : null;
@@ -65,15 +56,6 @@ export const WindowTitleBar = () => {
                 </div>
 
                 <div className={styles.window_control_wrapper}>
-                    <div
-                        className={clsx(styles.performance_button, {
-                            [styles.is_active]: currentEnablePerformanceMode.data,
-                        })}
-                        onClick={togglePerformanceMode}
-                        title="Toggle Performance Mode (disables blurs/animations to save CPU/GPU)"
-                    >
-                        <PerformanceIcon className={styles.performance_svg} />
-                    </div>
                     <div className={styles.minimize_button} onClick={asyncMinimizeApp}>
                         <LineSvg className={styles.line_svg}/>
                     </div>

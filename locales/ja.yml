@@ -949,9 +949,6 @@ config_page:
                 sent: "送信メッセージのアクセント。"
                 received: "受信メッセージのアクセント。"
                 translation: "翻訳メッセージのアクセント。"
-        performance_mode:
-            label: "パフォーマンスモード"
-            desc: "背景のぼかし効果（グラスモーフィズム）と発光エフェクトを無効化し、CPUおよびGPUの負荷を軽減します。"
 
     translation:
         ctranslate2_weight_type:

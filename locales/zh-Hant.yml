@@ -949,9 +949,6 @@ config_page:
                 sent: "傳送訊息強調色。"
                 received: "接收訊息強調色。"
                 translation: "翻譯訊息強調色。"
-        performance_mode:
-            label: "效能模式"
-            desc: "停用背景模糊（毛玻璃效果）和發光特效以減少 CPU 和 GPU 佔用。"
 
     translation:
         ctranslate2_weight_type:

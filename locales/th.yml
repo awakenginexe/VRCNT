@@ -949,9 +949,6 @@ config_page:
                 sent: "สีเน้นข้อความขาออก"
                 received: "สีเน้นข้อความขาเข้า"
                 translation: "สีเน้นข้อความแปล"
-        performance_mode:
-            label: "โหมดประสิทธิภาพ"
-            desc: "ปิดเอฟเฟกต์เบลอพื้นหลัง (glassmorphism) และเอฟเฟกต์เรืองแสงเพื่อลดการใช้ CPU และ GPU"
 
     translation:
         ctranslate2_weight_type:
