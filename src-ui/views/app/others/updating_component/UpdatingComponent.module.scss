@@ -7,9 +7,7 @@
     flex-direction: column;
     gap: 4rem;
     position: relative;
-    background:
-        linear-gradient(180deg, rgba(var(--accent_color_rgb), 0.08), transparent 34%),
-        var(--canvas_color);
+    background: var(--canvas_color);
 }
 
 .label {

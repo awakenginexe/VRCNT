@@ -57,9 +57,9 @@
     width: min(19rem, calc(100vw - 2rem));
     padding: 0.9rem;
     border: 0.1rem solid var(--border_subtle_color);
-    border-radius: 0.85rem;
+    border-radius: var(--lg_radius_card);
     background: var(--surface_3_color);
-    box-shadow: var(--shadow_card);
+    box-shadow: none;
 }
 
 .visual_controls {
@@ -86,7 +86,7 @@
     transform-origin: 50% 5.57rem;
     border: 0.1rem solid #ffffff;
     border-radius: 0.15rem;
-    box-shadow: 0 0 0.3rem rgba(0, 0, 0, 0.7);
+    box-shadow: none;
     pointer-events: none;
 }
 

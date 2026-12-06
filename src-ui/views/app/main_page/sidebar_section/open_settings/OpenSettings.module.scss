@@ -14,7 +14,7 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    border-radius: 0.95rem;
+    border-radius: var(--lg_radius_card);
     border: 0.1rem solid transparent;
     background: transparent;
     cursor: pointer;
@@ -39,7 +39,7 @@
     padding: 0.7rem 0.9rem;
     border: 0.1rem solid rgba(var(--accent_color_rgb), 0.18);
     background: var(--surface_overlay_color);
-    box-shadow: var(--shadow_control);
+    box-shadow: none;
     white-space: normal;
 }
 

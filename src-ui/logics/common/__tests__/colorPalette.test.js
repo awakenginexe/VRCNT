@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 
 import {
     APP_COLOR_PALETTE_DEFAULTS,
+    APP_COLOR_ROLE_GROUPS,
     DEFAULT_OVERLAY_COLOR_PALETTE,
     getAppCssVariables,
     getContrastRatio,
@@ -75,4 +76,28 @@ test("variables.css defaults match the JS palette defaults", () => {
         const re = new RegExp(`--palette_${snake}_color:\\s*${value}\\b`, "i");
         assert.match(css, re, role);
     }
+});
+
+test("app defaults are the OLED palette with fixed role colors", () => {
+    assert.equal(APP_COLOR_PALETTE_DEFAULTS.canvas, "#000000");
+    assert.equal(APP_COLOR_PALETTE_DEFAULTS.surface1, "#0A0A0B");
+    assert.equal(APP_COLOR_PALETTE_DEFAULTS.sent, "#38BDF8");
+    assert.equal(APP_COLOR_PALETTE_DEFAULTS.received, "#A78BFA");
+    assert.equal(APP_COLOR_PALETTE_DEFAULTS.translation, "#34D399");
+});
+
+test("only the accent role is editable in the app palette", () => {
+    assert.deepEqual(APP_COLOR_ROLE_GROUPS.flatMap((group) => group.roles), ["primary"]);
+});
+
+test("getAppCssVariables ignores saved non-accent roles", () => {
+    const variables = getAppCssVariables({ primary: "#FF0000", canvas: "#123456", textMuted: "#000000", received: "#000000" });
+    assert.equal(variables["--accent_color"], "#FF0000");
+    assert.equal(variables["--palette_secondary_color"], "#FF0000");
+    assert.equal(variables["--palette_gradient_start_color"], "#FF0000");
+    assert.equal(variables["--palette_gradient_end_color"], "#FF0000");
+    assert.equal(variables["--palette_focus_color"], "#FF0000");
+    assert.equal(variables["--palette_canvas_color"], "#000000");
+    assert.equal(variables["--palette_text_muted_color"], APP_COLOR_PALETTE_DEFAULTS.textMuted);
+    assert.equal(variables["--palette_received_color"], "#A78BFA");
 });

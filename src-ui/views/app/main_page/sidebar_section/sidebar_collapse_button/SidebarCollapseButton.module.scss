@@ -17,7 +17,7 @@
     padding: 0.7rem 0.9rem;
     border: 0.1rem solid rgba(var(--accent_color_rgb), 0.18);
     background: var(--surface_overlay_color);
-    box-shadow: var(--shadow_control);
+    box-shadow: none;
     white-space: normal;
 }
 
@@ -28,11 +28,11 @@
     align-items: center;
     justify-content: center;
     border: 0.1rem solid rgba(var(--accent_color_rgb), 0.16);
-    border-radius: 1rem;
+    border-radius: var(--lg_radius_card);
     background: var(--surface_2_color);
     color: var(--dark_300_color);
     cursor: pointer;
-    box-shadow: var(--shadow_control);
+    box-shadow: none;
 
     &:hover {
         border-color: rgba(var(--accent_color_rgb), 0.38);

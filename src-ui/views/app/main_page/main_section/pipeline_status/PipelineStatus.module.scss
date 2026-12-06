@@ -6,7 +6,7 @@
     align-items: stretch;
     margin: 0;
     border: 0.1rem solid rgba(var(--accent_color_rgb), 0.28);
-    border-radius: 0.75rem;
+    border-radius: var(--lg_radius_card);
     background: var(--surface_2_color);
     color: var(--dark_basic_text_color);
     font-variant-numeric: tabular-nums;

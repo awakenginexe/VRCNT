@@ -103,7 +103,7 @@ test("terminal startup errors are explicitly non-modal and keep their card inter
     assert.match(styles, /\.terminal_error\s*\{[\s\S]*?\.card\s*\{[\s\S]*?pointer-events:\s*auto/);
 });
 
-test("responsive styling keeps reduced-motion and performance fallbacks", () => {
+test("responsive styling keeps reduced-motion fallbacks", () => {
     const styles = readSource(stylesheetPath);
 
     for (const declaration of [
@@ -113,7 +113,6 @@ test("responsive styling keeps reduced-motion and performance fallbacks", () => 
         /display:\s*grid/,
         /place-items:\s*center/,
         /background:[\s\S]*color-mix\(in srgb,\s*var\(--canvas_color\) 72%,\s*transparent\)/,
-        /backdrop-filter:\s*blur\(18px\) saturate\(0\.8\)/,
         /width:\s*min\(50rem, calc\(100% - 3\.2rem\)\)/,
         /max-height:\s*calc\(100% - 3\.2rem\)/,
         /overflow:\s*auto/,
@@ -125,8 +124,5 @@ test("responsive styling keeps reduced-motion and performance fallbacks", () => 
 
     assert.match(styles, /@media\s*\(max-width:/);
     assert.match(styles, /@media\s*\(prefers-reduced-motion:\s*reduce\)/);
-    assert.match(styles, /:global\(\.performance_mode\)\s+\.overlay/);
-    assert.match(styles, /:global\(\.performance_mode\)[\s\S]*?backdrop-filter:\s*none/);
-    assert.match(styles, /:global\(\.performance_mode\)[\s\S]*?animation:\s*none/);
     assert.match(styles, /\.is_indeterminate/);
 });

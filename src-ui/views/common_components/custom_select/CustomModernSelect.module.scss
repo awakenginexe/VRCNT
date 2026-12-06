@@ -38,18 +38,18 @@
     box-sizing: border-box;
 
     &:hover:not(:disabled) {
-        border-color: rgba(99, 102, 241, 0.55);
+        border-color: rgba(var(--accent_color_rgb), 0.55);
     }
 
     &:focus-visible {
         outline: none;
-        border-color: #6366f1;
-        box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.4);
+        border-color: var(--accent_color);
+        box-shadow: 0 0 0 2px rgba(var(--accent_color_rgb), 0.4);
     }
 
     .is_open & {
-        border-color: #6366f1;
-        box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.3), 0 8px 24px rgba(0, 0, 0, 0.35);
+        border-color: var(--accent_color);
+        box-shadow: 0 0 0 2px rgba(var(--accent_color_rgb), 0.3);
     }
 }
 
@@ -81,7 +81,6 @@
     flex: 0 0 auto;
     object-fit: contain;
     margin-right: 0.55rem;
-    filter: drop-shadow(0 0.08rem 0.18rem rgba(0, 0, 0, 0.2));
 }
 
 .option_flag {
@@ -122,8 +121,6 @@
     padding: 3px 9px;
     font-size: 0.9rem;
     font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
     border-radius: 5px;
     white-space: nowrap;
     background: rgba(255, 255, 255, 0.08);
@@ -216,11 +213,9 @@
     }
 
     &.is_selected {
-        background: linear-gradient(135deg, rgba(99, 102, 241, 0.35), rgba(56, 189, 248, 0.18));
-        border-color: rgba(99, 102, 241, 0.65);
-        box-shadow:
-            0 0 16px rgba(99, 102, 241, 0.3),
-            inset 0 1px 0 rgba(255, 255, 255, 0.2);
+        background: rgba(var(--accent_color_rgb), 0.16);
+        border-color: rgba(var(--accent_color_rgb), 0.65);
+        box-shadow: none;
 
         .option_title {
             color: #ffffff;
@@ -259,8 +254,6 @@
     padding: 2px 6px;
     font-size: 0.9rem;
     font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
     border-radius: 4px;
     background: rgba(91, 226, 181, 0.2);
     color: #5be2b5;
@@ -271,8 +264,6 @@
     padding: 2px 6px;
     font-size: 0.9rem;
     font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
     border-radius: 4px;
     background: rgba(255, 255, 255, 0.08);
     color: rgba(255, 255, 255, 0.7);
@@ -366,7 +357,7 @@
 
         &:hover:not(:disabled) {
             border-color: rgba(155, 109, 255, 0.5);
-            box-shadow: var(--lg_highlight), 0 0 16px rgba(155, 109, 255, 0.18);
+            box-shadow: none;
         }
     }
 
@@ -375,13 +366,13 @@
 .dropdown_panel[data-variant="model"] {
     width: 380px;
     border: 1px solid rgba(155, 109, 255, 0.3);
-    box-shadow: var(--lg_highlight), var(--lg_edge_shadow), 0 0 30px rgba(155, 109, 255, 0.12);
+    box-shadow: none;
 
     .option_row {
         padding: 12px 14px;
 
         &.is_selected {
-            background: linear-gradient(90deg, rgba(155, 109, 255, 0.22) 0%, rgba(155, 109, 255, 0.06) 100%);
+            background: rgba(155, 109, 255, 0.14);
             border-left: 3px solid #9b6dff;
         }
     }

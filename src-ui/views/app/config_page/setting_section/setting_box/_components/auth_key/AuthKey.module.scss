@@ -23,13 +23,11 @@
     left: 0;
     border-radius: 0.4rem;
     background-color: var(--dark_1000_color_66);
-    backdrop-filter: blur(4rem);
     border: solid 0.1rem var(--dark_700_color);
     &:hover {
         background-color: var(--dark_1000_color_aa);
     }
     &:active {
-        backdrop-filter: blur(1.4rem);
     }
 }
 

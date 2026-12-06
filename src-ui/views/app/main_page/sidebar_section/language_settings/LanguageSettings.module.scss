@@ -11,8 +11,6 @@
     color: var(--primary_200_color);
     font-size: 1.05rem;
     font-weight: 900;
-    letter-spacing: 0.16rem;
-    text-transform: uppercase;
 }
 
 .preset_container {
@@ -30,7 +28,7 @@
     width: 100%;
     padding: 1.2rem;
     border: 0.1rem solid rgba(var(--accent_color_rgb), 0.16);
-    border-radius: 1.4rem;
+    border-radius: var(--lg_radius_panel);
     background: var(--surface_1_color);
 }
 
@@ -77,8 +75,6 @@
 .engine_panel .section_title {
     color: var(--primary_200_color);
     font-size: 1.05rem;
-    letter-spacing: 0.18rem;
-    text-transform: uppercase;
 }
 
 .section_hint {

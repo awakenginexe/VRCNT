@@ -38,9 +38,7 @@
     max-height: min(42rem, calc(100vh - 2rem));
     box-sizing: border-box;
     overflow-y: auto;
-    box-shadow:
-        inset 0 0.1rem 0.1rem 0 rgba(255, 255, 255, 0.18),
-        0 1.6rem 4.4rem rgba(0, 0, 0, 0.6);
+    box-shadow: none;
 
     .parallel_controls {
         padding: 0.55rem 0.55rem 0.35rem;
@@ -154,7 +152,7 @@
     background: rgba(255, 255, 255, 0.04);
     border-radius: 0.7rem;
     border: 0.1rem solid rgba(255, 255, 255, 0.08);
-    box-shadow: inset 0 0.1rem 0 0 rgba(255, 255, 255, 0.06);
+    box-shadow: none;
     transition: background-color var(--transition_ui), border-color var(--transition_ui);
 
     &:hover {
@@ -179,8 +177,8 @@
     margin: 0;
 
     &:checked + .checkbox_slider {
-        background: linear-gradient(135deg, #6366f1, #38bdf8);
-        box-shadow: 0 0 0.7rem rgba(99, 102, 241, 0.18);
+        background: var(--accent_color);
+        box-shadow: none;
 
         &::before {
             transform: translateX(1.175rem);
@@ -206,7 +204,7 @@
     background: rgba(255, 255, 255, 0.14);
     border: 0.1rem solid rgba(255, 255, 255, 0.12);
     transition: var(--transition_ui);
-    border-radius: 1rem;
+    border-radius: var(--lg_radius_card);
 
     &::before {
         position: absolute;
@@ -229,9 +227,9 @@
     width: 100%;
     padding: 0.55rem;
     background: rgba(255, 255, 255, 0.04);
-    border-radius: 0.75rem;
+    border-radius: var(--lg_radius_card);
     border: 0.1rem solid rgba(255, 255, 255, 0.08);
-    box-shadow: inset 0 0.1rem 0 0 rgba(255, 255, 255, 0.06);
+    box-shadow: none;
 }
 
 .local_fallback_control {
@@ -243,8 +241,8 @@
     color: var(--dark_200_color);
     background: rgba(255, 255, 255, 0.04);
     border: 0.1rem solid rgba(255, 255, 255, 0.08);
-    border-radius: 0.75rem;
-    box-shadow: inset 0 0.1rem 0 0 rgba(255, 255, 255, 0.06);
+    border-radius: var(--lg_radius_card);
+    box-shadow: none;
     cursor: pointer;
     user-select: none;
 }
@@ -353,10 +351,10 @@
     text-align: center;
     padding: 0.65rem;
     border: 0.1rem solid rgba(255, 255, 255, 0.08);
-    border-radius: 0.9rem;
+    border-radius: var(--lg_radius_card);
     background: rgba(255, 255, 255, 0.04);
     color: var(--dark_200_color);
-    box-shadow: inset 0 0.1rem 0 0 rgba(255, 255, 255, 0.06);
+    box-shadow: none;
     cursor: pointer;
     transition: all var(--transition_ui);
 
@@ -364,7 +362,7 @@
         border-color: rgba(255, 255, 255, 0.22);
         background: rgba(255, 255, 255, 0.08);
         transform: translateY(-0.1rem);
-        box-shadow: 0 0.4rem 1.4rem rgba(0, 0, 0, 0.2);
+        box-shadow: none;
     }
 
     &:focus-visible {
@@ -378,21 +376,17 @@
     }
 
     &.is_primary {
-        border-color: rgba(99, 102, 241, 0.7);
-        background: linear-gradient(135deg, rgba(99, 102, 241, 0.32), rgba(56, 189, 248, 0.18));
+        border-color: rgba(var(--accent_color_rgb), 0.7);
+        background: rgba(var(--accent_color_rgb), 0.16);
         color: #ffffff;
-        box-shadow:
-            0 0 1.6rem rgba(99, 102, 241, 0.35),
-            inset 0 0.1rem 0 0 rgba(255, 255, 255, 0.25);
+        box-shadow: none;
     }
 
     &.is_secondary {
         border-color: rgba(96, 165, 250, 0.7);
-        background: linear-gradient(135deg, rgba(96, 165, 250, 0.26), rgba(56, 189, 248, 0.14));
+        background: rgba(var(--accent_color_rgb), 0.12);
         color: #ffffff;
-        box-shadow:
-            0 0 1.4rem rgba(56, 189, 248, 0.28),
-            inset 0 0.1rem 0 0 rgba(255, 255, 255, 0.2);
+        box-shadow: none;
     }
 
     &:not(.is_available) {
@@ -430,14 +424,14 @@
     right: -0.55rem;
     padding: 0.2rem 0.4rem;
     border-radius: 0.35rem;
-    background: rgba(14, 18, 32, 0.96);
+    background: rgba(10, 10, 11, 0.96);
     outline: 0.1rem solid rgba(255, 255, 255, 0.16);
     color: var(--dark_200_color);
     font-size: 0.9rem;
     pointer-events: none;
 
     &.is_primary {
-        outline-color: rgba(99, 102, 241, 0.7);
+        outline-color: rgba(var(--accent_color_rgb), 0.7);
     }
 
     &.is_secondary {
@@ -453,31 +447,28 @@
     border-radius: 0.35rem;
     font-size: 0.9rem;
     font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
     pointer-events: none;
     z-index: 10;
 
     &.primary_badge {
-        background: rgba(14, 18, 32, 0.96);
+        background: rgba(10, 10, 11, 0.96);
         color: #a5b4fc;
-        outline: 0.1rem solid rgba(99, 102, 241, 0.7);
-        box-shadow: 0 0 0.8rem rgba(99, 102, 241, 0.28);
+        outline: 0.1rem solid rgba(var(--accent_color_rgb), 0.7);
+        box-shadow: none;
     }
 
     &.secondary_badge {
-        background: rgba(14, 18, 32, 0.96);
+        background: rgba(10, 10, 11, 0.96);
         color: #93c5fd;
         outline: 0.1rem solid rgba(96, 165, 250, 0.7);
-        box-shadow: 0 0 0.8rem rgba(56, 189, 248, 0.24);
+        box-shadow: none;
     }
 }
 
 .is_selected_same_language_wrapper {
     position: absolute;
     inset: 0;
-    background: rgba(14, 18, 32, 0.82);
-    backdrop-filter: blur(0.5rem);
+    background: rgba(10, 10, 11, 0.82);
     display: flex;
     justify-content: center;
     align-items: flex-start;

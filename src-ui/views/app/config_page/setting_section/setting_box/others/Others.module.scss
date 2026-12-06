@@ -42,7 +42,7 @@
     margin: auto;
     padding: 2.4rem;
     border: 0.1rem solid rgba(var(--accent_color_rgb), 0.22);
-    border-radius: 0.9rem;
+    border-radius: var(--lg_radius_card);
     background: var(--surface_2_color);
 
     h2 {

@@ -19,6 +19,7 @@ const files = walk(views).filter((f) => !outOfScope.test(f));
 const allowed = [
     // Dark text on a bright accent fill: contrast is against the accent, not the surface.
     ...[
+        ["app/main_page/color_customization/ColorThemePreview.module.scss", ".preview_composer button"],
         ["app/main_page/engines/EnginesWorkspace.module.scss", ".advanced_button"],
         ["app/main_page/guided_setup/GuidedSetup.module.scss", `.progress li[data-active="true"] span, .progress li[data-complete="true"] span`],
         ["app/main_page/guided_setup/GuidedSetup.module.scss", ".app_language_check"],
@@ -26,6 +27,9 @@ const allowed = [
         ["app/main_page/guided_setup/GuidedSetup.module.scss", ".primary_button"],
         ["app/main_page/guided_setup/TranscriptionTranslationStep.module.scss", ".inline_button"],
         ["app/main_page/main_section/live_control_rail/SessionPrimaryAction.module.scss", ".button"],
+        // The send button is an accent square; its icon draws in currentColor.
+        ["app/main_page/main_section/message_container/message_input_box/MessageInputBox.module.scss", ".message_send_icon"],
+        ["app/main_page/models/ModelsHub.module.scss", `&[data-active="true"]`],
         ["app/main_page/models/ModelsHub.module.scss", `.preset_card[data-active="true"] .preset_button`],
         ["app/main_page/sidebar_section/language_settings/transcription_engine_label/TranscriptionEngineLabel.module.scss", ".option_button.is_selected"],
     ].map(([file, selector]) => ({ file, selector, reason: "dark text on accent fill" })),

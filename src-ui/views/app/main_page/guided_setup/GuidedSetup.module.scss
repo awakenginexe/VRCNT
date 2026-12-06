@@ -29,12 +29,10 @@
     gap: 2rem;
     margin: 0 auto;
     border: 0.1rem solid rgba(var(--accent_color_rgb), 0.32);
-    border-radius: 1.4rem;
+    border-radius: var(--lg_radius_panel);
     padding: clamp(2rem, 5vw, 4.5rem);
-    background:
-        radial-gradient(circle at 50% 0%, rgba(var(--accent_color_rgb), 0.2), transparent 48%),
-        rgba(12, 17, 32, 0.46);
-    box-shadow: 0 1.5rem 4.5rem rgba(0, 0, 0, 0.32);
+    background: rgba(10, 10, 11, 0.46);
+    box-shadow: none;
     text-align: center;
 }
 
@@ -90,8 +88,6 @@
     color: var(--accent_color);
     font-size: 0.9rem;
     font-weight: 850;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
 }
 
 .intro_card h1,
@@ -119,7 +115,7 @@
 .osc_status {
     flex: 0 0 auto;
     border: 0.1rem solid rgba(var(--accent_color_rgb), 0.35);
-    border-radius: 999px;
+    border-radius: var(--lg_radius_pill);
     padding: 0.45rem 0.75rem;
     color: var(--dark_100_color);
     font-size: 0.9rem;
@@ -142,7 +138,7 @@
     align-items: center;
     gap: 0.55rem;
     border: 0.1rem solid rgba(255, 255, 255, 0.08);
-    border-radius: 0.8rem;
+    border-radius: var(--lg_radius_card);
     padding: 0.65rem 0.75rem;
     color: var(--dark_400_color);
     background: rgba(255, 255, 255, 0.025);
@@ -238,7 +234,7 @@
     justify-content: center;
     gap: 0.6rem;
     border: 0.1rem solid rgba(255, 255, 255, 0.12);
-    border-radius: 0.85rem;
+    border-radius: var(--lg_radius_card);
     padding: 0.85rem 0.65rem 0.7rem;
     color: var(--dark_300_color);
     background: rgba(255, 255, 255, 0.035);
@@ -284,7 +280,7 @@
     overflow: hidden;
     border: 0.1rem solid #ffffff20;
     border-radius: 0.5rem;
-    background: linear-gradient(180deg, var(--surface_3_color), var(--surface_1_color));
+    background: var(--surface_2_color);
 }
 
 .app_language_flag :global(.fi) {
@@ -422,7 +418,6 @@
     justify-content: center;
     padding: 1.25rem;
     background: color-mix(in srgb, var(--canvas_color) 76%, transparent);
-    backdrop-filter: blur(0.35rem);
     animation: guided_language_picker_backdrop_in 160ms ease both;
 }
 
@@ -434,10 +429,10 @@
     grid-template-rows: auto auto minmax(0, 1fr);
     overflow: hidden;
     border: 0.1rem solid rgba(var(--accent_color_rgb), 0.32);
-    border-radius: 1rem;
+    border-radius: var(--lg_radius_card);
     color: var(--dark_basic_text_color);
     background: var(--surface_overlay_color);
-    box-shadow: 0 0.75rem 1.2rem rgba(0, 0, 0, 0.42);
+    box-shadow: none;
     animation: guided_language_picker_dialog_in 180ms cubic-bezier(0.22, 0.8, 0.28, 1) both;
 }
 
@@ -716,7 +711,7 @@
     display: grid;
     gap: 1rem;
     border: 0.1rem solid rgba(255, 255, 255, 0.1);
-    border-radius: 0.95rem;
+    border-radius: var(--lg_radius_card);
     padding: 1.1rem;
     background: rgba(255, 255, 255, 0.025);
 }
@@ -801,7 +796,7 @@
     gap: 0.35rem;
     margin-top: 1rem;
     border: 0.1rem solid rgba(var(--accent_color_rgb), 0.28);
-    border-radius: 0.85rem;
+    border-radius: var(--lg_radius_card);
     padding: 1rem;
     color: var(--dark_300_color);
     background: rgba(var(--accent_color_rgb), 0.07);
@@ -816,7 +811,7 @@
 .completion_error {
     margin: 0 clamp(1.25rem, 2.7vw, 2.35rem) 1rem;
     border: 0.1rem solid color-mix(in srgb, var(--error_color) 45%, transparent);
-    border-radius: 0.8rem;
+    border-radius: var(--lg_radius_card);
     padding: 0.8rem 0.95rem;
     color: var(--error_color);
     background: color-mix(in srgb, var(--error_color) 10%, transparent);
@@ -849,7 +844,6 @@
     justify-content: center;
     padding: 1.5rem;
     background: color-mix(in srgb, var(--canvas_color) 76%, transparent);
-    backdrop-filter: blur(0.55rem);
     animation: guided_skip_backdrop_in 180ms ease both;
 }
 
@@ -858,10 +852,10 @@
     display: grid;
     gap: 0.85rem;
     border: 0.1rem solid rgba(var(--accent_color_rgb), 0.4);
-    border-radius: 1.1rem;
+    border-radius: var(--lg_radius_panel);
     padding: clamp(1.35rem, 3vw, 2rem);
     background: var(--surface_overlay_color);
-    box-shadow: 0 2rem 5rem rgba(0, 0, 0, 0.5);
+    box-shadow: none;
     animation: guided_skip_dialog_in 220ms cubic-bezier(0.22, 0.8, 0.28, 1) both;
 }
 
@@ -870,8 +864,6 @@
     color: var(--accent_color);
     font-size: 0.9rem;
     font-weight: 850;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
 }
 
 .skip_dialog_title {
@@ -916,9 +908,7 @@
 .tour_dimming_layer {
     position: absolute;
     pointer-events: none;
-    background: rgba(3, 5, 12, 0.62);
-    backdrop-filter: blur(0.2rem) saturate(80%);
-    -webkit-backdrop-filter: blur(0.2rem) saturate(80%);
+    background: rgba(10, 10, 11, 0.62);
 }
 
 .tour_spotlight {
@@ -926,12 +916,9 @@
     z-index: 1;
     box-sizing: border-box;
     border: 0.18rem solid rgba(var(--accent_color_rgb), 0.96);
-    border-radius: 1rem;
+    border-radius: var(--lg_radius_card);
     pointer-events: none;
-    box-shadow:
-        0 0 0 0.12rem rgba(0, 0, 0, 0.72),
-        0 0 2.2rem rgba(var(--accent_color_rgb), 0.52),
-        inset 0 0 1.4rem rgba(var(--accent_color_rgb), 0.08);
+    box-shadow: 0 0 0 0.12rem rgba(0, 0, 0, 0.72);
     transition:
         top 160ms ease,
         right 160ms ease,

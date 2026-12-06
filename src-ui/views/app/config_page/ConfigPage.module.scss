@@ -26,7 +26,6 @@
     position: absolute;
     inset: 0;
     background: color-mix(in srgb, var(--canvas_color) 36%, transparent);
-    backdrop-filter: blur(0.25rem);
     animation: open_scrim var(--motion_quick) var(--ease_out_quart);
 }
 

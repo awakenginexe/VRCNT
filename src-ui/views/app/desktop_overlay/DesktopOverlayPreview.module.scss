@@ -7,13 +7,13 @@
     gap: 0.7rem;
     padding: 1rem;
     border: 0.1rem solid rgba(var(--overlay_border_color_rgb), 0.72);
-    border-radius: 0.9rem;
+    border-radius: var(--lg_radius_card);
     background: color-mix(
         in srgb,
         var(--overlay_background_color) calc(var(--desktop-overlay-opacity) * 100%),
         transparent
     );
-    box-shadow: 0 1.25rem 3rem rgba(0, 0, 0, 0.5), 0 0 1.8rem rgba(var(--overlay_primary_color_rgb), 0.16);
+    box-shadow: none;
     color: var(--overlay_text_color);
     overflow: hidden;
     transform: scale(min(var(--desktop-overlay-scale), 1.08));
@@ -28,8 +28,6 @@
     color: var(--overlay_primary_color);
     font-size: 0.72rem;
     font-weight: 900;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
 
     span:last-child {
         color: var(--overlay_text_muted_color);
@@ -52,7 +50,7 @@
     min-height: 1.75rem;
     padding: 0 0.55rem;
     border: 0.1rem solid rgba(255, 255, 255, 0.08);
-    border-radius: 99rem;
+    border-radius: var(--lg_radius_pill);
     background: rgba(255, 255, 255, 0.035);
     color: var(--overlay_text_muted_color);
     font-size: 0.72rem;
@@ -65,7 +63,7 @@
 
         .status_dot {
             background: var(--overlay_success_color);
-            box-shadow: 0 0 0.6rem color-mix(in srgb, var(--overlay_success_color) 65%, transparent);
+            box-shadow: none;
         }
     }
 }
@@ -116,7 +114,6 @@
     color: var(--overlay_primary_color);
     font-size: 0.68rem;
     font-weight: 850;
-    text-transform: uppercase;
 }
 
 .message_card.sent .message_meta {

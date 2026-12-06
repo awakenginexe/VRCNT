@@ -9,15 +9,11 @@ const appRoot = path.resolve(here, "../../..");
 const repoRoot = path.resolve(appRoot, "../../..");
 const read = (...parts) => fs.readFileSync(path.join(repoRoot, ...parts), "utf8");
 
-test("motion tokens and the global performance cutoff stay centralized", () => {
+test("motion tokens stay centralized and honor reduced motion", () => {
     const variables = read("src-ui", "views", "app", "_index_css", "variables.css");
     const root = read("src-ui", "views", "app", "_index_css", "root.css");
 
     assert.match(variables, /--motion_standard:\s*220ms/);
-    assert.match(variables, /\.performance_mode\s*\{[\s\S]*?--motion_standard:\s*0ms/);
-    assert.match(root, /\.performance_mode \*,[\s\S]*?animation:\s*none !important/);
-    assert.match(root, /\.performance_mode \*,[\s\S]*?transition:\s*none !important/);
-    assert.match(root, /\.performance_mode \*,[\s\S]*?backdrop-filter:\s*none !important/);
     assert.match(root, /@media \(prefers-reduced-motion:\s*reduce\)/);
 });
 

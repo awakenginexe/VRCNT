@@ -61,7 +61,7 @@
     background-color: var(--surface_overlay_color);
     border: 0.1rem solid rgba(var(--accent_color_rgb), 0.24);
     border-radius: 0.6rem;
-    box-shadow: 0 1.2rem 3.2rem rgba(0, 0, 0, 0.34);
+    box-shadow: none;
     display: flex;
     flex-direction: column;
     gap: 0.1rem;

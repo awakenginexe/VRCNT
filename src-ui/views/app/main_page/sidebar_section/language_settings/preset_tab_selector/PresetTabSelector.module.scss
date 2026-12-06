@@ -4,7 +4,7 @@
     justify-content: space-between;
     gap: 0.5rem;
     padding: 0.4rem;
-    border-radius: 1.4rem;
+    border-radius: var(--lg_radius_panel);
     background: var(--surface_control_color);
     border: 0.1rem solid rgba(var(--accent_color_rgb), 0.12);
 }
@@ -15,7 +15,7 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    border-radius: 1rem;
+    border-radius: var(--lg_radius_card);
     color: var(--dark_400_color);
     cursor: pointer;
     border: 0.1rem solid transparent;
@@ -36,7 +36,7 @@
         cursor: default;
         pointer-events: none;
         border-color: var(--primary_600_color);
-        box-shadow: var(--shadow_control_hover);
+        box-shadow: none;
     }
 }
 

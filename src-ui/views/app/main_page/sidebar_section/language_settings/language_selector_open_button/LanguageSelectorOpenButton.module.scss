@@ -46,8 +46,6 @@
     color: var(--dark_400_color);
     font-size: 1rem;
     font-weight: 900;
-    letter-spacing: 0.05rem;
-    text-transform: uppercase;
 }
 
 .dropdown_menu_container {
@@ -60,7 +58,7 @@
     justify-content: flex-start;
     align-items: center;
     border: 0.1rem solid rgba(var(--accent_color_rgb), 0.16);
-    border-radius: 1.7rem;
+    border-radius: var(--lg_radius_panel);
     cursor: pointer;
     transition:
         background-color var(--transition_ui),
@@ -130,7 +128,6 @@
         overflow: hidden;
         color: var(--dark_400_color);
         font-size: 0.9rem;
-        letter-spacing: 0.08rem;
         text-overflow: ellipsis;
         white-space: nowrap;
     }
@@ -138,7 +135,7 @@
     .dropdown_menu_container {
         min-height: 4.2rem;
         padding: 0.6rem 2.5rem 0.6rem 0.9rem;
-        border-radius: 0.9rem;
+        border-radius: var(--lg_radius_card);
         background: var(--surface_control_color);
     }
 
@@ -178,35 +175,25 @@
     border-bottom: 0.1rem solid rgba(255, 255, 255, 0.06);
     transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 
+    // "My language" is where translations land, so it carries the translation color.
     &[data-selector-key="your_translation_language"] {
-        border-left: 0.35rem solid rgba(251, 191, 36, 0.6);
 
-        .category_svg {
-            color: #fbbf24;
-            filter: drop-shadow(0 0 0.4rem rgba(251, 191, 36, 0.2));
-        }
-
-        .title {
-            color: var(--dark_150_color);
+        .category_svg,
+        .title,
+        .selected_language,
+        .arrow_left_svg {
+            color: var(--accent_color);
         }
 
         .dropdown_menu_container {
-            border: 0.1rem solid rgba(255, 255, 255, 0.08);
-            background: rgba(255, 255, 255, 0.04);
-            border-radius: 0.45rem;
+            border: 0.1rem solid var(--palette_border_color);
+            background: var(--surface_2_color);
+            border-radius: var(--lg_radius_pill);
 
             &:hover {
-                border-color: rgba(251, 191, 36, 0.5);
-                background: rgba(255, 255, 255, 0.08);
+                border-color: color-mix(in srgb, var(--accent_color) 50%, transparent);
+                background: var(--surface_3_color);
             }
-        }
-
-        .selected_language {
-            color: #fbbf24;
-        }
-
-        .arrow_left_svg {
-            color: #fbbf24;
         }
     }
 
@@ -222,7 +209,6 @@
     .title {
         color: var(--dark_350_color);
         font-size: 0.9rem;
-        letter-spacing: 0.07rem;
     }
 
     .dropdown_menu_container {
@@ -231,7 +217,7 @@
         border-radius: 0.45rem;
         background: rgba(255, 255, 255, 0.04);
         border: 0.1rem solid rgba(255, 255, 255, 0.08);
-        box-shadow: inset 0 0.1rem 0 0 rgba(255, 255, 255, 0.06);
+        box-shadow: none;
         transition: all 0.2s ease;
 
         &:hover {
@@ -268,7 +254,7 @@
 
     .dropdown_menu_container {
         min-height: 4.6rem;
-        border-radius: 1rem;
+        border-radius: var(--lg_radius_card);
     }
 
     .dropdown_menu_container:focus-visible {

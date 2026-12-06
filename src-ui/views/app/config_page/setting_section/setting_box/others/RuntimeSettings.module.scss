@@ -52,18 +52,12 @@
     gap: 1.5rem;
     padding: 2.4rem;
     transform: translate(-50%, -50%);
-    border: 0.1rem solid rgba(var(--accent_color_rgb), 0.4);
-    border-radius: 0.9rem;
+    border: 0.1rem solid var(--palette_border_color);
+    border-radius: var(--lg_radius_panel);
     background: var(--surface_2_color);
-    box-shadow: 0 1.2rem 4rem rgba(0, 0, 0, 0.35);
 
     h4 { color: var(--dark_basic_text_color); font-size: 1.8rem; }
     p { color: var(--dark_400_color); font-size: 1.35rem; line-height: 1.55; }
-}
-
-:global(html:not(.performance_mode)) .confirmation {
-    background: color-mix(in srgb, var(--canvas_color) 94%, var(--palette_surface_2_color));
-    backdrop-filter: blur(1.2rem) saturate(1.15);
 }
 
 .confirmation_actions {

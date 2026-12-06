@@ -55,15 +55,15 @@ class ColorPaletteTests(unittest.TestCase):
 
     def test_new_text_defaults_match_frontend(self):
         defaults = config_module.APP_COLOR_PALETTE_DEFAULTS
-        self.assertEqual(defaults["textMuted"], "#B8C4D6")
-        self.assertEqual(defaults["textSubtle"], "#93A1B8")
+        self.assertEqual(defaults["textMuted"], "#A1A1AA")
+        self.assertEqual(defaults["textSubtle"], "#8E8E95")
 
     def test_upgrades_untouched_legacy_text_colors(self):
         out = config_module._upgrade_legacy_text_colors(
             {"textMuted": "#94a3b8", "textSubtle": "#64748B"}
         )
-        self.assertEqual(out["textMuted"], "#B8C4D6")
-        self.assertEqual(out["textSubtle"], "#93A1B8")
+        self.assertEqual(out["textMuted"], "#A1A1AA")
+        self.assertEqual(out["textSubtle"], "#8E8E95")
 
     def test_keeps_custom_text_colors(self):
         src = {"textMuted": "#FF0000", "textSubtle": "#123456", "primary": "#64748B"}
@@ -80,8 +80,8 @@ class ColorPaletteTests(unittest.TestCase):
             instance.init_config()
             instance._PATH_CONFIG = path
             instance.load_config()
-            self.assertEqual(instance._APP_COLOR_PALETTE["textMuted"], "#B8C4D6")
-            self.assertEqual(instance._APP_COLOR_PALETTE["textSubtle"], "#93A1B8")
+            self.assertEqual(instance._APP_COLOR_PALETTE["textMuted"], "#A1A1AA")
+            self.assertEqual(instance._APP_COLOR_PALETTE["textSubtle"], "#8E8E95")
 
     def test_overlay_renderer_accepts_custom_palette(self):
         colors = OverlayImage.resolveOverlayColors(

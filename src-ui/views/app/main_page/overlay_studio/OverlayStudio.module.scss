@@ -42,8 +42,6 @@
     color: var(--accent_color);
     font-size: 0.9rem;
     font-weight: 850;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
 }
 
 .hero h1,
@@ -86,7 +84,7 @@
     &:hover {
         border-color: rgba(var(--accent_color_rgb), 0.75);
         background: rgba(var(--accent_color_rgb), 0.2);
-        box-shadow: 0 0 1.3rem rgba(var(--accent_color_rgb), 0.17);
+        box-shadow: none;
     }
 
     &:focus-visible {
@@ -156,7 +154,7 @@
     justify-content: center;
     margin-top: 1.25rem;
     padding: clamp(1.25rem, 3vw, 2.5rem);
-    border-radius: 0.85rem;
+    border-radius: var(--lg_radius_card);
     background: #040306;
     overflow: hidden;
 }
@@ -177,8 +175,6 @@
     color: var(--dark_300_color);
     font-size: 0.9rem;
     font-weight: 850;
-    letter-spacing: 0.045em;
-    text-transform: uppercase;
 
     strong {
         color: var(--primary_150_color);
@@ -290,7 +286,7 @@
         position: absolute;
         top: 0.12rem;
         left: 0.15rem;
-        border-radius: 99rem;
+        border-radius: var(--lg_radius_pill);
         background: var(--dark_450_color);
         transition: var(--transition_ui);
     }
@@ -304,7 +300,7 @@
     &::after {
         transform: translateX(1.08rem);
         background: var(--primary_150_color);
-        box-shadow: 0 0 0.6rem rgba(var(--accent_color_rgb), 0.25);
+        box-shadow: none;
     }
 }
 
@@ -357,7 +353,7 @@
         border-color: rgba(var(--accent_color_rgb), 0.55);
         background: rgba(var(--accent_color_rgb), 0.16);
         color: var(--primary_150_color);
-        box-shadow: 0 0 0.8rem rgba(var(--accent_color_rgb), 0.12);
+        box-shadow: none;
     }
 
     &:hover,
@@ -378,10 +374,8 @@
     justify-content: center;
     margin: 1rem 0;
     padding: 1rem;
-    border-radius: 0.85rem;
-    background:
-        radial-gradient(circle at 50% 0%, rgba(var(--vr-accent-rgb), 0.18), transparent 60%),
-        #050409;
+    border-radius: var(--lg_radius_card);
+    background: #050409;
 }
 
 .vr_frame {
@@ -392,7 +386,7 @@
     border: 0.1rem solid rgba(var(--vr-accent-rgb), 0.58);
     border-radius: 0.7rem;
     background: rgba(0, 0, 0, calc(0.6 * var(--vr-background-opacity, var(--vr-opacity))));
-    box-shadow: 0 0 1.3rem rgba(var(--vr-accent-rgb), 0.2);
+    box-shadow: none;
     color: var(--dark_100_color);
 
     &[data-border-enabled="false"] {
@@ -410,8 +404,6 @@
         color: var(--vr-accent);
         font-size: 0.9rem;
         font-weight: 850;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
     }
 
     strong {
@@ -446,7 +438,7 @@
     margin-top: 0.35rem;
     padding: 0.9rem;
     border: 0.1rem solid rgba(var(--accent_color_rgb), 0.22);
-    border-radius: 0.85rem;
+    border-radius: var(--lg_radius_card);
     background: rgba(255, 255, 255, 0.035);
 }
 
@@ -516,17 +508,15 @@
     margin-top: 0.35rem;
     padding: 0.95rem;
     border: 0.1rem solid rgba(var(--warning_color_rgb), 0.58);
-    border-radius: 0.85rem;
+    border-radius: var(--lg_radius_card);
     background: rgba(var(--warning_color_rgb), 0.08);
-    box-shadow: inset 0 0.1rem 0 0 rgba(255, 255, 255, 0.08);
+    box-shadow: none;
 }
 
 .sample_text_panel[data-active="true"] {
     border-color: color-mix(in srgb, var(--error_color) 88%, transparent);
     background: color-mix(in srgb, var(--error_color) 14%, transparent);
-    box-shadow:
-        0 0 1.4rem color-mix(in srgb, var(--error_color) 20%, transparent),
-        inset 0 0.1rem 0 0 rgba(255, 255, 255, 0.12);
+    box-shadow: none;
 }
 
 .sample_text_button {
@@ -549,7 +539,7 @@
     &:focus-visible {
         border-color: rgba(var(--warning_color_rgb), 1);
         background: rgba(var(--warning_color_rgb), 0.3);
-        box-shadow: 0 0 1rem rgba(var(--warning_color_rgb), 0.2);
+        box-shadow: none;
     }
 
     &:focus-visible {
@@ -566,7 +556,7 @@
     &:hover,
     &:focus-visible {
         background: color-mix(in srgb, var(--error_color) 45%, transparent);
-        box-shadow: 0 0 1rem color-mix(in srgb, var(--error_color) 28%, transparent);
+        box-shadow: none;
     }
 }
 
@@ -605,8 +595,6 @@
     color: var(--dark_350_color);
     font-size: 0.9rem;
     font-weight: 850;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
 
     select {
         width: 100%;

@@ -11,25 +11,18 @@ const app = readSource("../../../App.jsx");
 const rule = (selector) => [...styles.matchAll(new RegExp("\\n" + selector.replace(".", "\\.") + "\\s*(?:,[^{]*)?\\{([\\s\\S]*?)\\n\\}", "g"))].map((m) => m[1]).join("\n");
 const remValue = (block, prop) => Number(block.match(new RegExp("(?:^|[\\s;])" + prop + ":\\s*([\\d.]+)rem"))?.[1]);
 
-test("nav is a pill capsule that scrolls instead of clipping", () => {
+test("nav is a row of underline tabs that scrolls instead of clipping", () => {
     const block = rule(".navigation");
-    assert.match(block, /border-radius:\s*(999px|var\(--lg_radius_pill\))/);
     assert.match(block, /overflow-x:\s*auto/);
-    assert.match(block, /@include liquid_glass\(control/);
+    assert.doesNotMatch(block, /liquid_glass|border-radius/);
+    assert.match(styles, /&\[data-active="true"\]\s*\{[^}]*border-bottom-color:\s*var\(--accent_color\)/);
 });
 
-test("refraction degrades to plain blur", () => {
-    const block = rule(".navigation");
-    // The mixin supplies the plain blur; url() refraction is gated so browsers that reject it keep that blur.
-    assert.match(block, /@include liquid_glass\(control[\s\S]*@supports \(backdrop-filter: url\(#a\)\)\s*\{\s*backdrop-filter:[^;]*url\(#lg-refract\)/);
-    assert.equal(styles.match(/url\(#lg-refract\)/g)?.length, 1, "refraction must only appear inside @supports");
-});
-
-test("nav strip is a palette tint, not its own backdrop root", () => {
+test("nav strip is the flat black canvas with a hairline", () => {
     const block = rule(".container");
-    assert.doesNotMatch(block, /backdrop-filter/, "a backdrop root stops the capsule refracting the wallpaper");
-    assert.doesNotMatch(block, /rgba\(10,\s*14,\s*25/);
-    assert.match(block, /background:\s*var\(--lg_tint\)/);
+    assert.doesNotMatch(block, /backdrop-filter/, "the nav strip stays flat");
+    assert.match(block, /background:\s*var\(--canvas_color\)/);
+    assert.match(block, /border-bottom:\s*0\.1rem solid var\(--palette_border_color\)/);
 });
 
 test("tabs are text-only and readable", () => {
@@ -37,25 +30,21 @@ test("tabs are text-only and readable", () => {
     assert.doesNotMatch(styles, /navigation_icon/);
     const block = rule(".navigation_item");
     assert.ok(remValue(block, "font-size") >= 1);
-    assert.match(block, /border-radius:\s*(999px|var\(--lg_radius_pill\))/);
+    assert.match(block, /border-radius:\s*0/);
     assert.match(block, /color:\s*var\(--dark_(200|150|100)_color\)/);
     assert.doesNotMatch(block, /color:\s*var\(--dark_400_color\)/);
 });
 
-test("update and health pills are readable capsules", () => {
+test("update and health chips are readable", () => {
     for (const selector of [".update_button", ".session_health"]) {
         const block = rule(selector);
-        assert.match(block, /border-radius:\s*999px/);
+        assert.match(block, /border-radius:\s*var\(--lg_radius_pill\)/);
         assert.ok(remValue(block, "font-size") >= 1);
     }
     assert.ok(remValue(rule(".runtime_badge"), "font-size") >= 0.9);
 });
 
-test("App renders the lg-refract filter once", () => {
-    assert.equal(app.match(/id="lg-refract"/g)?.length, 1);
-});
-
-test("the capsule shrinks to its content", () => {
+test("the tab row shrinks to its content", () => {
     assert.match(rule(".navigation"), /flex:\s*0\s+1\s+auto/);
     assert.doesNotMatch(styles, /\.navigation\s*\{[^}]*flex:\s*1\s+1/);
 });

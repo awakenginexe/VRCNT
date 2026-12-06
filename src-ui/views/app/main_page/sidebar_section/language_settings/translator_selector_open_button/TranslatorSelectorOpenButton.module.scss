@@ -19,7 +19,7 @@
     margin: 0;
     padding: 1rem 1.2rem;
     border: 0.1rem solid rgba(var(--accent_color_rgb), 0.14);
-    border-radius: 1.4rem;
+    border-radius: var(--lg_radius_panel);
     background: var(--surface_2_color);
     cursor: pointer;
     &:hover {
@@ -45,8 +45,6 @@
         color: var(--dark_400_color);
         font-size: 1rem;
         font-weight: 900;
-        letter-spacing: 0.05rem;
-        text-transform: uppercase;
     }
 }
 

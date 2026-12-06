@@ -9,10 +9,8 @@
     transition: all var(--transition_ui);
 
     &:focus-within {
-        border-color: rgba(99, 102, 241, 0.7);
-        box-shadow:
-            0 0 2rem rgba(99, 102, 241, 0.3),
-            inset 0 0.1rem 0.1rem 0 rgba(255, 255, 255, 0.18);
+        border-color: rgba(var(--accent_color_rgb), 0.7);
+        box-shadow: none;
     }
 }
 
@@ -56,17 +54,17 @@
     max-width: 8rem;
     height: 100%;
     font-size: 1.1rem;
-    background: linear-gradient(135deg, #6366f1, #38bdf8);
+    background: var(--accent_color);
     border: 0.1rem solid rgba(255, 255, 255, 0.2);
-    border-radius: 0.85rem;
-    box-shadow: 0 0 1.2rem rgba(99, 102, 241, 0.2), inset 0 0.1rem 0 0 rgba(255, 255, 255, 0.2);
+    border-radius: var(--lg_radius_card);
+    box-shadow: none;
     aspect-ratio: 1 / 1;
     cursor: pointer;
     transition: all var(--transition_ui);
 
     &:hover {
         transform: translateY(-0.15rem) scale(1.02);
-        box-shadow: 0 0 1.6rem rgba(99, 102, 241, 0.3), inset 0 0.1rem 0 0 rgba(255, 255, 255, 0.25);
+        box-shadow: none;
         filter: brightness(1.1);
     }
 
@@ -78,6 +76,5 @@
 
 .message_send_icon {
     width: 2.2rem;
-    color: #ffffff;
-    filter: drop-shadow(0 0.1rem 0.2rem rgba(0, 0, 0, 0.3));
+    color: var(--dark_900_color);
 }

@@ -21,9 +21,7 @@
     max-height: min(28rem, calc(100vh - 2rem));
     box-sizing: border-box;
     overflow-y: auto;
-    box-shadow:
-        inset 0 0.1rem 0.1rem 0 rgba(255, 255, 255, 0.18),
-        0 1.6rem 4.4rem rgba(0, 0, 0, 0.6);
+    box-shadow: none;
 
     .wrapper {
         padding: 0.55rem;
@@ -74,10 +72,10 @@
     justify-content: center;
     padding: 0.65rem;
     border: 0.1rem solid rgba(255, 255, 255, 0.08);
-    border-radius: 0.9rem;
+    border-radius: var(--lg_radius_card);
     background: rgba(255, 255, 255, 0.04);
     color: var(--dark_200_color);
-    box-shadow: inset 0 0.1rem 0 0 rgba(255, 255, 255, 0.06);
+    box-shadow: none;
     cursor: pointer;
     text-align: center;
     transition: all var(--transition_ui);
@@ -86,7 +84,7 @@
         border-color: rgba(255, 255, 255, 0.22);
         background: rgba(255, 255, 255, 0.08);
         transform: translateY(-0.1rem);
-        box-shadow: 0 0.4rem 1.4rem rgba(0, 0, 0, 0.2);
+        box-shadow: none;
     }
 
     &:focus-visible {
@@ -100,12 +98,10 @@
     }
 
     &.is_selected {
-        border-color: rgba(99, 102, 241, 0.7);
-        background: linear-gradient(135deg, rgba(99, 102, 241, 0.32), rgba(56, 189, 248, 0.18));
+        border-color: rgba(var(--accent_color_rgb), 0.7);
+        background: rgba(var(--accent_color_rgb), 0.16);
         color: #ffffff;
-        box-shadow:
-            0 0 1.6rem rgba(99, 102, 241, 0.35),
-            inset 0 0.1rem 0 0 rgba(255, 255, 255, 0.25);
+        box-shadow: none;
     }
 
     &:not(.is_available) {
@@ -126,7 +122,6 @@
     height: 2rem;
     flex: 0 0 auto;
     margin-right: 0.55rem;
-    filter: drop-shadow(0 0.15rem 0.35rem rgba(0, 0, 0, 0.24));
 }
 
 @keyframes engine_menu_in {

@@ -27,8 +27,6 @@
     color: var(--accent_color);
     font-size: 0.9rem;
     font-weight: 850;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
 }
 
 .description {
@@ -76,7 +74,7 @@
 .group {
     padding: 0.85rem;
     border: 0.1rem solid var(--border_subtle_color);
-    border-radius: 0.75rem;
+    border-radius: var(--lg_radius_card);
     background: var(--surface_1_color);
 }
 
@@ -86,8 +84,6 @@
     h3 {
         color: var(--dark_200_color);
         font-size: 0.9rem;
-        letter-spacing: 0.04em;
-        text-transform: uppercase;
     }
 
     p {

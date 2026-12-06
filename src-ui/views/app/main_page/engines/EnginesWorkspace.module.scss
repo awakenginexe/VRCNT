@@ -41,8 +41,6 @@
     color: var(--accent_color);
     font-size: 0.9rem;
     font-weight: 850;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
 }
 
 .hero h1,
@@ -93,24 +91,10 @@
 .source_card {
     min-width: 0;
     padding: 1.15rem;
-    border-left-width: 0.28rem;
+    border-color: color-mix(in srgb, var(--accent_color) 32%, var(--palette_border_color));
 }
 
-.source_card[data-source="speaking"] {
-    border-left-color: var(--palette_sent_color);
-}
-
-.source_card[data-source="target"] {
-    border-left-color: var(--palette_received_color);
-}
-
-.source_card[data-accent="violet"] {
-    border-left-color: #a78bfa;
-}
-
-.source_card[data-accent="teal"] {
-    border-left-color: #5be2b5;
-}
+.source_card .card_title { color: var(--accent_color); }
 
 .card_header,
 .section_heading {
@@ -137,7 +121,7 @@
 
 .source_badge {
     flex: 0 0 auto;
-    border-radius: 999rem;
+    border-radius: var(--lg_radius_pill);
     padding: 0.35rem 0.55rem;
     color: var(--dark_200_color);
     background: rgba(255, 255, 255, 0.08);
@@ -240,12 +224,12 @@
 
 .model_status_row span[data-status="installed"],
 .model_status_row span[data-status="cloud"] {
-    color: #5be2b5;
+    color: var(--success_bc_color);
 }
 
 .model_status_row span[data-status="download_required"],
 .model_status_row span[data-status="unavailable"] {
-    color: #f8c36a;
+    color: var(--warning_color);
 }
 
 .model_status_row button {
@@ -367,8 +351,6 @@
     color: var(--dark_400_color);
     font-size: 0.9rem;
     font-weight: 800;
-    letter-spacing: 0.07em;
-    text-transform: uppercase;
 }
 
 .hardware_metrics dd {
@@ -441,7 +423,7 @@
     .source_card,
     .provider_card,
     .hardware_card {
-        border-radius: 0.85rem;
+        border-radius: var(--lg_radius_card);
     }
 
     .hero,

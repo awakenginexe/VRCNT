@@ -26,13 +26,13 @@ test("the app and desktop overlay use one editable semantic visual system", () =
     assert.doesNotMatch(variables, /\.theme-midnight-purple|\.theme-emerald-green|\.theme-sakura-pink/);
     const appVariables = getAppCssVariables();
     assert.equal(appVariables["--accent_color"], "#38BDF8");
-    assert.equal(appVariables["--bg_gradient_start"], "#060810");
+    assert.equal(appVariables["--bg_gradient_start"], "#000000");
     assert.equal(appVariables["--success_color"], "#5BE2B5");
-    assert.equal(appVariables["--canvas_color"], "#060810");
+    assert.equal(appVariables["--canvas_color"], "#000000");
     assert.match(variables, /--palette_primary_color:\s*#38BDF8/i);
-    assert.match(variables, /--palette_background_start_color:\s*#060810/i);
+    assert.match(variables, /--palette_background_start_color:\s*#000000/i);
     assert.match(variables, /--palette_success_color:\s*#5BE2B5/i);
-    assert.match(variables, /--palette_canvas_color:\s*#060810/i);
+    assert.match(variables, /--palette_canvas_color:\s*#000000/i);
     assert.match(variables, /--surface_overlay_color:/);
     assert.doesNotMatch(mainSection, /91,\s*226,\s*181/);
     assert.match(configPage, /var\(--canvas_color\)/);
@@ -40,7 +40,7 @@ test("the app and desktop overlay use one editable semantic visual system", () =
     assert.match(messageContainer, /@include liquid_glass\(card/);
     assert.doesNotMatch(messageLog, /color:\s*var\(--success_bc_color\)/);
     assert.doesNotMatch(messageLog, /color-mix\(in srgb,\s*var\(--success_bc_color\)/);
-    assert.match(messageLog, /&\.sent_message\s*\{\s*color:\s*var\(--primary_200_color\)/);
+    assert.match(messageLog, /&\.sent_message\s*\{\s*color:\s*var\(--accent_color\)/);
     assert.doesNotMatch(messageSubMenu, /var\(--sent_400_color\)/);
     assert.match(messageSubMenu, /color:\s*var\(--accent_color\)/);
     assert.match(messageSubMenu, /background-color:\s*var\(--accent_color\)/);

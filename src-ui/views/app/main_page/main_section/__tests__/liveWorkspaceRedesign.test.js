@@ -189,7 +189,7 @@ test("translator popout matches the quick model selector visual treatment", () =
     assert.match(translatorStyles, /\.box\s*\{[\s\S]*border:\s*0\.1rem\s+solid\s+rgba\(255,\s*255,\s*255,\s*0\.08\)/);
     assert.match(
         translatorStyles,
-        /&\.is_primary\s*\{[\s\S]*linear-gradient\(135deg,\s*rgba\(99,\s*102,\s*241,\s*0\.32\),\s*rgba\(56,\s*189,\s*248,\s*0\.18\)\)/,
+        /&\.is_primary\s*\{[\s\S]*background:\s*rgba\(var\(--accent_color_rgb\),\s*0\.16\)/,
     );
     assert.match(translatorStyles, /\.parallel_controls\s*\{[\s\S]*background:\s*rgba\(255,\s*255,\s*255,\s*0\.04\)/);
     assert.doesNotMatch(translatorStyles, /background:\s*var\(--surface_overlay_color\)/);

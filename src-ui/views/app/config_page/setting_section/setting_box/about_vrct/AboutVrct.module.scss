@@ -12,7 +12,7 @@
 .lineage,
 .disclaimer {
     border: 0.1rem solid var(--border_subtle_color);
-    border-radius: 1rem;
+    border-radius: var(--lg_radius_card);
     background-color: var(--surface_1_color);
 }
 
@@ -53,7 +53,7 @@
 
 .version {
     padding: 0.35rem 0.7rem;
-    border-radius: 999rem;
+    border-radius: var(--lg_radius_pill);
     background-color: rgba(var(--accent_color_rgb), 0.12);
     color: var(--primary_150_color);
     font-size: 1.1rem;
@@ -122,7 +122,7 @@
     min-width: 0;
     padding: 1.3rem 1.4rem;
     border: 0.1rem solid var(--border_subtle_color);
-    border-radius: 0.8rem;
+    border-radius: var(--lg_radius_card);
     background-color: var(--surface_2_color);
     transition:
         border-color var(--motion_feedback),
