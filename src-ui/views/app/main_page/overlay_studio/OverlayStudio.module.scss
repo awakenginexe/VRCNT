@@ -261,6 +261,8 @@
     font-size: 0.9rem;
     font-weight: 750;
     cursor: pointer;
+    // Holds the hidden checkbox inside the scrolling panel; focusing it must not scroll the page.
+    position: relative;
 
     input {
         position: absolute;

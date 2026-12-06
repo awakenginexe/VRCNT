@@ -102,3 +102,13 @@ test("overlay message text size is localized and independent from overall overla
         assert.match(source, /message_text_size:/, `${locale} is missing Message Text Size`);
     }
 });
+
+test("toggle checkboxes stay inside their label, so clicking one does not scroll the page away", () => {
+    const styles = readSource("../../overlay_studio/OverlayStudio.module.scss");
+    const block = styles.match(/\.toggle_row,\s*\.switch_label\s*\{([\s\S]*?)\n\}/)?.[1] ?? "";
+
+    // The hidden checkbox is absolutely positioned. Without a positioned label it
+    // escapes the scrolling panel, and focusing it scrolls the whole page up.
+    assert.match(block, /input\s*\{[^}]*position:\s*absolute/);
+    assert.match(block.replace(/input\s*\{[^}]*\}/, ""), /position:\s*relative;/);
+});
