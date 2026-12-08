@@ -35,9 +35,9 @@ export const ColorThemePreview = ({ palette = {}, labels = {} }) => {
             <aside className={styles.preview_rail}>
                 <span className={styles.preview_kicker}>{copy.controls}</span>
                 <strong>{copy.session}</strong>
-                <div className={styles.preview_status}><span /> {copy.translation} <b>{copy.ready}</b></div>
-                <div className={styles.preview_status}><span /> {copy.speaking} <b>{copy.ready}</b></div>
-                <div className={styles.preview_status}><span /> {copy.listening} <b>{copy.ready}</b></div>
+                <div className={styles.preview_status} data-role="translate"><span /> {copy.translation} <b>{copy.ready}</b></div>
+                <div className={styles.preview_status} data-role="speak"><span /> {copy.speaking} <b>{copy.ready}</b></div>
+                <div className={styles.preview_status} data-role="listen"><span /> {copy.listening} <b>{copy.ready}</b></div>
             </aside>
             <main className={styles.preview_main}>
                 <div className={styles.preview_heading}>

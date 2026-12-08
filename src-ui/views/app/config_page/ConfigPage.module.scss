@@ -26,7 +26,6 @@
     position: absolute;
     inset: 0;
     background: color-mix(in srgb, var(--canvas_color) 36%, transparent);
-    backdrop-filter: blur(0.25rem);
     animation: open_scrim var(--motion_quick) var(--ease_out_quart);
 }
 
@@ -39,15 +38,16 @@
     border-top: 0.1rem solid var(--border_subtle_color);
 }
 
+// Settings is the last tab, so it always arrives from the right like the other pages.
 @keyframes open_settings {
     from {
         opacity: 0;
-        transform: translateY(1rem) scale(0.992);
+        transform: translateX(4rem);
     }
 
     to {
         opacity: 1;
-        transform: translateY(0) scale(1);
+        transform: translateX(0);
     }
 }
 

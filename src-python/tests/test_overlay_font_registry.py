@@ -56,6 +56,21 @@ class ManagedOverlayFontRegistryTests(unittest.TestCase):
         legacy = config_module._overlay_large_validator({"ui_scaling": 1.0}, config)
         self.assertEqual(legacy["message_text_scale"], 1.0)
 
+    def test_cjk_punctuation_stays_in_the_cjk_run(self):
+        # Full-width commas and CJK stops have no glyph in the Latin pack; they rendered as boxes.
+        self.assertEqual(
+            [run.pack_id for run in self.registry.resolve_runs("你好，很高興認識你。", language="Chinese Traditional")],
+            ["cjk-traditional"],
+        )
+        self.assertEqual(
+            [run.pack_id for run in self.registry.resolve_runs("你好，世界、「再见」")],
+            ["cjk-simplified"],
+        )
+        self.assertEqual(
+            [run.pack_id for run in self.registry.resolve_runs("こんにちは、世界。")],
+            ["japanese"],
+        )
+
     def test_missing_optional_pack_returns_system_fallback_without_blocking(self):
         runs = self.registry.resolve_runs("አማርኛ English")
         self.assertTrue(runs[0].uses_system_fallback)

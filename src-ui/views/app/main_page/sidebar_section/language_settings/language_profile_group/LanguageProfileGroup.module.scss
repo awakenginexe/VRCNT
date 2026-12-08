@@ -1,15 +1,21 @@
 @import "@scss_mixins";
 
 .role_card {
+    --role: var(--accent_color);
     display: flex;
     flex-direction: column;
     gap: 0.9rem;
     width: 100%;
     padding: 1.2rem;
-    border: 0.1rem solid rgba(var(--accent_color_rgb), 0.16);
-    border-radius: 1.4rem;
+    border: 0.1rem solid color-mix(in srgb, var(--role) 32%, var(--palette_border_color));
+    border-radius: var(--lg_radius_card);
     background: var(--surface_1_color);
 }
+
+// Same color as the service switch that feeds this card; grey while that service is off.
+.role_card[data-group="speaking"] { --role: var(--role_speak_color); }
+.role_card[data-group="target"] { --role: var(--role_listen_color); }
+.role_card[data-inactive] { --role: var(--palette_text_subtle_color); }
 
 .role_header,
 .role_identity,
@@ -33,15 +39,11 @@
 .role_icon {
     width: 1.6rem;
     flex-shrink: 0;
-    color: var(--dark_400_color);
-
-    &.is_active {
-        color: var(--primary_250_color);
-    }
+    color: var(--role);
 }
 
 .role_title {
-    color: var(--dark_150_color);
+    color: var(--role);
     font-size: 1.15rem;
     font-weight: 900;
     line-height: 1.25;
@@ -51,7 +53,7 @@
 .language_count {
     flex-shrink: 0;
     padding: 0.3rem 0.7rem;
-    border-radius: 99rem;
+    border-radius: var(--lg_radius_pill);
     background: rgba(var(--accent_color_rgb), 0.1);
     color: var(--primary_200_color);
     font-size: 0.9rem;
@@ -78,13 +80,14 @@
     min-width: 0;
     min-height: 4.6rem;
     overflow: hidden;
-    border: 0.1rem solid rgba(var(--accent_color_rgb), 0.14);
-    border-radius: 1rem;
+    // The outline names the service the language belongs to.
+    border: 0.1rem solid color-mix(in srgb, var(--role) 55%, transparent);
+    border-radius: var(--lg_radius_card);
     background: var(--surface_2_color);
 
     &.state_paused,
     &.state_outgoing-only {
-        border-color: rgba(var(--accent_color_rgb), 0.08);
+        border-color: color-mix(in srgb, var(--role) 25%, transparent);
         background: color-mix(in srgb, var(--surface_2_color) 88%, var(--dark_900_color));
     }
 }
@@ -188,7 +191,7 @@
     min-height: 3.5rem;
     padding: 0.55rem 0.9rem;
     border: 0.1rem solid rgba(var(--accent_color_rgb), 0.22);
-    border-radius: 0.9rem;
+    border-radius: var(--lg_radius_card);
     background: transparent;
     color: var(--primary_200_color);
     font-size: 0.95rem;
@@ -243,11 +246,8 @@
 
     .role_title {
         overflow: hidden;
-        color: var(--dark_400_color);
         font-size: 0.9rem;
-        letter-spacing: 0.08rem;
         text-overflow: ellipsis;
-        text-transform: uppercase;
         white-space: nowrap;
     }
 
@@ -267,7 +267,7 @@
     .language_chip {
         min-height: 4.2rem;
         flex: 1 1 12rem;
-        border-radius: 0.9rem;
+        border-radius: var(--lg_radius_card);
         background: var(--surface_control_color);
     }
 
@@ -305,7 +305,7 @@
     .add_button {
         min-height: 3rem;
         padding: 0.4rem 0.7rem;
-        border-radius: 0.8rem;
+        border-radius: var(--lg_radius_card);
         font-size: 0.9rem;
     }
 
@@ -331,65 +331,21 @@
     border-bottom: 0.1rem solid rgba(255, 255, 255, 0.06);
     transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 
-    &[data-group="speaking"] {
-        border-left: 0.35rem solid rgba(56, 189, 248, 0.6);
-
-        .role_icon {
-            color: #38bdf8;
-            filter: drop-shadow(0 0 0.4rem rgba(56, 189, 248, 0.2));
-        }
-
-        .role_title {
-            color: var(--dark_150_color);
-        }
-
-        .language_count {
-            border: 0.1rem solid rgba(56, 189, 248, 0.25);
-            background: rgba(56, 189, 248, 0.12);
-            color: #38bdf8;
-            border-radius: 0.4rem;
-        }
-
-        .add_button {
-            border-color: rgba(56, 189, 248, 0.32);
-            color: #38bdf8;
-            border-radius: 0.45rem;
-
-            &:hover {
-                border-color: rgba(56, 189, 248, 0.6);
-                background: rgba(56, 189, 248, 0.14);
-            }
-        }
+    .language_count {
+        border: 0.1rem solid color-mix(in srgb, var(--role) 30%, transparent);
+        background: color-mix(in srgb, var(--role) 12%, transparent);
+        color: var(--role);
+        border-radius: var(--lg_radius_pill);
     }
 
-    &[data-group="target"] {
-        border-left: 0.35rem solid rgba(167, 139, 250, 0.6);
+    .add_button {
+        border-color: color-mix(in srgb, var(--role) 32%, transparent);
+        color: var(--role);
+        border-radius: var(--lg_radius_pill);
 
-        .role_icon {
-            color: #a78bfa;
-            filter: drop-shadow(0 0 0.4rem rgba(167, 139, 250, 0.2));
-        }
-
-        .role_title {
-            color: var(--dark_150_color);
-        }
-
-        .language_count {
-            border: 0.1rem solid rgba(167, 139, 250, 0.25);
-            background: rgba(167, 139, 250, 0.12);
-            color: #a78bfa;
-            border-radius: 0.4rem;
-        }
-
-        .add_button {
-            border-color: rgba(167, 139, 250, 0.32);
-            color: #a78bfa;
-            border-radius: 0.45rem;
-
-            &:hover {
-                border-color: rgba(167, 139, 250, 0.6);
-                background: rgba(167, 139, 250, 0.14);
-            }
+        &:hover {
+            border-color: color-mix(in srgb, var(--role) 60%, transparent);
+            background: color-mix(in srgb, var(--role) 14%, transparent);
         }
     }
 
@@ -406,11 +362,8 @@
     }
 
     .role_title {
-        color: var(--dark_350_color);
         font-size: 0.92rem;
         font-weight: 900;
-        letter-spacing: 0.07rem;
-        text-transform: uppercase;
     }
 
     .language_count {
@@ -429,15 +382,15 @@
     .language_chip {
         min-height: 4.2rem;
         flex-basis: 100%;
-        border-radius: 0.45rem;
+        border-radius: var(--lg_radius_card);
         background: rgba(255, 255, 255, 0.04);
-        border: 0.1rem solid rgba(255, 255, 255, 0.08);
-        box-shadow: inset 0 0.1rem 0 0 rgba(255, 255, 255, 0.06);
+        border: 0.1rem solid color-mix(in srgb, var(--role) 55%, transparent);
+        box-shadow: none;
         transition: all 0.2s ease;
 
         &:hover {
             background: rgba(255, 255, 255, 0.08);
-            border-color: rgba(255, 255, 255, 0.18);
+            border-color: color-mix(in srgb, var(--role) 85%, transparent);
         }
     }
 
@@ -477,7 +430,7 @@
     .add_button {
         min-height: 3.2rem;
         padding: 0.5rem 0.8rem;
-        border-radius: 0.85rem;
+        border-radius: var(--lg_radius_card);
         font-size: 0.95rem;
         font-weight: 850;
     }

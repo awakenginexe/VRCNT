@@ -26,7 +26,7 @@
         justify-content: center;
         text-align: center;
         border-color: var(--border_subtle_color);
-        border-radius: 0.75rem;
+        border-radius: var(--lg_radius_card);
         background: var(--surface_1_color);
         box-shadow: none;
     }
@@ -38,14 +38,13 @@
     }
 
     .switch_container.is_active {
-        background: color-mix(in srgb, var(--accent_color) 17%, var(--surface_2_color));
-        border-color: var(--accent_color);
+        background: color-mix(in srgb, var(--role) 10%, var(--surface_2_color));
+        border-color: var(--role);
         box-shadow: none;
     }
 
     .switch_container.is_active:hover {
-        background: color-mix(in srgb, var(--accent_color) 23%, var(--surface_2_color));
-        border-color: var(--primary_200_color);
+        background: color-mix(in srgb, var(--role) 14%, var(--surface_2_color));
     }
 
     .switch_container.is_disabled,
@@ -163,49 +162,8 @@
         display: none;
     }
 
-    .switch_container[data-function="transcription_send"].is_active {
-        background: linear-gradient(90deg, rgba(56, 189, 248, 0.22), rgba(99, 102, 241, 0.08));
-        box-shadow: inset 0.35rem 0 0 0 #38bdf8;
-    }
-
-    .switch_container[data-function="transcription_send"].is_active:not(.is_pending) .switch_svg,
-    .switch_container[data-function="transcription_send"].is_active:not(.is_pending) .state_badge {
-        color: #38bdf8;
-    }
-
-    .switch_container[data-function="transcription_send"].is_active:not(.is_pending) .state_mark {
-        border-color: #38bdf8;
-        background: #38bdf8;
-    }
-
-    .switch_container[data-function="transcription_receive"].is_active {
-        background: linear-gradient(90deg, rgba(167, 139, 250, 0.22), rgba(99, 102, 241, 0.08));
-        box-shadow: inset 0.35rem 0 0 0 #a78bfa;
-    }
-
-    .switch_container[data-function="transcription_receive"].is_active:not(.is_pending) .switch_svg,
-    .switch_container[data-function="transcription_receive"].is_active:not(.is_pending) .state_badge {
-        color: #a78bfa;
-    }
-
-    .switch_container[data-function="transcription_receive"].is_active:not(.is_pending) .state_mark {
-        border-color: #a78bfa;
-        background: #a78bfa;
-    }
-
-    .switch_container[data-function="translation"].is_active {
-        background: linear-gradient(90deg, rgba(52, 211, 153, 0.22), rgba(56, 189, 248, 0.08));
-        box-shadow: inset 0.35rem 0 0 0 #34d399;
-    }
-
-    .switch_container[data-function="translation"].is_active:not(.is_pending) .switch_svg,
-    .switch_container[data-function="translation"].is_active:not(.is_pending) .state_badge {
-        color: #34d399;
-    }
-
-    .switch_container[data-function="translation"].is_active:not(.is_pending) .state_mark {
-        border-color: #34d399;
-        background: #34d399;
+    .switch_container.is_active {
+        background: color-mix(in srgb, var(--role) 8%, transparent);
     }
 }
 
@@ -224,10 +182,11 @@
     padding: 1.45rem 1.6rem;
     background: var(--surface_2_color);
     border: var(--panel_border_subtle);
-    border-radius: 2rem;
+    border-radius: var(--lg_radius_panel);
     box-shadow: none;
     cursor: pointer;
     transition: var(--transition_ui);
+    --role: var(--accent_color);
     &:hover {
         background: var(--surface_3_color);
         border-color: rgba(var(--accent_color_rgb), 0.34);
@@ -249,7 +208,7 @@
         min-height: 4.8rem;
         margin: 0.35rem auto;
         padding: 0;
-        border-radius: 1rem;
+        border-radius: var(--lg_radius_card);
     }
     &.is_pending {
         cursor: progress;
@@ -278,11 +237,16 @@
         background: rgba(255, 255, 255, 0.02);
     }
     &.is_active {
-        background: color-mix(in srgb, var(--accent_color) 12%, var(--surface_3_color));
-        border-color: rgba(var(--accent_color_rgb), 0.62);
-        box-shadow: inset 0 0.1rem 0 rgba(255, 255, 255, 0.045);
+        background: color-mix(in srgb, var(--role) 8%, var(--surface_2_color));
+        border-color: color-mix(in srgb, var(--role) 55%, var(--palette_border_color));
+        box-shadow: none;
     }
 }
+
+// Each service keeps one color wherever it appears: its switch, its language card and its message label.
+.switch_container[data-function="transcription_send"] { --role: var(--role_speak_color); }
+.switch_container[data-function="transcription_receive"] { --role: var(--role_listen_color); }
+.switch_container[data-function="translation"] { --role: var(--role_translate_color); }
 
 @keyframes main_function_switch_pending_breathe {
     0%,
@@ -294,7 +258,7 @@
     50% {
         border-color: rgba(var(--accent_color_rgb), 0.56);
         background: color-mix(in srgb, var(--accent_color) 9%, var(--surface_3_color));
-        box-shadow: 0 0 1.35rem rgba(var(--accent_color_rgb), 0.12);
+        box-shadow: none;
     }
 }
 
@@ -308,7 +272,7 @@
     50% {
         opacity: 1;
         transform: scale(1.08);
-        box-shadow: 0 0 0.7rem rgba(var(--accent_color_rgb), 0.25);
+        box-shadow: none;
     }
 }
 
@@ -390,7 +354,7 @@ $pending_label_color: var(--dark_400_color);
         display: none;
     }
     &.is_active {
-        color: var(--success_bc_color);
+        color: var(--role);
     }
     &.is_pending {
         color: var(--warning_color);
@@ -413,8 +377,8 @@ $pending_label_color: var(--dark_400_color);
     border: 0.15rem solid var(--dark_500_color);
     border-radius: 50%;
     &.is_active {
-        border-color: var(--success_bc_color);
-        background: var(--success_bc_color);
+        border-color: var(--role);
+        background: var(--role);
     }
     &.is_pending {
         border-color: var(--warning_color);
@@ -435,14 +399,14 @@ $pending_label_color: var(--dark_400_color);
     }
     &:not(.is_compact_mode) {
         width: 2.2rem;
-        color: var(--primary_200_color);
+        color: var(--dark_300_color);
     }
     &.is_compact_mode {
         width: 2rem;
         height: 2rem;
         color: var(--dark_200_color);
     }
-    &.is_active:not(.is_pending) { color: var(--primary_200_color); }
+    &.is_active:not(.is_pending) { color: var(--role); }
 }
 
 .switch_indicator {
@@ -453,7 +417,7 @@ $pending_label_color: var(--dark_400_color);
     width: 0.2rem;
     height: 2.6rem;
     border-radius: 99rem;
-    background-color: var(--primary_300_color);
+    background-color: var(--role);
     box-shadow: none;
     display: none;
     &.is_compact_mode.is_active {
@@ -478,8 +442,8 @@ $pending_label_color: var(--dark_400_color);
         display: none;
     }
     &.is_active {
-        border-color: rgba(var(--accent_color_rgb), 0.9);
-        background: rgba(var(--accent_color_rgb), 0.16);
+        border-color: var(--role);
+        background: color-mix(in srgb, var(--role) 16%, transparent);
         box-shadow: none;
     }
 }
@@ -493,7 +457,7 @@ $pending_label_color: var(--dark_400_color);
 
     .toggle_control.is_active & {
         transform: translateX(1.35rem);
-        background: var(--accent_color);
+        background: var(--role);
     }
 
     .switch_container.is_mouse_down & {

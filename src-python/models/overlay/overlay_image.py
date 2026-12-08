@@ -31,7 +31,7 @@ MESSAGE_TEXT_SCALE_MAX = 2.0
 OVERLAY_STYLE_DEFAULTS = {
     "small": {
         "background_opacity": 71,
-        "border_enabled": True,
+        "border_enabled": False,
         "text_outline_enabled": False,
         "text_outline_width": 0,
         "canvas_width": 3940,
@@ -39,7 +39,7 @@ OVERLAY_STYLE_DEFAULTS = {
     },
     "large": {
         "background_opacity": 71,
-        "border_enabled": True,
+        "border_enabled": False,
         "text_outline_enabled": False,
         "text_outline_width": 0,
         "canvas_width": 1312,
@@ -856,7 +856,7 @@ class OverlayImage:
             style["border_enabled"],
             style["canvas_width"],
             style["canvas_height"] or img.height,
-            50,
+            28,
         )
 
     @staticmethod
@@ -866,7 +866,7 @@ class OverlayImage:
             "font_size_large": 46,
             "font_size_small": 26,
             "margin": 36,
-            "radius": 32,
+            "radius": 12,
             "padding": 18,
             "clause_margin": 26,
         }

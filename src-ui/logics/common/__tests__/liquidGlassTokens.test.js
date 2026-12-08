@@ -18,21 +18,8 @@ test("glass tokens derive from the palette", () => {
     }
 });
 
-test("performance mode flattens every glass token", () => {
-    const perf = getBlock(".performance_mode");
-    for (const name of ["--lg_blur", "--lg_sheen", "--lg_edge_shadow"]) {
-        assert.equal(getToken(perf, name).trim(), "none");
-    }
-    for (const name of ["--lg_tint", "--lg_tint_dense", "--lg_tint_popover"]) {
-        assert.doesNotMatch(getToken(perf, name), /transparent/);
-    }
-});
-
-test("liquid_glass mixin exists with levels and optional outer shadow", () => {
+test("liquid_glass mixin keeps its levels for existing call sites", () => {
     const mixins = readSource("src-ui/views/common_css/mixins.scss");
     assert.match(mixins, /@mixin liquid_glass\(\$level:\s*panel,\s*\$outer_shadow:\s*true\)/);
     assert.match(mixins, /\$level == popover/);
-    for (const needle of ["var(--lg_blur)", "var(--lg_sheen)", "-webkit-backdrop-filter"]) {
-        assert.ok(mixins.includes(needle), needle);
-    }
 });

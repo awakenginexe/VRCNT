@@ -35,6 +35,24 @@ test("custom slider ends a drag when the pointer is canceled or the window loses
     assert.match(slider, /setPointerCapture/);
 });
 
+test("range step buttons move one step, stay in range and keep decimal steps exact", async () => {
+    const { nudgeRangeValue } = await import("../../overlay_studio/nudgeRangeValue.js");
+
+    assert.equal(nudgeRangeValue(3940, 1, { min: 640, max: 7680, step: 10 }), 3950);
+    assert.equal(nudgeRangeValue(0.1, 1, { min: -0.5, max: 0.5, step: 0.05 }), 0.15);
+    assert.equal(nudgeRangeValue(-0.5, -1, { min: -0.5, max: 0.5, step: 0.05 }), -0.5);
+    assert.equal(nudgeRangeValue(200, 1, { min: 40, max: 200, step: 10 }), 200);
+});
+
+test("Overlay Studio range controls have step buttons and VR settings show UI scale", () => {
+    const workspace = readSource("src-ui/views/app/main_page/overlay_studio/OverlayStudio.jsx");
+    const rangeControl = workspace.match(/const RangeControl = \([\s\S]*?\n\};\n/)?.[0] ?? "";
+
+    assert.match(rangeControl, /onClick=\{\(\) => nudge\(-1\)\}/);
+    assert.match(rangeControl, /onClick=\{\(\) => nudge\(1\)\}/);
+    assert.match(workspace, /updateActiveVrSettings\("ui_scaling", value \/ 100\)/);
+});
+
 test("SteamVR range control holds its draft until pointer release", () => {
     const workspace = readSource("src-ui/views/app/main_page/overlay_studio/OverlayStudio.jsx");
     const rangeControl = workspace.match(/const RangeControl = \([\s\S]*?\n\};\n/)?.[0] ?? "";

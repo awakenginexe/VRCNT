@@ -38,9 +38,9 @@
 .filter_pill {
     appearance: none;
     border: 0.1rem solid rgba(255, 255, 255, 0.1);
-    border-radius: 99rem;
+    border-radius: var(--lg_radius_pill);
     padding: 0.45rem 0.95rem;
-    background: rgba(15, 21, 35, 0.6);
+    background: rgba(10, 10, 11, 0.6);
     color: var(--dark_300_color);
     font: inherit;
     font-size: 0.9rem;
@@ -56,10 +56,10 @@
     }
 
     &[data-active="true"] {
-        color: #ffffff;
+        color: var(--dark_900_color);
         background: var(--accent_color);
         border-color: transparent;
-        box-shadow: 0 0.4rem 1.2rem rgba(var(--accent_color_rgb), 0.35);
+        box-shadow: none;
     }
 }
 
@@ -72,19 +72,19 @@
 }
 
 .suit_badge {
-    border-radius: 99rem;
+    border-radius: var(--lg_radius_pill);
     padding: 0.2rem 0.6rem;
     font-size: 0.9rem;
     font-weight: 800;
     letter-spacing: 0.02em;
-    background: rgba(56, 189, 248, 0.14);
-    color: #38bdf8;
-    border: 0.1rem solid rgba(56, 189, 248, 0.28);
+    background: rgba(var(--accent_color_rgb), 0.14);
+    color: var(--accent_color);
+    border: 0.1rem solid rgba(var(--accent_color_rgb), 0.28);
 
     &[data-tier="gpu"] {
-        background: rgba(99, 102, 241, 0.14);
-        color: #818cf8;
-        border-color: rgba(99, 102, 241, 0.28);
+        background: rgba(var(--accent_color_rgb), 0.14);
+        color: var(--accent_color);
+        border-color: rgba(var(--accent_color_rgb), 0.28);
     }
 
     &[data-tier="cloud"] {
@@ -101,7 +101,7 @@
 }
 
 .rating_chip {
-    border-radius: 99rem;
+    border-radius: var(--lg_radius_pill);
     padding: 0.2rem 0.5rem;
     font-size: 0.9rem;
     font-weight: 750;
@@ -116,12 +116,12 @@
 }
 
 .row_suit_badge {
-    border-radius: 99rem;
+    border-radius: var(--lg_radius_pill);
     padding: 0.15rem 0.5rem;
     font-size: 0.9rem;
     font-weight: 750;
-    background: rgba(56, 189, 248, 0.12);
-    color: #38bdf8;
+    background: rgba(var(--accent_color_rgb), 0.12);
+    color: var(--accent_color);
 }
 
 .model_specs_row {
@@ -149,8 +149,6 @@
     color: var(--accent_color);
     font-size: 0.9rem;
     font-weight: 850;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
 }
 
 .hero h1,
@@ -207,7 +205,7 @@
 
 .preset_card[data-active="true"] {
     border-color: rgba(var(--accent_color_rgb), 0.85);
-    box-shadow: var(--shadow_accent);
+    box-shadow: none;
 }
 
 .preset_card[data-recommended="true"] {
@@ -233,13 +231,12 @@
 
 .recommended_badge {
     flex: 0 0 auto;
-    border-radius: 99rem;
+    border-radius: var(--lg_radius_pill);
     padding: 0.28rem 0.48rem;
     color: #8df1cc;
     background: rgba(91, 226, 181, 0.13);
     font-size: 0.9rem;
     font-weight: 880;
-    letter-spacing: 0.06em;
 }
 
 .model_facts {
@@ -260,8 +257,6 @@
     color: var(--dark_400_color);
     font-size: 0.9rem;
     font-weight: 800;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
 }
 
 .model_facts dd {
@@ -478,7 +473,7 @@ button:disabled {
     .hero,
     .preset_card,
     .advanced_models {
-        border-radius: 0.85rem;
+        border-radius: var(--lg_radius_card);
     }
 }
 

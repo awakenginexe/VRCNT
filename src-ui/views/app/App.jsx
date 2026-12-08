@@ -18,9 +18,7 @@ import {
     FontFamilyController,
     TransparencyController,
     CornerRadiusController,
-    PerformanceModeController,
     ColorThemeController,
-    BackgroundWallpaperController,
 } from "./_app_controllers";
 
 import styles from "./App.module.scss";
@@ -42,7 +40,6 @@ import {
 
 import {
     useBlockingOperation,
-    useCustomBackground,
     isColorResetMigrationRequired as shouldRequireColorResetMigration,
     useInitStatus,
     useIsBackendReady,
@@ -61,34 +58,24 @@ import {
     resetQuickWakeUpRestore,
 } from "@logics_common/quickWakeUpState.js";
 
+// Removed features left data behind in localStorage (a custom wallpaper can be megabytes); drop it once at startup.
+const RETIRED_STORAGE_KEYS = ["vrcnt_wallpaper_custom_v1", "enable_performance_mode"];
+const clearRetiredStorage = () => {
+    try {
+        RETIRED_STORAGE_KEYS.forEach((key) => window.localStorage?.removeItem(key));
+    } catch {
+        // Storage can be unavailable; there is nothing to clean then.
+    }
+};
+
 export const App = () => {
     const { i18n } = useI18n();
     const isTauri = isTauriRuntime();
-    const { bgImage, blur, dim } = useCustomBackground();
+
+    useEffect(clearRetiredStorage, []);
 
     return (
         <div className={styles.container}>
-            <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden="true" focusable="false">
-                <filter id="lg-refract" x="0" y="0" width="100%" height="100%">
-                    <feTurbulence type="fractalNoise" baseFrequency="0.008 0.02" numOctaves="1" seed="7" result="noise" />
-                    <feDisplacementMap in="SourceGraphic" in2="noise" scale="18" xChannelSelector="R" yChannelSelector="G" />
-                </filter>
-            </svg>
-            <div
-                className={styles.background_layer}
-                style={{
-                    backgroundImage: `url("${bgImage}")`,
-                    filter: `blur(${blur}px)`,
-                }}
-                aria-hidden="true"
-            />
-            <div
-                className={styles.background_overlay}
-                style={{
-                    backgroundColor: `rgba(6, 8, 16, ${dim / 100})`,
-                }}
-                aria-hidden="true"
-            />
             <AppErrorBoundary >
                 <KeyEventController />
                 {isTauri && <RuntimeSwitchReceiptController />}
@@ -102,9 +89,7 @@ export const App = () => {
                 <FontFamilyController />
                 <TransparencyController />
                 <CornerRadiusController />
-                <PerformanceModeController />
                 <ColorThemeController />
-                <BackgroundWallpaperController />
                 <DesktopOverlayBridge />
                 <Contents key={i18n.language} />
 

@@ -36,7 +36,7 @@
     transform: translate(-50%, -50%);
     height: 0.2rem;
     width: 18rem;
-    border-radius: 99rem;
+    border-radius: var(--lg_radius_pill);
     background: rgba(var(--accent_color_rgb), 0.08);
     transition: background-color .15s ease-out;
 }

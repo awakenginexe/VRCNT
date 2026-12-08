@@ -1,7 +1,7 @@
 export const OVERLAY_SETTINGS_DEFAULTS = {
     small: {
         background_opacity: 71,
-        border_enabled: true,
+        border_enabled: false,
         text_outline_enabled: false,
         text_outline_width: 0,
         canvas_width: 3940,
@@ -9,7 +9,7 @@ export const OVERLAY_SETTINGS_DEFAULTS = {
     },
     large: {
         background_opacity: 71,
-        border_enabled: true,
+        border_enabled: false,
         text_outline_enabled: false,
         text_outline_width: 0,
         canvas_width: 1312,

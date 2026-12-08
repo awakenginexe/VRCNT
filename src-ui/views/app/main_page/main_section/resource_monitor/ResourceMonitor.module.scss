@@ -25,7 +25,7 @@
         border-color: rgba(255, 255, 255, 0.22);
         background: rgba(255, 255, 255, 0.08);
         transform: translateY(-0.15rem);
-        box-shadow: inset 0 0.1rem 0 0 rgba(255, 255, 255, 0.14), 0 0.8rem 2rem rgba(0, 0, 0, 0.25);
+        box-shadow: none;
     }
 }
 
@@ -42,8 +42,6 @@
     color: var(--dark_350_color);
     font-size: 0.9rem;
     font-weight: 900;
-    letter-spacing: 0.1rem;
-    text-transform: uppercase;
 }
 
 .label_group {
@@ -86,7 +84,7 @@
     height: 100%;
     border-radius: 99rem;
     background: var(--accent_gradient);
-    box-shadow: 0 0 1rem rgba(var(--accent_color_rgb), 0.14);
+    box-shadow: none;
     transition: width var(--transition_ui);
 
     &[data-unavailable="true"] {
@@ -105,7 +103,7 @@
     gap: 0.35rem;
     padding: 0.55rem;
     @include liquid_glass(popover);
-    box-shadow: var(--lg_highlight), var(--lg_edge_shadow), var(--shadow_accent);
+    box-shadow: none;
     transform-origin: top left;
     animation: resource_menu_in var(--motion_enter);
 }
@@ -131,7 +129,7 @@
     gap: 0.9rem;
     padding: 0.7rem 0.8rem;
     border: 0.1rem solid transparent;
-    border-radius: 0.75rem;
+    border-radius: var(--lg_radius_card);
     background: transparent;
     color: var(--dark_basic_text_color);
     cursor: pointer;

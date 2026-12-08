@@ -24,14 +24,13 @@
     gap: 1rem;
     padding: 1.2rem;
     border: 0.1rem solid rgba(var(--overlay_border_color_rgb), 0.22);
-    border-radius: 1.6rem;
+    border-radius: var(--lg_radius_panel);
     background: color-mix(
         in srgb,
         var(--overlay_background_color) calc(var(--desktop-overlay-opacity) * 100%),
         transparent
     );
-    backdrop-filter: var(--panel_blur);
-    box-shadow: 0 1.8rem 4.4rem rgba(0, 0, 0, 0.46), inset 0 0.1rem 0 rgba(255, 255, 255, 0.08);
+    box-shadow: none;
     transform: scale(var(--desktop-overlay-scale));
     transform-origin: center;
     overflow: hidden;
@@ -58,8 +57,6 @@
     font-size: 0.9rem;
     line-height: 1;
     font-weight: 900;
-    letter-spacing: 0.12rem;
-    text-transform: uppercase;
 }
 
 .title {
@@ -84,7 +81,7 @@
     align-items: center;
     justify-content: center;
     border: 0.1rem solid rgba(var(--overlay_border_color_rgb), 0.14);
-    border-radius: 0.85rem;
+    border-radius: var(--lg_radius_card);
     background: var(--overlay_panel_color);
     color: var(--overlay_text_muted_color);
     cursor: pointer;
@@ -94,7 +91,7 @@
         border-color: rgba(var(--overlay_border_color_rgb), 0.42);
         background: rgba(var(--overlay_primary_color_rgb), 0.12);
         color: var(--overlay_primary_color);
-        box-shadow: 0 0 1.4rem rgba(var(--overlay_primary_color_rgb), 0.18);
+        box-shadow: none;
     }
 }
 
@@ -116,7 +113,7 @@
     min-height: 2.2rem;
     padding: 0 0.75rem;
     border: 0.1rem solid rgba(255, 255, 255, 0.08);
-    border-radius: 99rem;
+    border-radius: var(--lg_radius_pill);
     background: var(--overlay_panel_color);
     color: var(--overlay_text_muted_color);
     font-size: 0.95rem;
@@ -129,7 +126,7 @@
 
         .status_dot {
             background: var(--overlay_success_color);
-            box-shadow: 0 0 0.8rem color-mix(in srgb, var(--overlay_success_color) 56%, transparent);
+            box-shadow: none;
         }
     }
 }
@@ -155,20 +152,16 @@
     width: fit-content;
     max-width: min(86%, 58rem);
     padding: 0.9rem 1rem;
-    border: 0.1rem solid rgba(var(--overlay_border_color_rgb), 0.28);
-    border-radius: 0.95rem;
+    border: 0.1rem solid var(--overlay_border_color);
+    border-radius: var(--lg_radius_card);
     background: var(--overlay_panel_color);
 
     &.sent {
         margin-left: auto;
-        border-color: rgba(var(--overlay_sent_color_rgb), 0.42);
-        background: color-mix(in srgb, var(--overlay_sent_color) 10%, var(--overlay_panel_color));
     }
 
     &.received {
         margin-right: auto;
-        border-color: rgba(var(--overlay_received_color_rgb), 0.28);
-        background: color-mix(in srgb, var(--overlay_received_color) 7%, var(--overlay_panel_color));
     }
 }
 
@@ -180,7 +173,6 @@
     color: var(--overlay_text_muted_color);
     font-size: 0.9rem;
     font-weight: 850;
-    text-transform: uppercase;
 }
 
 .message_card.sent .message_meta {
@@ -192,18 +184,6 @@
 }
 
 .message_card.translation .message_meta {
-    color: var(--overlay_translation_color);
-}
-
-.message_card.sent .translated_message {
-    color: var(--overlay_sent_color);
-}
-
-.message_card.received .translated_message {
-    color: var(--overlay_received_color);
-}
-
-.message_card.translation .translated_message {
     color: var(--overlay_translation_color);
 }
 
@@ -248,7 +228,7 @@
     align-items: center;
     justify-content: center;
     border: 0.1rem dashed rgba(var(--overlay_border_color_rgb), 0.16);
-    border-radius: 1.2rem;
+    border-radius: var(--lg_radius_panel);
     background: var(--overlay_background_color);
 }
 
@@ -258,9 +238,9 @@
     gap: 0.9rem;
     padding: 1rem;
     border: 0.1rem solid rgba(var(--overlay_border_color_rgb), 0.18);
-    border-radius: 1.2rem;
+    border-radius: var(--lg_radius_panel);
     background: var(--overlay_panel_color);
-    box-shadow: inset 0 0.1rem 0 rgba(255, 255, 255, 0.06);
+    box-shadow: none;
 }
 
 .settings_title {
@@ -268,8 +248,6 @@
     color: var(--overlay_primary_color);
     font-size: 1rem;
     font-weight: 900;
-    letter-spacing: 0.12rem;
-    text-transform: uppercase;
 }
 
 .range_setting,
@@ -325,7 +303,7 @@
         left: 0.35rem;
         width: 1.3rem;
         height: 1.3rem;
-        border-radius: 99rem;
+        border-radius: var(--lg_radius_pill);
         background: var(--overlay_text_muted_color);
         transition: var(--transition_ui);
     }
@@ -337,7 +315,7 @@
 
     &::after {
         transform: translateX(1.9rem);
-        background: var(--accent_gradient);
-        box-shadow: 0 0 1rem rgba(var(--overlay_primary_color_rgb), 0.4);
+        background: var(--overlay_primary_color);
+        box-shadow: none;
     }
 }

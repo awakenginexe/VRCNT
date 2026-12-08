@@ -8,9 +8,7 @@ $progress_ease: cubic-bezier(0, 1, 0.75, 1);
     bottom: 0;
     left: 0;
     overflow: hidden;
-    background:
-        linear-gradient(180deg, rgba(var(--accent_color_rgb), 0.08), transparent 34%),
-        var(--canvas_color);
+    background: var(--canvas_color);
 }
 
 .progress_bar_wrapper {
@@ -47,7 +45,7 @@ $progress_ease: cubic-bezier(0, 1, 0.75, 1);
 }
 
 .progress_bar:last-child::before {
-    background: linear-gradient(90deg, var(--accent_color), var(--primary_200_color));
+    background: var(--accent_color);
 }
 
 

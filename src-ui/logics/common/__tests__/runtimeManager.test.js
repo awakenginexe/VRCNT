@@ -107,7 +107,7 @@ test("runtime badge supports preferNvidiaCuda and compact options for active edi
     assert.equal(getRuntimeBadge({ status: "recovery" }), "Runtime unknown");
 });
 
-test("live-page logo branding preserves edition badge visibility across normal, compact, and performance layouts", () => {
+test("live-page logo branding preserves edition badge visibility across normal and compact layouts", () => {
     const jsxSource = fs.readFileSync(
         path.join(repoRoot, "src-ui", "views", "app", "main_page", "sidebar_section", "logo", "Logo.jsx"),
         "utf8",
@@ -142,9 +142,8 @@ test("live-page logo branding preserves edition badge visibility across normal, 
         "compact mode must not hide runtime_badge",
     );
 
-    // The badge remains visible in compact/performance layout
+    // The badge remains visible in compact layout
     assert.match(scssSource, /is_compact_mode/);
-    assert.match(scssSource, /:global\(\.performance_mode\)/);
     assert.match(jsxSource, /styles\.variant_cpu/);
     assert.match(jsxSource, /styles\.variant_cuda/);
     assert.match(jsxSource, /styles\.variant_unknown/);
@@ -480,8 +479,9 @@ test("new installer localization keys exist in every supported locale", () => {
     }
 });
 
-test("runtime switch confirmation is opaque and blurred only outside Performance Mode", () => {
+test("runtime switch confirmation is an opaque flat surface", () => {
     const styles = fs.readFileSync(path.join(repoRoot, "src-ui", "views", "app", "config_page", "setting_section", "setting_box", "others", "RuntimeSettings.module.scss"), "utf8");
 
-    assert.match(styles, /:global\(html:not\(\.performance_mode\)\) \.confirmation\s*\{[\s\S]*background:\s*color-mix\(in srgb,\s*var\(--canvas_color\) 94%,\s*var\(--palette_surface_2_color\)\);[\s\S]*backdrop-filter:\s*blur\(1\.2rem\)/);
+    assert.match(styles, /(^|\n)\.confirmation\s*\{[\s\S]*?background:\s*var\(--surface_2_color\);/);
+    assert.doesNotMatch(styles, /performance_mode|backdrop-filter/);
 });

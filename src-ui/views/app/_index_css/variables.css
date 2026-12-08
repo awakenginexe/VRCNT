@@ -1,49 +1,46 @@
 :root {
     /* User-editable semantic palette fallbacks. ColorThemeController replaces these at runtime. */
     --palette_primary_color: #38BDF8;
-    --palette_secondary_color: #60A5FA;
+    --palette_secondary_color: #38BDF8;
     --palette_gradient_start_color: #38BDF8;
-    --palette_gradient_end_color: #6366F1;
-    --palette_canvas_color: #060810;
-    --palette_background_start_color: #060810;
-    --palette_background_end_color: #060810;
-    --palette_surface_1_color: #0A0E1A;
-    --palette_surface_2_color: #0F1626;
-    --palette_surface_3_color: #182238;
-    --palette_surface_overlay_color: #0B1120;
-    --palette_surface_control_color: #080D18;
-    --palette_text_strong_color: #F8FAFC;
-    --palette_text_color: #E2E8F0;
-    --palette_text_muted_color: #B8C4D6;
-    --palette_text_subtle_color: #93A1B8;
-    --palette_border_color: #1E293B;
+    --palette_gradient_end_color: #38BDF8;
+    --palette_canvas_color: #000000;
+    --palette_background_start_color: #000000;
+    --palette_background_end_color: #000000;
+    --palette_surface_1_color: #0A0A0B;
+    --palette_surface_2_color: #111113;
+    --palette_surface_3_color: #1A1A1D;
+    --palette_surface_overlay_color: #0A0A0B;
+    --palette_surface_control_color: #0A0A0B;
+    --palette_text_strong_color: #F4F4F5;
+    --palette_text_color: #D4D4D8;
+    --palette_text_muted_color: #A1A1AA;
+    --palette_text_subtle_color: #8E8E95;
+    --palette_border_color: #2A2A2E;
     --palette_focus_color: #38BDF8;
     --palette_success_color: #5BE2B5;
     --palette_warning_color: #F2B84B;
     --palette_error_color: #FF7180;
     --palette_info_color: #38BDF8;
     --palette_sent_color: #38BDF8;
-    --palette_received_color: #60A5FA;
-    --palette_translation_color: #60A5FA;
+    --palette_received_color: #A78BFA;
+    --palette_translation_color: #34D399;
+
+    /* Fixed role colors: a service, its language card and its messages share one color. Not user-editable. */
+    --role_speak_color: #38BDF8;
+    --role_listen_color: #A78BFA;
+    --role_translate_color: #34D399;
 
     --accent_color: var(--palette_primary_color);
     --accent_color_rgb: 56, 189, 248;
     --accent_secondary_color: var(--palette_secondary_color);
     --accent_secondary_color_rgb: 96, 165, 250;
-    --accent_gradient: linear-gradient(115deg, var(--palette_gradient_start_color), var(--palette_gradient_end_color));
+    --accent_gradient: var(--accent_color); /* kept as a name for existing call sites; the theme is flat */
     --bg_gradient_start: var(--palette_background_start_color);
     --bg_gradient_end: var(--palette_background_end_color);
     --canvas_color: var(--palette_canvas_color);
-    --surface_overlay_color: color-mix(
-        in srgb,
-        var(--palette_surface_overlay_color) 86%,
-        var(--accent_color) 14%
-    );
-    --surface_control_color: color-mix(
-        in srgb,
-        var(--palette_surface_control_color) 92%,
-        var(--accent_color) 8%
-    );
+    --surface_overlay_color: var(--palette_surface_overlay_color);
+    --surface_control_color: var(--palette_surface_control_color);
 
     --primary_100_color: color-mix(in srgb, var(--accent_color) 15%, #ffffff);
     --primary_150_color: color-mix(in srgb, var(--accent_color) 30%, #ffffff);
@@ -118,43 +115,43 @@
     --motion_feedback: var(--motion_quick) var(--ease_out_quart);
     --motion_enter: var(--motion_standard) var(--ease_out_quint);
 
-    /* Performance Mode reactive variables */
-    --panel_blur: blur(20px) saturate(180%);
-    --panel_bg_opacity: 0.68;
-    --panel_border: 0.1rem solid color-mix(in srgb, var(--palette_border_color) 55%, var(--accent_color));
-    --panel_border_subtle: 0.1rem solid rgba(var(--accent_color_rgb), 0.12);
-    --glass_specular_border: 0.1rem solid rgba(255, 255, 255, 0.09);
-    --glass_inner_glow: inset 0 0.1rem 0 0 rgba(255, 255, 255, 0.09), 0 1rem 3rem rgba(0, 0, 0, 0.35);
-    --lg_tint: color-mix(in srgb, var(--palette_surface_2_color) 60%, transparent);
-    --lg_tint_dense: color-mix(in srgb, var(--palette_surface_2_color) 74%, transparent);
-    --lg_tint_popover: color-mix(in srgb, var(--palette_surface_2_color) 92%, transparent);
-    --lg_sheen: linear-gradient(160deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0.03) 34%, rgba(255, 255, 255, 0.01) 62%, rgba(255, 255, 255, 0.04) 100%);
-    --lg_highlight: inset 0 1px 0 rgba(255, 255, 255, 0.2), inset 0 -1px 0 rgba(255, 255, 255, 0.05), inset 1px 0 0 rgba(255, 255, 255, 0.06), inset -1px 0 0 rgba(255, 255, 255, 0.03);
-    --lg_edge_shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
-    --lg_border: 1px solid rgba(255, 255, 255, 0.11);
-    --lg_blur: blur(28px) saturate(150%);
-    --lg_radius_panel: 2.2rem;
-    --lg_radius_card: 1.4rem;
-    --lg_radius_pill: 999px;
-    --glow_shadow: 0 0 3rem rgba(var(--accent_color_rgb), 0.05);
-    --glow_shadow_hover: 0 0 2rem rgba(var(--accent_color_rgb), 0.12);
-    --glow_shadow_purple: 0 0 2rem rgba(var(--accent_color_rgb), 0.09);
+    /* Flat matte surfaces (OLED theme): no blur, sheen, glow or elevation. */
+    --panel_blur: none;
+    --panel_bg_opacity: 1;
+    --panel_border: 0.1rem solid var(--palette_border_color);
+    --panel_border_subtle: 0.1rem solid var(--border_subtle_color);
+    --glass_specular_border: 0.1rem solid var(--palette_border_color);
+    --glass_inner_glow: none;
+    --lg_tint: var(--palette_surface_1_color);
+    --lg_tint_dense: var(--palette_surface_2_color);
+    --lg_tint_popover: var(--palette_surface_2_color);
+    --lg_sheen: none;
+    --lg_highlight: none;
+    --lg_edge_shadow: none;
+    --lg_border: 1px solid var(--palette_border_color);
+    --lg_blur: none;
+    --lg_radius_panel: 10px;
+    --lg_radius_card: 8px;
+    --lg_radius_pill: 6px;
+    --glow_shadow: none;
+    --glow_shadow_hover: none;
+    --glow_shadow_purple: none;
     --transition_ui: var(--motion_standard) var(--ease_out_quart);
-    --bg_radial_gradient: radial-gradient(circle at 85% 10%, rgba(var(--accent_color_rgb), 0.08) 0%, transparent 40%), radial-gradient(circle at 15% 90%, rgba(56, 189, 248, 0.05) 0%, transparent 45%), radial-gradient(circle at 50% 50%, rgba(129, 140, 248, 0.04) 0%, transparent 60%);
+    --bg_radial_gradient: none;
 
-    --surface_1_color: color-mix(in srgb, color-mix(in srgb, var(--palette_surface_1_color) 88%, var(--accent_color) 12%) 40%, transparent);
-    --surface_2_color: color-mix(in srgb, color-mix(in srgb, var(--palette_surface_2_color) 88%, var(--accent_color) 12%) 45%, transparent);
-    --surface_3_color: color-mix(in srgb, color-mix(in srgb, var(--palette_surface_3_color) 88%, var(--accent_color) 12%) 55%, transparent);
-    --border_subtle_color: color-mix(in srgb, var(--palette_border_color) 50%, transparent);
-    --focus_ring_color: color-mix(in srgb, var(--palette_focus_color) 30%, transparent);
-    --shadow_soft: 0 1.8rem 4.8rem rgba(0, 0, 0, 0.36);
-    --shadow_lateral: 1rem 0 3.4rem rgba(0, 0, 0, 0.26);
-    --shadow_card: 0 1.8rem 4.2rem rgba(0, 0, 0, 0.22), inset 0 0.1rem 0 rgba(255, 255, 255, 0.09);
-    --shadow_control: 0 0.8rem 2.4rem rgba(0, 0, 0, 0.2);
-    --shadow_control_hover: 0 0 1.6rem rgba(var(--accent_color_rgb), 0.1);
-    --shadow_accent: 0 0 1.6rem rgba(var(--accent_color_rgb), 0.16);
-    --filter_accent_glow: drop-shadow(0 0 0.8rem rgba(var(--accent_color_rgb), 0.18));
-    --filter_accent_glow_strong: drop-shadow(0 0 1.2rem rgba(var(--accent_color_rgb), 0.24));
+    --surface_1_color: var(--palette_surface_1_color);
+    --surface_2_color: var(--palette_surface_2_color);
+    --surface_3_color: var(--palette_surface_3_color);
+    --border_subtle_color: color-mix(in srgb, var(--palette_border_color) 70%, #000000);
+    --focus_ring_color: var(--palette_focus_color);
+    --shadow_soft: none;
+    --shadow_lateral: none;
+    --shadow_card: none;
+    --shadow_control: none;
+    --shadow_control_hover: none;
+    --shadow_accent: none;
+    --filter_accent_glow: none;
+    --filter_accent_glow_strong: none;
 
     /*sent_400_color + #000 10% = */
     --supporters_color_fuwa: #5788a2;
@@ -170,44 +167,6 @@
     --vrcnt-user-font: "VRCNT Noto";
     --vrcnt-system-fallback: "Inter", "Segoe UI Variable Text", "Yu Gothic UI", system-ui, sans-serif;
     --font_family: var(--vrcnt-script-stack), var(--vrcnt-user-font), var(--vrcnt-system-fallback);
-}
-
-.performance_mode {
-    --motion_instant: 0ms;
-    --motion_quick: 0ms;
-    --motion_standard: 0ms;
-    --motion_slow: 0ms;
-    --motion_feedback: 0ms;
-    --motion_enter: 0ms;
-    --panel_blur: none;
-    --lg_tint: var(--palette_surface_2_color);
-    --lg_tint_dense: var(--palette_surface_3_color);
-    --lg_tint_popover: var(--palette_surface_2_color);
-    --lg_sheen: none;
-    --lg_highlight: none;
-    --lg_edge_shadow: none;
-    --lg_blur: none;
-    --panel_bg_opacity: 0.98;
-    --panel_border: 0.1rem solid var(--dark_650_color);
-    --panel_border_subtle: 0.1rem solid var(--dark_650_color);
-    --glow_shadow: none;
-    --glow_shadow_hover: none;
-    --glow_shadow_purple: none;
-    --transition_ui: 0ms;
-    --bg_radial_gradient: none;
-    --surface_1_color: color-mix(in srgb, var(--palette_surface_1_color) 94%, var(--accent_color) 6%);
-    --surface_2_color: color-mix(in srgb, var(--palette_surface_2_color) 93%, var(--accent_color) 7%);
-    --surface_3_color: color-mix(in srgb, var(--palette_surface_3_color) 91%, var(--accent_color) 9%);
-    --border_subtle_color: color-mix(in srgb, var(--palette_border_color) 70%, #000000);
-    --focus_ring_color: var(--palette_focus_color);
-    --shadow_soft: none;
-    --shadow_lateral: none;
-    --shadow_card: none;
-    --shadow_control: none;
-    --shadow_control_hover: none;
-    --shadow_accent: none;
-    --filter_accent_glow: none;
-    --filter_accent_glow_strong: none;
 }
 
 /* https://m2.material.io/design/color/the-color-system.html#tools-for-picking-colors */

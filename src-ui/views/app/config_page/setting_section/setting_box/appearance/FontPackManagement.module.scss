@@ -6,7 +6,7 @@
 .cache_size, .pack small { color: var(--primary_200_color); font-variant-numeric: tabular-nums; }
 .policy select, .pack button, .prompt button { border: .1rem solid var(--border_subtle_color); border-radius: .6rem; padding: .65rem .8rem; background: var(--surface_2_color); color: var(--dark_100_color); }
 .pack_list { display: grid; gap: .65rem; }
-.pack, .prompt, .review_surface { padding: 1rem; border: .1rem solid var(--border_subtle_color); border-radius: .75rem; background: var(--surface_2_color); }
+.pack, .prompt, .review_surface { padding: 1rem; border: .1rem solid var(--border_subtle_color); border-radius: var(--lg_radius_card); background: var(--surface_2_color); }
 .pack > div { min-width: 0; }
 .pack button, .prompt button { cursor: pointer; white-space: nowrap; }
 .prompt { flex-wrap: wrap; color: var(--dark_200_color); }

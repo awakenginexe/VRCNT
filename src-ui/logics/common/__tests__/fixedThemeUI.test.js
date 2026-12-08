@@ -26,13 +26,13 @@ test("the app and desktop overlay use one editable semantic visual system", () =
     assert.doesNotMatch(variables, /\.theme-midnight-purple|\.theme-emerald-green|\.theme-sakura-pink/);
     const appVariables = getAppCssVariables();
     assert.equal(appVariables["--accent_color"], "#38BDF8");
-    assert.equal(appVariables["--bg_gradient_start"], "#060810");
+    assert.equal(appVariables["--bg_gradient_start"], "#000000");
     assert.equal(appVariables["--success_color"], "#5BE2B5");
-    assert.equal(appVariables["--canvas_color"], "#060810");
+    assert.equal(appVariables["--canvas_color"], "#000000");
     assert.match(variables, /--palette_primary_color:\s*#38BDF8/i);
-    assert.match(variables, /--palette_background_start_color:\s*#060810/i);
+    assert.match(variables, /--palette_background_start_color:\s*#000000/i);
     assert.match(variables, /--palette_success_color:\s*#5BE2B5/i);
-    assert.match(variables, /--palette_canvas_color:\s*#060810/i);
+    assert.match(variables, /--palette_canvas_color:\s*#000000/i);
     assert.match(variables, /--surface_overlay_color:/);
     assert.doesNotMatch(mainSection, /91,\s*226,\s*181/);
     assert.match(configPage, /var\(--canvas_color\)/);
@@ -40,13 +40,24 @@ test("the app and desktop overlay use one editable semantic visual system", () =
     assert.match(messageContainer, /@include liquid_glass\(card/);
     assert.doesNotMatch(messageLog, /color:\s*var\(--success_bc_color\)/);
     assert.doesNotMatch(messageLog, /color-mix\(in srgb,\s*var\(--success_bc_color\)/);
-    assert.match(messageLog, /&\.sent_message\s*\{\s*color:\s*var\(--primary_200_color\)/);
+    assert.match(messageLog, /&\.sent_message\s*\{\s*color:\s*var\(--role_speak_color\)/);
     assert.doesNotMatch(messageSubMenu, /var\(--sent_400_color\)/);
     assert.match(messageSubMenu, /color:\s*var\(--accent_color\)/);
     assert.match(messageSubMenu, /background-color:\s*var\(--accent_color\)/);
     assert.match(overlayStyles, /&\.sent\s*\{[\s\S]*?margin-left:\s*auto/);
-    assert.match(overlayStyles, /&\.sent\s*\{\s*margin-left:\s*auto;\s*border-color:\s*rgba\(var\(--overlay_sent_color_rgb\),\s*0\.42\);\s*background:\s*color-mix\(in srgb,\s*var\(--overlay_sent_color\) 10%,\s*var\(--overlay_panel_color\)\)/);
     assert.match(overlayStyles, /&\.received\s*\{[\s\S]*?margin-right:\s*auto/);
     assert.match(overlayStyles, /var\(--overlay_panel_color\)/);
     assert.match(overlayStyles, /var\(--overlay_border_color_rgb\)/);
+});
+
+test("desktop overlay bubbles are matte: no direction tint, white message text, label carries the color", () => {
+    for (const file of ["DesktopOverlayApp.module.scss", "DesktopOverlayPreview.module.scss"]) {
+        const styles = readSource(`src-ui/views/app/desktop_overlay/${file}`);
+        // Sent and received cards differ only by side and label color, not by a tinted fill.
+        assert.doesNotMatch(styles, /color-mix\(in srgb,\s*var\(--overlay_(sent|received)_color\)/, file);
+        assert.doesNotMatch(styles, /\.message_card\.(sent|received|translation)\s+\.translated_message/, file);
+        assert.match(styles, /\.message_card\.sent\s+\.message_meta\s*\{\s*color:\s*var\(--overlay_sent_color\)/, file);
+        assert.match(styles, /\.message_card\.received\s+\.message_meta\s*\{\s*color:\s*var\(--overlay_received_color\)/, file);
+        assert.doesNotMatch(styles, /accent_gradient/, file);
+    }
 });

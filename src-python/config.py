@@ -37,6 +37,10 @@ try:
 except Exception:  # pragma: no cover - optional runtime
     transcription_lang = {}  # type: ignore
 
+from models.overlay.overlay_palette import (
+    OVERLAY_USER_COLOR_DEFAULTS,
+    derive_overlay_color_palette,
+)
 from models.transcription.transcription_language_policy import (
     normalize_language_profiles,
 )
@@ -497,7 +501,7 @@ OVERLAY_BACKGROUND_MODES = ("transparent_black", "solid_black")
 OVERLAY_STYLE_DEFAULTS = {
     "small": {
         "background_opacity": 71,
-        "border_enabled": True,
+        "border_enabled": False,
         "text_outline_enabled": False,
         "text_outline_width": 0,
         "canvas_width": 3940,
@@ -505,7 +509,7 @@ OVERLAY_STYLE_DEFAULTS = {
     },
     "large": {
         "background_opacity": 71,
-        "border_enabled": True,
+        "border_enabled": False,
         "text_outline_enabled": False,
         "text_outline_width": 0,
         "canvas_width": 1312,
@@ -578,48 +582,33 @@ def normalize_overlay_settings(settings: Optional[dict], mode: str) -> dict:
 
 APP_COLOR_PALETTE_DEFAULTS = {
     "primary": "#38BDF8",
-    "secondary": "#60A5FA",
+    "secondary": "#38BDF8",
     "gradientStart": "#38BDF8",
-    "gradientEnd": "#6366F1",
-    "canvas": "#060810",
-    "backgroundStart": "#060810",
-    "backgroundEnd": "#060810",
-    "surface1": "#0A0E1A",
-    "surface2": "#0F1626",
-    "surface3": "#182238",
-    "surfaceOverlay": "#0B1120",
-    "surfaceControl": "#080D18",
-    "textStrong": "#F8FAFC",
-    "text": "#E2E8F0",
-    "textMuted": "#B8C4D6",
-    "textSubtle": "#93A1B8",
-    "border": "#1E293B",
+    "gradientEnd": "#38BDF8",
+    "canvas": "#000000",
+    "backgroundStart": "#000000",
+    "backgroundEnd": "#000000",
+    "surface1": "#0A0A0B",
+    "surface2": "#111113",
+    "surface3": "#1A1A1D",
+    "surfaceOverlay": "#0A0A0B",
+    "surfaceControl": "#0A0A0B",
+    "textStrong": "#F4F4F5",
+    "text": "#D4D4D8",
+    "textMuted": "#A1A1AA",
+    "textSubtle": "#8E8E95",
+    "border": "#2A2A2E",
     "focus": "#38BDF8",
     "success": "#5BE2B5",
     "warning": "#F2B84B",
     "error": "#FF7180",
     "info": "#38BDF8",
     "sent": "#38BDF8",
-    "received": "#60A5FA",
-    "translation": "#60A5FA",
+    "received": "#A78BFA",
+    "translation": "#34D399",
 }
 
-OVERLAY_COLOR_PALETTE_DEFAULTS = {
-    "primary": "#00E5FF",
-    "secondary": "#67F3FF",
-    "background": "#000000",
-    "panel": "#0A1016",
-    "border": "#00E5FF",
-    "text": "#F4F7FA",
-    "textMuted": "#B0BAC6",
-    "sent": "#00E5FF",
-    "received": "#E680DC",
-    "translation": "#E680DC",
-    "success": "#5BE2B5",
-    "warning": "#F2B84B",
-    "error": "#FF7180",
-    "info": "#67E8F9",
-}
+OVERLAY_COLOR_PALETTE_DEFAULTS = derive_overlay_color_palette(OVERLAY_USER_COLOR_DEFAULTS)
 
 _HEX_COLOR_PATTERN = re.compile(r"^#?([0-9a-f]{3}|[0-9a-f]{6})$", re.IGNORECASE)
 
@@ -665,7 +654,8 @@ def _app_color_palette_validator(val, inst):
 
 
 def _overlay_color_palette_validator(val, inst):
-    return _normalize_color_palette(val, OVERLAY_COLOR_PALETTE_DEFAULTS)
+    source = val if isinstance(val, dict) else {}
+    return derive_overlay_color_palette({role: _normalize_color_hex(source.get(role)) for role in OVERLAY_USER_COLOR_DEFAULTS})
 
 def _main_window_geometry_validator(val, inst):
     if not isinstance(val, dict):
@@ -1265,7 +1255,7 @@ class Config:
 
     def init_config(self):
         # Read Only
-        self._VERSION = "6.1.1"
+        self._VERSION = "6.2.0"
         if getattr(sys, 'frozen', False):
             self._PATH_LOCAL = os_path.dirname(sys.executable)
         else:

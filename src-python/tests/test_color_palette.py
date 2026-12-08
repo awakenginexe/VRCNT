@@ -55,15 +55,15 @@ class ColorPaletteTests(unittest.TestCase):
 
     def test_new_text_defaults_match_frontend(self):
         defaults = config_module.APP_COLOR_PALETTE_DEFAULTS
-        self.assertEqual(defaults["textMuted"], "#B8C4D6")
-        self.assertEqual(defaults["textSubtle"], "#93A1B8")
+        self.assertEqual(defaults["textMuted"], "#A1A1AA")
+        self.assertEqual(defaults["textSubtle"], "#8E8E95")
 
     def test_upgrades_untouched_legacy_text_colors(self):
         out = config_module._upgrade_legacy_text_colors(
             {"textMuted": "#94a3b8", "textSubtle": "#64748B"}
         )
-        self.assertEqual(out["textMuted"], "#B8C4D6")
-        self.assertEqual(out["textSubtle"], "#93A1B8")
+        self.assertEqual(out["textMuted"], "#A1A1AA")
+        self.assertEqual(out["textSubtle"], "#8E8E95")
 
     def test_keeps_custom_text_colors(self):
         src = {"textMuted": "#FF0000", "textSubtle": "#123456", "primary": "#64748B"}
@@ -80,8 +80,8 @@ class ColorPaletteTests(unittest.TestCase):
             instance.init_config()
             instance._PATH_CONFIG = path
             instance.load_config()
-            self.assertEqual(instance._APP_COLOR_PALETTE["textMuted"], "#B8C4D6")
-            self.assertEqual(instance._APP_COLOR_PALETTE["textSubtle"], "#93A1B8")
+            self.assertEqual(instance._APP_COLOR_PALETTE["textMuted"], "#A1A1AA")
+            self.assertEqual(instance._APP_COLOR_PALETTE["textSubtle"], "#8E8E95")
 
     def test_overlay_renderer_accepts_custom_palette(self):
         colors = OverlayImage.resolveOverlayColors(
@@ -111,6 +111,45 @@ class ColorPaletteTests(unittest.TestCase):
 
         self.assertGreater(len(js_defaults), 0, "parsed 0 roles from colorPalette.js")
         self.assertEqual(config_module.APP_COLOR_PALETTE_DEFAULTS, js_defaults)
+
+    def test_overlay_defaults_are_matte_black(self):
+        defaults = config_module.OVERLAY_COLOR_PALETTE_DEFAULTS
+        self.assertEqual(defaults["background"], "#000000")
+        self.assertEqual(defaults["panel"], "#000000")
+        self.assertEqual(defaults["border"], "#2A2A2E")
+        self.assertEqual(defaults["text"], "#F4F4F5")
+        self.assertEqual(defaults["sent"], "#38BDF8")
+        self.assertEqual(defaults["received"], "#A78BFA")
+
+    def test_old_neon_overlay_defaults_read_as_the_new_ones(self):
+        palette = config_module._overlay_color_palette_validator(
+            {"text": "#f4f7fa", "sent": "#00E5FF", "received": "#E680DC", "primary": "#00E5FF", "border": "#00E5FF"},
+            None,
+        )
+        self.assertEqual(palette, config_module.OVERLAY_COLOR_PALETTE_DEFAULTS)
+
+    def test_chosen_overlay_colors_stay_and_derived_roles_follow(self):
+        palette = config_module._overlay_color_palette_validator(
+            {"background": "#FFFFFF", "text": "#111111", "sent": "#123456", "primary": "#FF00FF", "panel": "#FF00FF"},
+            None,
+        )
+        self.assertEqual(palette["background"], "#FFFFFF")
+        self.assertEqual(palette["panel"], "#FFFFFF")
+        self.assertEqual(palette["sent"], "#123456")
+        self.assertEqual(palette["info"], "#123456")
+        self.assertEqual(palette["primary"], "#111111")
+        self.assertEqual(palette["translation"], "#111111")
+        self.assertEqual(palette["received"], "#A78BFA")
+
+    def test_overlay_user_color_defaults_match_the_ui(self):
+        js_path = os.path.join(os.path.dirname(__file__), "..", "..", "src-ui", "logics", "common", "colorPalette.js")
+        with open(js_path, encoding="utf-8") as f:
+            source = f.read()
+        body = re.search(r"OVERLAY_USER_COLOR_DEFAULTS\s*=\s*Object\.freeze\(\{(.*?)\}\)", source, re.S).group(1)
+        js_defaults = dict(re.findall(r"(\w+):\s*\"(#[0-9A-Fa-f]{3,8})\"", body))
+
+        from models.overlay.overlay_palette import OVERLAY_USER_COLOR_DEFAULTS
+        self.assertEqual(OVERLAY_USER_COLOR_DEFAULTS, js_defaults)
 
 
 if __name__ == "__main__":

@@ -345,6 +345,14 @@ main_page:
         title: "Overlay Studio"
         detail: "Shape the real desktop and VR overlays without losing your existing advanced controls."
         open_desktop_overlay: "Open desktop overlay"
+        target_tabs: "Overlay"
+        tab_desktop: "Desktop"
+        tab_vr: "VR"
+        more_options: "More options"
+        decrease: "Decrease"
+        increase: "Increase"
+        desktop_settings: "Desktop overlay settings"
+        vr_settings: "VR overlay settings"
         desktop_kicker: "Desktop overlay live preview"
         desktop_preview: "Desktop Overlay Live Preview"
         desktop_detail: "Test real message layout, content fitting, and safe window geometry before you place the overlay."
@@ -392,12 +400,14 @@ main_page:
             sync_detail: "These colors are shared by the Desktop Overlay and both VR Overlay modes."
             contrast_warning: "This color may be difficult to read against the selected overlay background."
             groups:
+                overlay: "Overlay colors"
                 brand: "Brand and accents"
                 surfaces: "Surfaces and backgrounds"
                 content: "Text and controls"
                 messages: "Message directions"
                 status: "Status feedback"
             group_descriptions:
+                overlay: "Background, text, and the label colors for sent and received messages."
                 brand: "The primary visual identity of the overlay."
                 surfaces: "The transparent background and panel fill."
                 content: "Text, muted text, and borders."
@@ -887,17 +897,6 @@ config_page:
             picker_brightness: "Brightness / Value"
             picker_hex: "Hex"
             picker_invalid: "Enter a valid 3- or 6-digit hex color."
-            wallpaper_kicker: "Custom Wallpaper & Blur"
-            wallpaper_title: "Background Wallpaper & Glass Blur"
-            wallpaper_description: "Select a custom background image from your PC and adjust the blur intensity to perfect the glass effect."
-            choose_wallpaper: "Choose Image from PC"
-            reset_wallpaper: "Reset to Default Wallpaper"
-            wallpaper_updated: "Wallpaper updated"
-            wallpaper_reset: "Reset to default wallpaper"
-            blur_label: "Gaussian Blur"
-            blur_description: "Adjust the intensity of the Gaussian blur on the background image."
-            dim_label: "Dark Glass Tint"
-            dim_description: "Adjust the dark overlay opacity for optimal text readability."
             groups:
                 brand: "Brand and accents"
                 surfaces: "Surfaces and backgrounds"
@@ -960,9 +959,6 @@ config_page:
                 sent: "Outgoing message accents."
                 received: "Incoming message accents."
                 translation: "Translation message accents."
-        performance_mode:
-            label: "Performance Mode"
-            desc: "Disable backdrop blur (glassmorphism) and glow effects to reduce CPU and GPU usage."
 
     translation:
         ctranslate2_weight_type:

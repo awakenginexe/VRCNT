@@ -28,10 +28,10 @@ $poster_pagination_button_width: 4.6rem;
         background-color: var(--dark_925_color);
     }
     &.poster_prev {
-        border-radius: 0.8rem 0 0 0.8rem;
+        border-radius: var(--lg_radius_card) 0 0 var(--lg_radius_card);
     }
     &.poster_next {
-        border-radius: 0 0.8rem 0.8rem 0;
+        border-radius: 0 var(--lg_radius_card) var(--lg_radius_card) 0;
     }
 }
 

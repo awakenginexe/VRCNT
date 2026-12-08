@@ -12,24 +12,15 @@
     width: min(30rem, calc(100% - 3rem));
     padding: 1.35rem 1.5rem;
     border: 0.1rem solid color-mix(in srgb, var(--primary_100_color) 28%, var(--border_subtle_color));
-    border-radius: 1.2rem;
-    background:
-        radial-gradient(circle at top, rgba(var(--accent_color_rgb), 0.14), transparent 58%),
-        linear-gradient(180deg, rgba(var(--accent_color_rgb), 0.12), rgba(var(--accent_color_rgb), 0.04)),
-        var(--surface_2_color);
-    box-shadow:
-        0 1.4rem 3rem #0000003f,
-        0 0 0 0.1rem #ffffff08 inset,
-        0 0 2.4rem rgba(var(--accent_color_rgb), 0.08);
-    backdrop-filter: blur(0.9rem);
+    border-radius: var(--lg_radius_panel);
+    background: var(--surface_2_color);
+    box-shadow: 0 0 0 0.1rem #ffffff08 inset;
 }
 
 .phase {
     color: var(--primary_200_color);
     font-size: 0.9rem;
     font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.05rem;
 }
 
 .message {

@@ -56,8 +56,6 @@
     color: var(--accent_color);
     font-size: 0.9rem;
     font-weight: 850;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
 }
 
 .connection_badge {
@@ -67,7 +65,7 @@
     min-height: 2.4rem;
     padding: 0.55rem 0.8rem;
     border: 0.1rem solid rgba(var(--accent_color_rgb), 0.3);
-    border-radius: 999rem;
+    border-radius: var(--lg_radius_pill);
     color: var(--dark_200_color);
     background: rgba(var(--accent_color_rgb), 0.1);
     font-size: 0.9rem;
@@ -108,9 +106,9 @@
     margin-top: clamp(1rem, 1.7vw, 1.5rem);
     padding: 1rem 1.2rem;
     border: 0.1rem solid rgba(var(--accent_color_rgb), 0.2);
-    border-radius: 1rem;
-    background: linear-gradient(110deg, rgba(var(--accent_color_rgb), 0.16), rgba(10, 20, 40, 0.34));
-    box-shadow: inset 0 0.1rem 0.2rem rgba(255, 255, 255, 0.08), 0 1rem 2.6rem rgba(0, 0, 0, 0.16);
+    border-radius: var(--lg_radius_card);
+    background: color-mix(in srgb, var(--accent_color) 8%, var(--surface_1_color));
+    box-shadow: none;
 
     h2,
     p {
@@ -136,7 +134,7 @@
     height: 2.7rem;
     place-items: center;
     border: 0.1rem solid rgba(var(--accent_color_rgb), 0.4);
-    border-radius: 0.8rem;
+    border-radius: var(--lg_radius_card);
     color: var(--accent_color);
     background: rgba(var(--accent_color_rgb), 0.14);
     font-size: 1.35rem;
@@ -152,8 +150,6 @@
         color: var(--dark_400_color);
         font-size: 0.9rem;
         font-weight: 800;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
     }
 
     strong {
@@ -209,7 +205,6 @@
     font-size: 0.9rem;
     font-variant-numeric: tabular-nums;
     font-weight: 900;
-    letter-spacing: 0.1em;
 }
 
 .toggle_card {
@@ -228,18 +223,14 @@
     &:hover,
     &:focus-visible {
         border-color: rgba(var(--accent_color_rgb), 0.55);
-        background: linear-gradient(135deg, rgba(var(--accent_color_rgb), 0.12) 0%, rgba(10, 16, 36, 0.55) 100%);
-        box-shadow:
-            inset 0 0.1rem 0.14rem 0 rgba(255, 255, 255, 0.16),
-            0 0 1.4rem rgba(var(--accent_color_rgb), 0.18);
+        background: var(--surface_2_color);
+        box-shadow: none;
     }
 
     &[data-active="true"] {
         border-color: rgba(var(--accent_color_rgb), 0.6);
-        background: linear-gradient(135deg, rgba(var(--accent_color_rgb), 0.18) 0%, rgba(12, 18, 38, 0.55) 100%);
-        box-shadow:
-            inset 0 0.1rem 0.14rem 0 rgba(255, 255, 255, 0.18),
-            0 0 1.6rem rgba(var(--accent_color_rgb), 0.22);
+        background: color-mix(in srgb, var(--accent_color) 12%, var(--surface_1_color));
+        box-shadow: none;
     }
 
     &:disabled {
@@ -273,21 +264,19 @@
 
 .status_badge {
     padding: 0.16rem 0.46rem;
-    border-radius: 999rem;
+    border-radius: var(--lg_radius_pill);
     border: 0.1rem solid rgba(255, 255, 255, 0.12);
     background: rgba(255, 255, 255, 0.06);
     color: var(--dark_400_color);
     font-size: 0.9rem;
     font-weight: 800;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
     transition: var(--transition_ui);
 
     &[data-active="true"] {
         border-color: rgba(var(--accent_color_rgb), 0.45);
         background: rgba(var(--accent_color_rgb), 0.2);
         color: var(--primary_150_color);
-        box-shadow: 0 0 0.8rem rgba(var(--accent_color_rgb), 0.2);
+        box-shadow: none;
     }
 }
 
@@ -305,7 +294,7 @@
     height: 1.8rem;
     border-radius: 999rem;
     border: 0.1rem solid rgba(255, 255, 255, 0.16);
-    background: rgba(14, 20, 36, 0.7);
+    background: rgba(10, 10, 11, 0.7);
     flex-shrink: 0;
     transition: var(--transition_ui);
 
@@ -317,19 +306,19 @@
         height: 1.3rem;
         border-radius: 50%;
         background: var(--dark_400_color);
-        box-shadow: 0 0.1rem 0.3rem rgba(0, 0, 0, 0.4);
+        box-shadow: none;
         transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), background 0.2s ease;
     }
 
     &[data-active="true"] {
         border-color: rgba(var(--accent_color_rgb), 0.6);
         background: var(--accent_color);
-        box-shadow: 0 0 1rem rgba(var(--accent_color_rgb), 0.2);
+        box-shadow: none;
 
         .switch_thumb {
             transform: translateX(1.4rem);
             background: #ffffff;
-            box-shadow: 0 0.1rem 0.4rem rgba(0, 0, 0, 0.35);
+            box-shadow: none;
         }
     }
 
@@ -409,16 +398,14 @@
     &:focus-visible {
         border-color: rgba(var(--accent_color_rgb), 0.55);
         background: rgba(var(--accent_color_rgb), 0.12);
-        box-shadow: 0 0 1.2rem rgba(var(--accent_color_rgb), 0.14);
+        box-shadow: none;
     }
 
     &[data-active="true"] {
         border-color: rgba(var(--accent_color_rgb), 0.7);
         color: var(--dark_100_color);
-        background: linear-gradient(135deg, rgba(var(--accent_color_rgb), 0.24) 0%, rgba(14, 20, 40, 0.5) 100%);
-        box-shadow:
-            inset 0 0.1rem 0.14rem rgba(255, 255, 255, 0.18),
-            0 0 1.4rem rgba(var(--accent_color_rgb), 0.2);
+        background: color-mix(in srgb, var(--accent_color) 12%, var(--surface_1_color));
+        box-shadow: none;
 
         small {
             color: var(--dark_350_color);
@@ -469,8 +456,8 @@
     :global(.entry_wrapper) {
         border-color: rgba(255, 255, 255, 0.14);
         border-radius: 0.65rem;
-        background: rgba(8, 12, 24, 0.5);
-        box-shadow: inset 0 0.1rem 0.1rem rgba(0, 0, 0, 0.25);
+        background: rgba(10, 10, 11, 0.5);
+        box-shadow: none;
     }
 
     :global(.label) {

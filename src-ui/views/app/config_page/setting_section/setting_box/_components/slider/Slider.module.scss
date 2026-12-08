@@ -32,7 +32,7 @@
 .rail {
     position: absolute;
     background-color: rgba(255, 255, 255, 0.08);
-    border-radius: 1rem;
+    border-radius: var(--lg_radius_card);
     .horizontal & {
         top: 50%;
         left: 0;
@@ -51,8 +51,8 @@
 
 .track {
     position: absolute;
-    background: linear-gradient(90deg, var(--accent_color), rgba(var(--accent_color_rgb), 0.42));
-    border-radius: 1rem;
+    background: var(--accent_color);
+    border-radius: var(--lg_radius_card);
     border: none;
     .horizontal & {
         top: 50%;

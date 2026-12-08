@@ -137,7 +137,7 @@ export const LiveControlRail = () => {
                 <LanguageSelectorOpenButton
                     variant="live_rail"
                     TurnedOnSvgComponent={HeadphonesSvg}
-                    is_turned_on={currentTranscriptionReceiveStatus.data}
+                    is_turned_on={currentTranslationStatus.data}
                     selector_key="your_translation_language"
                     target_key="1"
                 />

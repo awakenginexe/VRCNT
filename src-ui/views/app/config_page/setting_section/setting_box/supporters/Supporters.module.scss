@@ -12,9 +12,9 @@
 .info_card,
 .disclaimer {
     border: 0.1rem solid var(--border_subtle_color);
-    border-radius: 1rem;
-    background: linear-gradient(180deg, var(--surface_2_color), var(--surface_1_color));
-    box-shadow: var(--shadow_soft), inset 0 0.1rem 0 #ffffff10;
+    border-radius: var(--lg_radius_card);
+    background: var(--surface_1_color);
+    box-shadow: none;
 }
 
 .hero {
@@ -44,8 +44,6 @@
     color: var(--primary_200_color);
     font-size: 1.1rem;
     font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.08rem;
 }
 
 .title {

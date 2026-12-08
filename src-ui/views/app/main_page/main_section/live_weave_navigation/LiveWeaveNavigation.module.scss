@@ -8,10 +8,8 @@
     align-items: center;
     gap: 1.75rem;
     padding: 0 2.2rem;
-    // No blur of its own: a backdrop root here would stop the capsule's lens from refracting the wallpaper.
-    background: var(--lg_tint);
-    border-bottom: 0.1rem solid rgba(255, 255, 255, 0.08);
-    box-shadow: 0 0.4rem 2rem rgba(0, 0, 0, 0.2);
+    background: var(--canvas_color);
+    border-bottom: 0.1rem solid var(--palette_border_color);
 }
 
 .wordmark,
@@ -40,7 +38,6 @@
     width: 2.4rem;
     height: 2.4rem;
     object-fit: contain;
-    filter: drop-shadow(0 0 0.7rem rgba(var(--accent_color_rgb), 0.2));
 }
 
 .runtime_badge {
@@ -49,7 +46,7 @@
     align-items: center;
     justify-content: center;
     padding: 0.15rem 0.55rem;
-    border-radius: 999px;
+    border-radius: var(--lg_radius_pill);
     font-size: 0.9rem;
     line-height: 1.1;
     font-weight: 800;
@@ -66,22 +63,18 @@
     }
 
     &.variant_cpu {
-        border-color: rgba(56, 189, 248, 0.45);
-        background: color-mix(in srgb, #0284C7 18%, var(--palette_surface_1_color, #0A0E1A));
-        color: #38BDF8;
-        box-shadow: 0 0 0.8rem rgba(56, 189, 248, 0.18);
+        border-color: rgba(var(--accent_color_rgb), 0.45);
+        background: rgba(var(--accent_color_rgb), 0.12);
+        color: var(--accent_color);
+        box-shadow: none;
     }
 
     &.variant_cuda {
         border-color: rgba(16, 185, 129, 0.45);
-        background: color-mix(in srgb, #059669 18%, var(--palette_surface_1_color, #0A0E1A));
+        background: rgba(52, 211, 153, 0.12);
         color: #34D399;
-        box-shadow: 0 0 0.8rem rgba(16, 185, 129, 0.18);
+        box-shadow: none;
     }
-}
-
-:global(.performance_mode) .runtime_badge {
-    box-shadow: none;
 }
 
 .wordmark:disabled,
@@ -95,21 +88,16 @@
     filter: grayscale(0.7);
 }
 
+// Tabs sit on the strip itself; the active one is underlined in the accent.
 .navigation {
     min-width: 0;
     flex: 0 1 auto;
+    align-self: stretch;
     display: flex;
-    align-items: center;
-    gap: 0.2rem;
-    padding: 0.35rem;
-    border-radius: 999px;
+    align-items: stretch;
+    gap: 0.4rem;
     overflow-x: auto;
     overflow-y: hidden;
-    @include liquid_glass(control);
-    // The mixin's plain blur stays for browsers that reject url() in backdrop-filter.
-    @supports (backdrop-filter: url(#a)) {
-        backdrop-filter: var(--lg_blur) url(#lg-refract);
-    }
     scrollbar-width: none;
     -ms-overflow-style: none;
 
@@ -119,7 +107,8 @@
 }
 
 .navigation_item {
-    border: 0.1rem solid transparent;
+    border: 0;
+    border-block: 0.2rem solid transparent;
     flex: 0 0 auto;
     min-height: 3rem;
     display: inline-flex;
@@ -127,7 +116,7 @@
     justify-content: center;
     gap: 0.45rem;
     padding: 0 0.7rem;
-    border-radius: 999px;
+    border-radius: 0;
     background: transparent;
     color: var(--dark_200_color);
     font-size: 1rem;
@@ -137,21 +126,30 @@
 
     &:hover:not(:disabled) {
         color: var(--dark_100_color);
-        background: rgba(255, 255, 255, 0.06);
-        border-color: rgba(255, 255, 255, 0.1);
     }
 
     &:focus-visible {
         outline: 0.2rem solid var(--accent_color);
-        outline-offset: 0.15rem;
+        outline-offset: -0.2rem;
     }
 
     &[data-active="true"] {
-        background: linear-gradient(180deg, rgba(255, 255, 255, 0.26), rgba(255, 255, 255, 0.1));
-        color: #ffffff;
-        border-color: rgba(255, 255, 255, 0.32);
-        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 4px 14px rgba(0, 0, 0, 0.3);
+        color: var(--dark_100_color);
+        border-bottom-color: var(--accent_color);
+
+        .navigation_icon {
+            color: var(--accent_color);
+        }
     }
+}
+
+// Line icons: the app's global svg fill would paint them solid.
+.navigation_icon {
+    flex: none;
+    width: 1.15rem;
+    height: 1.15rem;
+    fill: none;
+    stroke: currentColor;
 }
 
 .update_button {
@@ -162,7 +160,7 @@
     justify-content: center;
     padding: 0 0.9rem;
     border: 0.1rem solid rgba(var(--accent_color_rgb), 0.32);
-    border-radius: 999px;
+    border-radius: var(--lg_radius_pill);
     background: var(--surface_2_color);
     color: var(--dark_150_color);
     font-size: 1rem;
@@ -213,7 +211,7 @@
     justify-content: center;
     padding: 0 0.9rem;
     border: 0.1rem solid color-mix(in srgb, var(--success_bc_color) 28%, transparent);
-    border-radius: 999px;
+    border-radius: var(--lg_radius_pill);
     background: color-mix(in srgb, var(--success_bc_color) 18%, var(--surface_2_color));
     color: color-mix(in srgb, var(--success_bc_color) 64%, var(--dark_100_color));
     font-size: 1rem;
@@ -252,7 +250,7 @@
 }
 
 .backlog_source {
-    &[data-source="mic"] { color: #38bdf8; }
+    &[data-source="mic"] { color: var(--accent_color); }
     &[data-source="speaker"] { color: #a78bfa; }
 
     svg {

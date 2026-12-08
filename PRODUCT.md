@@ -27,10 +27,10 @@ Practical, focused, clear. The product should feel modern and capable while stay
 
 - Show work immediately and identify the stage causing a delay.
 - Keep the primary language, audio, engine, and activation controls readable at a glance.
-- Protect the VR session: support performance mode and avoid unnecessary animation or rendering work.
+- Protect the VR session: keep surfaces flat and matte (no blur, glow, or wallpaper) and avoid unnecessary animation or rendering work.
 - Treat every supported locale as a complete product surface, not an afterthought.
 - Prefer familiar desktop behavior and explicit system state over ornamental novelty.
 
 ## Accessibility & Inclusion
 
-State must be conveyed with text or icons in addition to color. Text remains readable on narrow layouts, reduced-motion preferences are respected, and performance mode retains meaning without blur, glow, or animation. Keyboard focus and live status announcements must remain usable for blocking and asynchronous operations. The six supported interface locales must preserve schema and interpolation parity.
+State must be conveyed with text or icons in addition to color. Text remains readable on narrow layouts, reduced-motion preferences are respected, and no state depends on blur, glow, or animation. Keyboard focus and live status announcements must remain usable for blocking and asynchronous operations. The six supported interface locales must preserve schema and interpolation parity.

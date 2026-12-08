@@ -93,3 +93,7 @@ error.txt
 .codex/
 .codex-*.log
 docs/superpowers/
+
+# Tutorial video workspace (Remotion project, captures, voice-over, music)
+/video-tutorial/
+/Closer.mp3

@@ -9,8 +9,8 @@
     color: var(--dark_100_color);
     background: var(--surface_overlay_color);
     border: 0.1rem solid rgba(var(--accent_color_rgb), 0.22);
-    border-radius: 1.2rem;
-    box-shadow: 0 2.8rem 7rem rgba(0, 0, 0, 0.46), inset 0 0.1rem 0 #ffffff10;
+    border-radius: var(--lg_radius_panel);
+    box-shadow: none;
 }
 
 .header {
@@ -28,8 +28,6 @@
     color: var(--primary_200_color);
     font-size: 1.1rem;
     font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
 }
 .title { margin: 0; font-size: 2.1rem; line-height: 1.25; }
 .version_line {
@@ -46,7 +44,7 @@
     color: var(--primary_200_color);
     background: rgba(var(--accent_color_rgb), 0.12);
     border: 0.1rem solid rgba(var(--accent_color_rgb), 0.22);
-    border-radius: 99rem;
+    border-radius: var(--lg_radius_pill);
     font-size: 1rem;
 }
 .close_button {
@@ -95,7 +93,7 @@
     padding: 1.5rem 1.6rem;
     background: var(--surface_2_color);
     border: 0.1rem solid rgba(var(--accent_color_rgb), 0.12);
-    border-radius: 0.8rem;
+    border-radius: var(--lg_radius_card);
 }
 .release_heading {
     display: flex;
@@ -151,7 +149,7 @@
 .error_panel > p:first-child { margin-top: 0; color: var(--error_bc_color); }
 .progress_heading { display: flex; justify-content: space-between; gap: 1rem; font-size: 1.2rem; font-weight: 600; }
 .progress_track { height: 0.7rem; margin-top: 0.9rem; overflow: hidden; background: rgba(255, 255, 255, 0.08); border-radius: 99rem; }
-.progress_fill { display: block; height: 100%; background: linear-gradient(90deg, var(--accent_color), var(--primary_200_color)); transition: width 180ms ease; }
+.progress_fill { display: block; height: 100%; background: var(--accent_color); transition: width 180ms ease; }
 .progress_fill.is_indeterminate { width: 40%; animation: update-progress 1.2s var(--ease_out_quart) infinite; }
 .inline_actions { display: flex; gap: 1.5rem; margin-top: 1rem; }
 
@@ -165,7 +163,7 @@
     padding: 1.5rem 2.8rem;
     background: var(--surface_overlay_color);
     border-top: 0.1rem solid rgba(var(--accent_color_rgb), 0.14);
-    box-shadow: 0 -0.8rem 1.8rem rgba(0, 0, 0, 0.1);
+    box-shadow: none;
 }
 .later_button, .update_button {
     min-width: 11rem;

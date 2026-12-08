@@ -16,7 +16,7 @@
     align-items: center;
     gap: 0.8rem;
     padding: 0 0.4rem;
-    border-radius: 0.8rem;
+    border-radius: var(--lg_radius_card);
     cursor: pointer;
     &:hover {
         background-color: rgba(var(--accent_color_rgb), 0.06);
@@ -34,8 +34,6 @@
     color: var(--dark_350_color);
     font-size: 1.05rem;
     font-weight: 900;
-    letter-spacing: 0.08rem;
-    text-transform: uppercase;
     white-space: nowrap;
 }
 
@@ -55,7 +53,7 @@
         left: 0.18rem;
         width: 0.72rem;
         height: 0.72rem;
-        border-radius: 99rem;
+        border-radius: var(--lg_radius_pill);
         background: var(--dark_500_color);
         transform: translateY(-50%);
         transition: var(--transition_ui);
@@ -74,7 +72,7 @@
         &::after {
             transform: translate(1.18rem, -50%);
             background: var(--accent_gradient);
-            box-shadow: 0 0 0.8rem rgba(var(--accent_color_rgb), 0.4);
+            box-shadow: none;
         }
     }
 }

@@ -2,78 +2,56 @@ const HEX_COLOR_PATTERN = /^#?([0-9a-f]{3}|[0-9a-f]{6})$/i;
 
 export const APP_COLOR_PALETTE_DEFAULTS = Object.freeze({
     primary: "#38BDF8",
-    secondary: "#60A5FA",
+    secondary: "#38BDF8",
     gradientStart: "#38BDF8",
-    gradientEnd: "#6366F1",
-    canvas: "#060810",
-    backgroundStart: "#060810",
-    backgroundEnd: "#060810",
-    surface1: "#0A0E1A",
-    surface2: "#0F1626",
-    surface3: "#182238",
-    surfaceOverlay: "#0B1120",
-    surfaceControl: "#080D18",
-    textStrong: "#F8FAFC",
-    text: "#E2E8F0",
-    textMuted: "#B8C4D6",
-    textSubtle: "#93A1B8",
-    border: "#1E293B",
+    gradientEnd: "#38BDF8",
+    canvas: "#000000",
+    backgroundStart: "#000000",
+    backgroundEnd: "#000000",
+    surface1: "#0A0A0B",
+    surface2: "#111113",
+    surface3: "#1A1A1D",
+    surfaceOverlay: "#0A0A0B",
+    surfaceControl: "#0A0A0B",
+    textStrong: "#F4F4F5",
+    text: "#D4D4D8",
+    textMuted: "#A1A1AA",
+    textSubtle: "#8E8E95",
+    border: "#2A2A2E",
     focus: "#38BDF8",
     success: "#5BE2B5",
     warning: "#F2B84B",
     error: "#FF7180",
     info: "#38BDF8",
     sent: "#38BDF8",
-    received: "#60A5FA",
-    translation: "#60A5FA",
+    received: "#A78BFA",
+    translation: "#34D399",
 });
 
-export const DEFAULT_OVERLAY_COLOR_PALETTE = Object.freeze({
-    primary: "#00E5FF",
-    secondary: "#67F3FF",
+// Option A (OLED theme): the accent is the only user-editable app color; surfaces, text and role colors are fixed.
+export const APP_COLOR_ROLE_GROUPS = Object.freeze([
+    Object.freeze({ id: "brand", roles: Object.freeze(["primary"]) }),
+]);
+
+// Overlay users pick four colors; every other role follows them so the overlay stays matte.
+// Mirrors src-python/models/overlay/overlay_palette.py.
+export const OVERLAY_USER_COLOR_DEFAULTS = Object.freeze({
     background: "#000000",
-    panel: "#0A1016",
-    border: "#00E5FF",
+    text: "#F4F4F5",
+    sent: "#38BDF8",
+    received: "#A78BFA",
+});
+
+// The neon defaults shipped before 6.2.0; a saved palette that still holds one gets the new default.
+const LEGACY_OVERLAY_USER_COLOR_DEFAULTS = Object.freeze({
     text: "#F4F7FA",
-    textMuted: "#B0BAC6",
     sent: "#00E5FF",
     received: "#E680DC",
-    translation: "#E680DC",
-    success: "#5BE2B5",
-    warning: "#F2B84B",
-    error: "#FF7180",
-    info: "#67E8F9",
 });
-
-export const APP_COLOR_ROLE_GROUPS = Object.freeze([
-    Object.freeze({ id: "brand", roles: Object.freeze(["primary", "secondary", "gradientStart", "gradientEnd"]) }),
-    Object.freeze({ id: "surfaces", roles: Object.freeze(["canvas", "backgroundStart", "backgroundEnd", "surface1", "surface2", "surface3", "surfaceOverlay", "surfaceControl"]) }),
-    Object.freeze({ id: "content", roles: Object.freeze(["textStrong", "text", "textMuted", "textSubtle", "border", "focus"]) }),
-    Object.freeze({ id: "status", roles: Object.freeze(["success", "warning", "error", "info", "sent", "received", "translation"]) }),
-]);
 
 export const OVERLAY_COLOR_ROLE_GROUPS = Object.freeze([
-    Object.freeze({ id: "brand", roles: Object.freeze(["primary", "secondary", "border"]) }),
-    Object.freeze({ id: "surfaces", roles: Object.freeze(["background", "panel"]) }),
-    Object.freeze({ id: "content", roles: Object.freeze(["text", "textMuted"]) }),
-    Object.freeze({ id: "messages", roles: Object.freeze(["sent", "received", "translation"]) }),
-    Object.freeze({ id: "status", roles: Object.freeze(["success", "warning", "error", "info"]) }),
+    Object.freeze({ id: "overlay", roles: Object.freeze(Object.keys(OVERLAY_USER_COLOR_DEFAULTS)) }),
 ]);
-
-const legacyOverlayPalette = (primary, secondary = primary) => ({
-    ...DEFAULT_OVERLAY_COLOR_PALETTE,
-    primary,
-    secondary,
-    border: primary,
-    sent: primary,
-});
-
-export const LEGACY_OVERLAY_COLOR_PALETTES = Object.freeze({
-    "theme-neon-cyan": Object.freeze(legacyOverlayPalette("#00E5FF", "#67F3FF")),
-    "theme-midnight-purple": Object.freeze(legacyOverlayPalette("#A78BFA", "#C4B5FD")),
-    "theme-emerald-green": Object.freeze(legacyOverlayPalette("#10B981", "#6EE7B7")),
-    "theme-sakura-pink": Object.freeze(legacyOverlayPalette("#F472B6", "#F9A8D4")),
-});
 
 export const normalizeHexColor = (value) => {
     if (typeof value !== "string") return null;
@@ -109,6 +87,48 @@ export const normalizeColorPalette = (candidate = {}, defaults = APP_COLOR_PALET
         normalizeHexColor(source[role]) ?? normalizeHexColor(fallback) ?? "#000000",
     ]));
 };
+
+export const deriveOverlayColorPalette = (candidate = {}) => {
+    const source = candidate && typeof candidate === "object" ? candidate : {};
+    const pick = (role) => {
+        const value = normalizeHexColor(source[role]);
+        return value && value !== LEGACY_OVERLAY_USER_COLOR_DEFAULTS[role] ? value : OVERLAY_USER_COLOR_DEFAULTS[role];
+    };
+    const [background, text, sent, received] = ["background", "text", "sent", "received"].map(pick);
+    return {
+        primary: text,
+        secondary: text,
+        background,
+        panel: background,
+        border: "#2A2A2E",
+        text,
+        textMuted: "#A1A1AA",
+        sent,
+        received,
+        translation: text,
+        success: "#5BE2B5",
+        warning: "#F2B84B",
+        error: "#FF7180",
+        info: sent,
+    };
+};
+
+export const DEFAULT_OVERLAY_COLOR_PALETTE = Object.freeze(deriveOverlayColorPalette());
+
+const legacyOverlayPalette = (primary, secondary = primary) => ({
+    ...DEFAULT_OVERLAY_COLOR_PALETTE,
+    primary,
+    secondary,
+    border: primary,
+    sent: primary,
+});
+
+export const LEGACY_OVERLAY_COLOR_PALETTES = Object.freeze({
+    "theme-neon-cyan": Object.freeze(legacyOverlayPalette("#00E5FF", "#67F3FF")),
+    "theme-midnight-purple": Object.freeze(legacyOverlayPalette("#A78BFA", "#C4B5FD")),
+    "theme-emerald-green": Object.freeze(legacyOverlayPalette("#10B981", "#6EE7B7")),
+    "theme-sakura-pink": Object.freeze(legacyOverlayPalette("#F472B6", "#F9A8D4")),
+});
 
 const relativeLuminance = (value) => {
     const rgb = hexToRgb(value) ?? { r: 0, g: 0, b: 0 };
@@ -180,12 +200,21 @@ const appCss = (palette) => ({
     "--translation_color": palette.translation,
 });
 
-export const getAppCssVariables = (candidate = {}) => appCss(
-    normalizeColorPalette(candidate, APP_COLOR_PALETTE_DEFAULTS),
-);
+// Saved palettes may still hold old surface/text colors; only the accent is honored, and its derived roles follow it.
+export const getAppCssVariables = (candidate = {}) => {
+    const primary = normalizeHexColor(candidate?.primary) ?? APP_COLOR_PALETTE_DEFAULTS.primary;
+    return appCss({
+        ...APP_COLOR_PALETTE_DEFAULTS,
+        primary,
+        secondary: primary,
+        gradientStart: primary,
+        gradientEnd: primary,
+        focus: primary,
+    });
+};
 
 export const getOverlayCssVariables = (candidate = {}) => {
-    const palette = normalizeColorPalette(candidate, DEFAULT_OVERLAY_COLOR_PALETTE);
+    const palette = deriveOverlayColorPalette(candidate);
     return {
         "--overlay_primary_color": palette.primary,
         "--overlay_primary_color_rgb": hexToRgbString(palette.primary),

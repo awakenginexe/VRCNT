@@ -345,6 +345,14 @@ main_page:
         title: "สตูดิโอโอเวอร์เลย์"
         detail: "ปรับแต่งโอเวอร์เลย์เดสก์ท็อปและ VR จริง โดยยังเก็บการตั้งค่าขั้นสูงเดิมไว้"
         open_desktop_overlay: "เปิดโอเวอร์เลย์เดสก์ท็อป"
+        target_tabs: "โอเวอร์เลย์"
+        tab_desktop: "เดสก์ท็อป"
+        tab_vr: "VR"
+        more_options: "ตัวเลือกเพิ่มเติม"
+        decrease: "ลด"
+        increase: "เพิ่ม"
+        desktop_settings: "การตั้งค่าโอเวอร์เลย์เดสก์ท็อป"
+        vr_settings: "การตั้งค่าโอเวอร์เลย์ VR"
         desktop_kicker: "ตัวอย่างโอเวอร์เลย์เดสก์ท็อปแบบสด"
         desktop_preview: "ตัวอย่างโอเวอร์เลย์เดสก์ท็อปแบบสด"
         desktop_detail: "ทดสอบรูปแบบข้อความจริง การพอดีกับเนื้อหา และขนาดหน้าต่างที่ปลอดภัยก่อนวางโอเวอร์เลย์"
@@ -392,12 +400,14 @@ main_page:
             sync_detail: "สีเหล่านี้ใช้ร่วมกันโดย Desktop Overlay และ VR Overlay ทั้งสองโหมด"
             contrast_warning: "สีนี้อาจอ่านยากบนพื้นหลังโอเวอร์เลย์ที่เลือก"
             groups:
+                overlay: "สีโอเวอร์เลย์"
                 brand: "แบรนด์และสีเน้น"
                 surfaces: "พื้นผิวและพื้นหลัง"
                 content: "ข้อความและส่วนควบคุม"
                 messages: "ทิศทางข้อความ"
                 status: "สีตอบกลับสถานะ"
             group_descriptions:
+                overlay: "สีพื้นหลัง ตัวอักษร และสีป้ายของข้อความที่ส่งและได้รับ"
                 brand: "สีเอกลักษณ์หลักของโอเวอร์เลย์"
                 surfaces: "พื้นหลังโปร่งใสและสีแผง"
                 content: "ข้อความ ข้อความจาง และเส้นขอบ"
@@ -887,17 +897,6 @@ config_page:
             picker_brightness: "ความสว่าง / ค่า"
             picker_hex: "Hex"
             picker_invalid: "ป้อนรหัสสี Hex 3 หรือ 6 หลักที่ถูกต้อง"
-            wallpaper_kicker: "ภาพพื้นหลังและความเบลอ"
-            wallpaper_title: "ภาพพื้นหลังและเอฟเฟกต์เบลอแก้ว (Glass Blur)"
-            wallpaper_description: "เลือกรูปภาพพื้นหลังของคุณเองจากคอมพิวเตอร์ และปรับระดับความเบลอ Gaussian Blur เพื่อให้เอฟเฟกต์กระจกโปร่งแสงสวยงามที่สุด"
-            choose_wallpaper: "เลือกรูปภาพจากเครื่อง PC"
-            reset_wallpaper: "รีเซ็ตเป็นภาพพื้นหลังเริ่มต้น"
-            wallpaper_updated: "อัปเดตภาพพื้นหลังแล้ว"
-            wallpaper_reset: "รีเซ็ตเป็นภาพพื้นหลังเริ่มต้นแล้ว"
-            blur_label: "ความเบลอ (Gaussian Blur)"
-            blur_description: "ปรับระดับความเบลอแบบ Gaussian Blur บนภาพพื้นหลัง"
-            dim_label: "ความมืดของฉากหลัง (Dark Glass Tint)"
-            dim_description: "ปรับระดับความมืดของฉากหลังเพื่อให้อ่านตัวหนังสือและปุ่มได้ชัดเจน"
             groups:
                 brand: "แบรนด์และสีเน้น"
                 surfaces: "พื้นผิวและพื้นหลัง"
@@ -960,9 +959,6 @@ config_page:
                 sent: "สีเน้นข้อความขาออก"
                 received: "สีเน้นข้อความขาเข้า"
                 translation: "สีเน้นข้อความแปล"
-        performance_mode:
-            label: "โหมดประสิทธิภาพ"
-            desc: "ปิดเอฟเฟกต์เบลอพื้นหลัง (glassmorphism) และเอฟเฟกต์เรืองแสงเพื่อลดการใช้ CPU และ GPU"
 
     translation:
         ctranslate2_weight_type:

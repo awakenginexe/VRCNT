@@ -55,7 +55,7 @@ const metricValue = (metric, unavailableLabel) => {
 };
 
 export const SourceRuntimeCard = ({
-    accent,
+    role,
     badge,
     title,
     detail,
@@ -143,7 +143,7 @@ export const SourceRuntimeCard = ({
     }, [computeTypes, emptyLabel, t]);
 
     return (
-        <article className={styles.source_card} data-accent={accent}>
+        <article className={styles.source_card} data-role={role}>
             <header className={styles.card_header}>
                 <div>
                     <p className={styles.card_title}>{title}</p>
@@ -503,7 +503,7 @@ export const EnginesWorkspace = () => {
 
                 <section className={styles.source_grid} aria-label={t("main_page.engines_workspace.source_paths")}>
                     <SourceRuntimeCard
-                        accent="violet"
+                        role="speak"
                         badge={t("main_page.engines_workspace.microphone_badge")}
                         title={t("main_page.engines_workspace.outgoing_title")}
                         detail={t("main_page.engines_workspace.outgoing_detail")}
@@ -532,7 +532,7 @@ export const EnginesWorkspace = () => {
                             : t("main_page.engines_workspace.runtime_settings_note")}
                     />
                     <SourceRuntimeCard
-                        accent="teal"
+                        role="listen"
                         badge={t("main_page.engines_workspace.desktop_badge")}
                         title={t("main_page.engines_workspace.incoming_title")}
                         detail={t("main_page.engines_workspace.incoming_detail")}

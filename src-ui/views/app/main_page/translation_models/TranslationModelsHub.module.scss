@@ -38,8 +38,6 @@
     color: var(--accent_color);
     font-size: 0.9rem;
     font-weight: 850;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
 }
 
 .hero h1 {
@@ -102,7 +100,7 @@
 
     .hero,
     .catalog {
-        border-radius: 0.85rem;
+        border-radius: var(--lg_radius_card);
     }
 }
 

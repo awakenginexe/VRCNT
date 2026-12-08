@@ -7,11 +7,9 @@
     flex-shrink: 0;
     border-radius: 0.45rem;
     overflow: hidden;
-    background: linear-gradient(180deg, var(--surface_3_color), var(--surface_1_color));
+    background: var(--surface_2_color);
     border: 0.1rem solid #ffffff18;
-    box-shadow:
-        0 0.35rem 1rem #00000030,
-        inset 0 0.1rem 0 #ffffff20;
+    box-shadow: none;
 }
 
 .flag_icon {
@@ -46,7 +44,7 @@
 }
 
 .fallback {
-    border-radius: 99rem;
+    border-radius: var(--lg_radius_pill);
 }
 
 .globe_mark {
@@ -70,12 +68,12 @@
     &::before {
         width: 0.16rem;
         height: 1.25rem;
-        border-radius: 99rem;
+        border-radius: var(--lg_radius_pill);
     }
 
     &::after {
         width: 1.15rem;
         height: 0.16rem;
-        border-radius: 99rem;
+        border-radius: var(--lg_radius_pill);
     }
 }

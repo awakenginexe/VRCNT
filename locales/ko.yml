@@ -345,6 +345,14 @@ main_page:
         title: "오버레이 스튜디오"
         detail: "기존 고급 설정을 유지하면서 실제 데스크톱 및 VR 오버레이를 조정하세요."
         open_desktop_overlay: "데스크톱 오버레이 열기"
+        target_tabs: "오버레이"
+        tab_desktop: "데스크톱"
+        tab_vr: "VR"
+        more_options: "추가 옵션"
+        decrease: "감소"
+        increase: "증가"
+        desktop_settings: "데스크톱 오버레이 설정"
+        vr_settings: "VR 오버레이 설정"
         desktop_kicker: "데스크톱 오버레이 실시간 미리보기"
         desktop_preview: "데스크톱 오버레이 실시간 미리보기"
         desktop_detail: "오버레이를 배치하기 전에 실제 메시지 레이아웃, 콘텐츠 맞춤 및 안전한 창 크기를 확인하세요."
@@ -392,12 +400,14 @@ main_page:
             sync_detail: "이 색상은 데스크톱 오버레이와 두 VR 오버레이 모드에서 공유됩니다."
             contrast_warning: "선택한 오버레이 배경에서 읽기 어려울 수 있습니다."
             groups:
+                overlay: "오버레이 색상"
                 brand: "브랜드 및 강조 색상"
                 surfaces: "표면 및 배경"
                 content: "텍스트 및 컨트롤"
                 messages: "메시지 방향"
                 status: "상태 피드백"
             group_descriptions:
+                overlay: "배경, 텍스트, 보낸 메시지와 받은 메시지의 라벨 색상입니다."
                 brand: "오버레이의 기본 시각적 아이덴티티입니다."
                 surfaces: "투명한 배경과 패널 채우기입니다."
                 content: "텍스트, 약한 텍스트, 테두리입니다."
@@ -887,17 +897,6 @@ config_page:
             picker_brightness: "밝기 / 값"
             picker_hex: "Hex"
             picker_invalid: "유효한 3자리 또는 6자리 16진수 색상 코드를 입력하세요."
-            wallpaper_kicker: "사용자 지정 배경화면 및 블러"
-            wallpaper_title: "배경화면 및 글래스 블러 효과"
-            wallpaper_description: "PC에서 원하는 배경 이미지를 선택하고 가우시안 블러 강도를 조절하여 글래스 투명 효과를 최적화하세요."
-            choose_wallpaper: "PC에서 이미지 선택"
-            reset_wallpaper: "기본 배경화면으로 초기화"
-            wallpaper_updated: "배경화면이 업데이트되었습니다"
-            wallpaper_reset: "기본 배경화면으로 초기화되었습니다"
-            blur_label: "가우시안 블러"
-            blur_description: "배경 이미지에 적용되는 가우시안 블러의 강도를 조절합니다."
-            dim_label: "어두운 글래스 틴트"
-            dim_description: "텍스트 가독성을 위한 어두운 오버레이 불투명도를 조절합니다."
             groups:
                 brand: "브랜드 및 강조 색상"
                 surfaces: "표면 및 배경"
@@ -960,9 +959,6 @@ config_page:
                 sent: "보낸 메시지 강조 색상입니다."
                 received: "받은 메시지 강조 색상입니다."
                 translation: "번역 메시지 강조 색상입니다."
-        performance_mode:
-            label: "성능 모드"
-            desc: "CPU 및 GPU 사용량을 줄이기 위해 배경 흐림(글래스모피즘) 및 발광 효과를 비활성화합니다."
 
     translation:
         ctranslate2_weight_type:

@@ -345,6 +345,14 @@ main_page:
         title: "オーバーレイ スタジオ"
         detail: "既存の詳細設定を保持したまま、実際のデスクトップおよび VR オーバーレイを調整します。"
         open_desktop_overlay: "デスクトップ オーバーレイを開く"
+        target_tabs: "オーバーレイ"
+        tab_desktop: "デスクトップ"
+        tab_vr: "VR"
+        more_options: "その他の設定"
+        decrease: "減らす"
+        increase: "増やす"
+        desktop_settings: "デスクトップオーバーレイの設定"
+        vr_settings: "VRオーバーレイの設定"
         desktop_kicker: "デスクトップ オーバーレイのライブ プレビュー"
         desktop_preview: "デスクトップ オーバーレイ ライブ プレビュー"
         desktop_detail: "オーバーレイを配置する前に、実際のメッセージ表示、コンテンツへのフィット、安全なウィンドウサイズを確認できます。"
@@ -392,12 +400,14 @@ main_page:
             sync_detail: "この色はデスクトップオーバーレイと両方のVRオーバーレイで共有されます。"
             contrast_warning: "選択したオーバーレイ背景上で読みづらくなる可能性があります。"
             groups:
+                overlay: "オーバーレイカラー"
                 brand: "ブランドとアクセント"
                 surfaces: "サーフェスと背景"
                 content: "テキストと操作部品"
                 messages: "メッセージの方向"
                 status: "状態フィードバック"
             group_descriptions:
+                overlay: "背景、文字、送信・受信メッセージのラベルの色。"
                 brand: "オーバーレイの基本的なビジュアルカラー。"
                 surfaces: "透明な背景とパネルの塗り。"
                 content: "テキスト、控えめな文字、境界線。"
@@ -887,17 +897,6 @@ config_page:
             picker_brightness: "明るさ / 値"
             picker_hex: "Hex"
             picker_invalid: "有効な3桁または6桁の16進数カラーコードを入力してください。"
-            wallpaper_kicker: "カスタム壁紙とぼかし"
-            wallpaper_title: "背景壁紙とガラスぼかし"
-            wallpaper_description: "PCからお好みの背景画像を選択し、ガウスぼかしの強さを調整してガラス効果を最適化します。"
-            choose_wallpaper: "PCから画像を選択"
-            reset_wallpaper: "デフォルト壁紙に戻す"
-            wallpaper_updated: "壁紙を更新しました"
-            wallpaper_reset: "デフォルト壁紙に戻しました"
-            blur_label: "ガウスぼかし"
-            blur_description: "背景画像に適用されるガウスぼかしの強度を調整します。"
-            dim_label: "背景の暗さ (ティント)"
-            dim_description: "文字の視認性を高めるための背景オーバーレイの不透明度を調整します。"
             groups:
                 brand: "ブランドとアクセント"
                 surfaces: "サーフェスと背景"
@@ -960,9 +959,6 @@ config_page:
                 sent: "送信メッセージのアクセント。"
                 received: "受信メッセージのアクセント。"
                 translation: "翻訳メッセージのアクセント。"
-        performance_mode:
-            label: "パフォーマンスモード"
-            desc: "背景のぼかし効果（グラスモーフィズム）と発光エフェクトを無効化し、CPUおよびGPUの負荷を軽減します。"
 
     translation:
         ctranslate2_weight_type:

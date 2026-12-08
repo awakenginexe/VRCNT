@@ -37,8 +37,6 @@
     color: var(--dark_400_color);
     font-size: 0.95rem;
     font-weight: 900;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
 }
 
 .title {
@@ -63,7 +61,7 @@
     font-weight: 800;
     line-height: 1;
     white-space: nowrap;
-    box-shadow: inset 0 0.1rem 0 0 rgba(255, 255, 255, 0.05);
+    box-shadow: none;
     transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -81,7 +79,7 @@
     border-color: rgba(52, 211, 153, 0.5);
     background: rgba(52, 211, 153, 0.14);
     color: #34d399;
-    box-shadow: 0 0 1.2rem rgba(52, 211, 153, 0.25), inset 0 0.1rem 0 0 rgba(255, 255, 255, 0.15);
+    box-shadow: none;
 
     &:hover {
         border-color: rgba(52, 211, 153, 0.7);
@@ -93,7 +91,7 @@
     border-color: rgba(255, 255, 255, 0.14);
     background: rgba(255, 255, 255, 0.04);
     color: var(--dark_400_color);
-    box-shadow: inset 0 0.1rem 0 0 rgba(255, 255, 255, 0.05);
+    box-shadow: none;
 
     &:hover {
         border-color: rgba(255, 255, 255, 0.28);

@@ -5,11 +5,10 @@
     padding: 1.05rem 4.45rem 1.05rem 1.1rem;
     border: 0.1rem solid var(--border_subtle_color);
     border-inline-start: 0.4rem solid rgba(var(--accent_color_rgb), 0.9);
-    border-radius: 0.9rem;
+    border-radius: var(--lg_radius_card);
     background: var(--surface_overlay_color);
     font-size: 1.3rem;
-    box-shadow: 0 1.2rem 3rem rgba(0, 0, 0, 0.36), inset 0 0.1rem 0 #ffffff10;
-    backdrop-filter: blur(0.8rem);
+    box-shadow: none;
     overflow: hidden;
 }
 
@@ -35,7 +34,7 @@
     padding: 0;
     place-items: center;
     border: 0.1rem solid var(--border_subtle_color);
-    border-radius: 999px;
+    border-radius: var(--lg_radius_pill);
     background: rgba(255, 255, 255, 0.06);
     color: var(--dark_400_color);
     cursor: pointer;

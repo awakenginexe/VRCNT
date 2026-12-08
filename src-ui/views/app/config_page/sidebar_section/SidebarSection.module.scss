@@ -44,7 +44,7 @@
         bottom: -0.15rem;
         left: 0.85rem;
         height: 0.2rem;
-        border-radius: 99rem;
+        border-radius: var(--lg_radius_pill);
         background: var(--accent_gradient);
         content: "";
         transform: scaleX(0);

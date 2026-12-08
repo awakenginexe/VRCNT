@@ -8,16 +8,16 @@
     gap: var(--settings-template-gap, 1.8rem);
     background: var(--surface_2_color);
     border: 0.1rem solid rgba(var(--accent_color_rgb), 0.16);
-    border-radius: 0.8rem;
+    border-radius: var(--lg_radius_card);
     margin-bottom: 0.8rem;
-    box-shadow: 0 0.8rem 2.4rem rgba(0, 0, 0, 0.16);
+    box-shadow: none;
     transition: var(--transition_ui);
     box-sizing: border-box;
 
     &:hover {
         background: var(--surface_3_color);
         border-color: rgba(var(--accent_color_rgb), 0.28);
-        box-shadow: 0 1.2rem 2.8rem rgba(0, 0, 0, 0.2);
+        box-shadow: none;
     }
 
     &.flex_column {

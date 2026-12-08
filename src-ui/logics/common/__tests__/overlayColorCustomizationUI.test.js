@@ -17,17 +17,17 @@ const readSource = (relativePath) => readFileSync(path.join(root, relativePath),
 
 test("overlay payload carries normalized custom colors and detects palette changes", () => {
     const payload = createDesktopOverlayPayload({
-        overlayColorPalette: { primary: "#123456" },
+        overlayColorPalette: { sent: "#123456" },
     });
     const changed = {
         ...payload,
-        overlayColorPalette: { ...payload.overlayColorPalette, primary: "#654321" },
+        overlayColorPalette: { ...payload.overlayColorPalette, sent: "#654321" },
     };
 
-    assert.equal(payload.overlayColorPalette.primary, "#123456");
+    assert.equal(payload.overlayColorPalette.sent, "#123456");
     assert.equal(payload.overlayColorPalette.background, DEFAULT_OVERLAY_COLOR_PALETTE.background);
     assert.notEqual(getDesktopOverlayPayloadSignature(payload), getDesktopOverlayPayloadSignature(changed));
-    assert.equal(getOverlayCssVariables(payload.overlayColorPalette)["--overlay_primary_color"], "#123456");
+    assert.equal(getOverlayCssVariables(payload.overlayColorPalette)["--overlay_sent_color"], "#123456");
 });
 
 test("Overlay Studio owns the shared editor instead of a preset-only selector", () => {

@@ -7,7 +7,6 @@
     justify-content: center;
     padding: 2rem;
     background-color: color-mix(in srgb, var(--canvas_color) 74%, transparent);
-    backdrop-filter: blur(0.5rem);
 }
 
 .dialog {
@@ -17,9 +16,9 @@
     gap: 1.5rem;
     padding: 2.4rem;
     border: 0.1rem solid rgba(var(--accent_color_rgb), 0.34);
-    border-radius: 1.1rem;
+    border-radius: var(--lg_radius_panel);
     background: var(--surface_overlay_color);
-    box-shadow: 0 2.4rem 6rem rgba(0, 0, 0, 0.48);
+    box-shadow: none;
 }
 
 .title {

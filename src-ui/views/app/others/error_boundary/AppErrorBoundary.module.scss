@@ -2,9 +2,7 @@
     width: 100%;
     height: 100%;
     position: relative;
-    background:
-        linear-gradient(180deg, rgba(var(--accent_color_rgb), 0.06), transparent 38%),
-        var(--canvas_color);
+    background: var(--canvas_color);
 }
 
 .drag_able_area {
@@ -109,7 +107,7 @@
     justify-content: center;
     align-items: center;
     border: 0.1rem solid rgba(var(--accent_color_rgb), 0.36);
-    border-radius: 0.8rem;
+    border-radius: var(--lg_radius_card);
     background-color: rgba(var(--accent_color_rgb), 0.2);
     color: var(--dark_100_color);
     box-shadow: 0 0 0 0 var(--primary_500_color);
@@ -145,7 +143,7 @@
     justify-content: center;
     align-items: center;
     border: 0.1rem solid rgba(var(--accent_color_rgb), 0.14);
-    border-radius: 0.8rem;
+    border-radius: var(--lg_radius_card);
     background-color: var(--surface_control_color);
     color: var(--dark_300_color);
     transition: background-color 0.15s, color 0.15s;

@@ -345,6 +345,14 @@ main_page:
         title: "疊加層工作室"
         detail: "在保留既有進階控制的同時，調整真實的桌面與 VR 疊加層。"
         open_desktop_overlay: "開啟桌面疊加層"
+        target_tabs: "覆蓋層"
+        tab_desktop: "桌面"
+        tab_vr: "VR"
+        more_options: "更多選項"
+        decrease: "減少"
+        increase: "增加"
+        desktop_settings: "桌面覆蓋層設定"
+        vr_settings: "VR 覆蓋層設定"
         desktop_kicker: "桌面疊加層即時預覽"
         desktop_preview: "桌面疊加層即時預覽"
         desktop_detail: "放置疊加層前，可測試真實訊息版面、內容自動適應與安全的視窗尺寸。"
@@ -392,12 +400,14 @@ main_page:
             sync_detail: "這些色彩由桌面覆蓋層與兩種 VR 覆蓋層模式共用。"
             contrast_warning: "此色彩在所選覆蓋層背景上可能難以閱讀。"
             groups:
+                overlay: "覆蓋層色彩"
                 brand: "品牌與強調色"
                 surfaces: "表面與背景"
                 content: "文字與控制項"
                 messages: "訊息方向"
                 status: "狀態回饋"
             group_descriptions:
+                overlay: "背景、文字，以及傳送和接收訊息的標籤色彩。"
                 brand: "覆蓋層的主要視覺識別。"
                 surfaces: "透明背景與面板填色。"
                 content: "文字、弱化文字與邊框。"
@@ -887,17 +897,6 @@ config_page:
             picker_brightness: "亮度 / 明度"
             picker_hex: "Hex"
             picker_invalid: "請輸入有效的3位或6位十六進位顏色代碼。"
-            wallpaper_kicker: "自訂桌布與模糊"
-            wallpaper_title: "背景桌布與玻璃模糊"
-            wallpaper_description: "從電腦選取自訂背景圖片，並調節高斯模糊強度以呈現最佳毛玻璃透明質感。"
-            choose_wallpaper: "從電腦選取圖片"
-            reset_wallpaper: "恢復預設桌布"
-            wallpaper_updated: "桌布已更新"
-            wallpaper_reset: "已恢復預設桌布"
-            blur_label: "高斯模糊"
-            blur_description: "調節套用於背景圖片的高斯模糊強度。"
-            dim_label: "暗色玻璃遮罩"
-            dim_description: "調節背景暗色遮罩透明度以確保文字清晰易讀。"
             groups:
                 brand: "品牌與強調色"
                 surfaces: "表面與背景"
@@ -960,9 +959,6 @@ config_page:
                 sent: "傳送訊息強調色。"
                 received: "接收訊息強調色。"
                 translation: "翻譯訊息強調色。"
-        performance_mode:
-            label: "效能模式"
-            desc: "停用背景模糊（毛玻璃效果）和發光特效以減少 CPU 和 GPU 佔用。"
 
     translation:
         ctranslate2_weight_type:

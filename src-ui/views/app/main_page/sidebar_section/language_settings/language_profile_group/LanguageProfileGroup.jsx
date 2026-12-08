@@ -82,6 +82,7 @@ export const LanguageProfileGroup = ({
     return (
         <section
             data-group={group}
+            data-inactive={isActive === false ? "" : undefined}
             className={clsx(styles.role_card, styles[`variant_${variant}`])}
             aria-labelledby={titleId}
             aria-describedby={helperId}

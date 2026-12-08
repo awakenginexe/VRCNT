@@ -78,6 +78,13 @@ class ManagedOverlayFontRegistry:
             return "telugu"
         if 0x4E00 <= point <= 0x9FFF or 0x3400 <= point <= 0x4DBF:
             return "cjk-traditional" if character in "繁體國臺萬與" else "cjk-simplified"
+        if 0xFF65 <= point <= 0xFF9F:
+            return "japanese"
+        if 0xFFA0 <= point <= 0xFFDC:
+            return "korean"
+        # CJK punctuation and full-width forms (，。、「」) have no glyph in the Latin pack.
+        if 0x3000 <= point <= 0x303F or 0xFF00 <= point <= 0xFFEF or 0xFE30 <= point <= 0xFE4F:
+            return "cjk-simplified"
         return "latin-greek-cyrillic"
 
     @staticmethod

@@ -147,19 +147,19 @@ $progress_ease: cubic-bezier(0, 1, 0.75, 1);
 
 .spiral_top::before {
     background: var(--dark_800_color);
-    box-shadow: 0 0 0.4rem 0 var(--dark_800_color);
+    box-shadow: none;
 }
 .spiral_top::after {
     background: var(--supporters_color_fuwa);
-    box-shadow: 0 0 0.4rem 0 var(--supporters_color_fuwa);
+    box-shadow: none;
 }
 .spiral_bottom::before {
     background: var(--received_300_color);
-    box-shadow: 0 0 0.4rem 0 var(--received_300_color);
+    box-shadow: none;
 }
 .spiral_bottom::after {
     background: var(--dark_basic_text_color);
-    box-shadow: 0 0 0.4rem 0 var(--dark_basic_text_color);
+    box-shadow: none;
 }
 
 .spiral_top::before {
