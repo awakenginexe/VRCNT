@@ -349,6 +349,8 @@ main_page:
         tab_desktop: "เดสก์ท็อป"
         tab_vr: "VR"
         more_options: "ตัวเลือกเพิ่มเติม"
+        decrease: "ลด"
+        increase: "เพิ่ม"
         desktop_settings: "การตั้งค่าโอเวอร์เลย์เดสก์ท็อป"
         vr_settings: "การตั้งค่าโอเวอร์เลย์ VR"
         desktop_kicker: "ตัวอย่างโอเวอร์เลย์เดสก์ท็อปแบบสด"

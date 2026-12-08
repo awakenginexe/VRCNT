@@ -349,6 +349,8 @@ main_page:
         tab_desktop: "데스크톱"
         tab_vr: "VR"
         more_options: "추가 옵션"
+        decrease: "감소"
+        increase: "증가"
         desktop_settings: "데스크톱 오버레이 설정"
         vr_settings: "VR 오버레이 설정"
         desktop_kicker: "데스크톱 오버레이 실시간 미리보기"

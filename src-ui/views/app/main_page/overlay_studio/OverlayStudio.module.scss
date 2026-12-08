@@ -220,23 +220,27 @@
 
 .range_control {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 0.5rem 0.75rem;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 0.5rem 0.5rem;
     align-items: center;
     margin-top: 1rem;
     color: var(--dark_300_color);
     font-size: 0.9rem;
     font-weight: 850;
 
+    > span {
+        grid-column: 1 / 3;
+    }
+
     strong {
         color: var(--primary_150_color);
         font-size: 0.9rem;
         letter-spacing: 0;
+        text-align: right;
         text-transform: none;
     }
 
     input {
-        grid-column: 1 / -1;
         width: 100%;
         height: 1.3rem;
         appearance: none;
@@ -299,6 +303,38 @@
     input:disabled {
         cursor: not-allowed;
         opacity: 0.45;
+    }
+}
+
+.range_step_button {
+    width: 1.6rem;
+    height: 1.6rem;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: 0.1rem solid rgba(var(--accent_color_rgb), 0.35);
+    border-radius: 0.4rem;
+    background: transparent;
+    color: var(--primary_150_color);
+    font-size: 1rem;
+    font-weight: 850;
+    line-height: 1;
+    cursor: pointer;
+    transition: var(--transition_ui);
+
+    &:hover:not(:disabled) {
+        border-color: var(--accent_color);
+        background: rgba(var(--accent_color_rgb), 0.15);
+    }
+
+    &:focus-visible {
+        outline: 0.18rem solid var(--primary_150_color);
+        outline-offset: 0.16rem;
+    }
+
+    &:disabled {
+        cursor: not-allowed;
+        opacity: 0.35;
     }
 }
 

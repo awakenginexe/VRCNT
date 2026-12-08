@@ -349,6 +349,8 @@ main_page:
         tab_desktop: "桌面"
         tab_vr: "VR"
         more_options: "更多選項"
+        decrease: "減少"
+        increase: "增加"
         desktop_settings: "桌面覆蓋層設定"
         vr_settings: "VR 覆蓋層設定"
         desktop_kicker: "桌面疊加層即時預覽"

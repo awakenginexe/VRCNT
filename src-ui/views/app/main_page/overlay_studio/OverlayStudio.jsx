@@ -33,6 +33,7 @@ import { ui_configs } from "@ui_configs";
 import { randomIntMinMax } from "@utils";
 import { TopBar } from "../main_section/top_bar/TopBar";
 import { DesktopOverlayPreview } from "../../desktop_overlay/DesktopOverlayPreview";
+import { nudgeRangeValue } from "./nudgeRangeValue";
 import styles from "./OverlayStudio.module.scss";
 
 const overlayRoleLabelKeys = {
@@ -539,6 +540,16 @@ export const OverlayStudio = () => {
                                         suffix="%"
                                         onChange={(value) => updateActiveVrSettings("message_text_scale", value / 100)}
                                     />
+                                    <RangeControl
+                                        key={`${vrMode}-ui-scale`}
+                                        label={t("config_page.vr.ui_scaling")}
+                                        value={Math.round((activeVrSettings.ui_scaling ?? 1) * 100)}
+                                        min={ui_configs.overlay_small_log.ui_scaling.min}
+                                        max={ui_configs.overlay_small_log.ui_scaling.max}
+                                        step={ui_configs.overlay_small_log.ui_scaling.step}
+                                        suffix="%"
+                                        onChange={(value) => updateActiveVrSettings("ui_scaling", value / 100)}
+                                    />
                                     <label className={styles.toggle_row}>
                                         <span>{t("main_page.overlay_studio.show_only_translated")}</span>
                                         <input
@@ -566,7 +577,7 @@ export const OverlayStudio = () => {
                                             value={activeVrSettings.canvas_width}
                                             min={640}
                                             max={7680}
-                                            step={20}
+                                            step={10}
                                             suffix="px"
                                             onChange={(value) => updateActiveVrSettings("canvas_width", value)}
                                         />
@@ -786,6 +797,7 @@ export const OverlayStudio = () => {
 };
 
 const RangeControl = ({ label, value, min, max, step = 1, suffix, disabled = false, onChange }) => {
+    const { t } = useI18n();
     const [draftValue, setDraftValue] = useState(value);
     const draftValueRef = useRef(value);
     const pendingValueRef = useRef(null);
@@ -833,17 +845,34 @@ const RangeControl = ({ label, value, min, max, step = 1, suffix, disabled = fal
         commitDraftValue();
     };
 
+    const nudge = (direction) => {
+        const nextValue = nudgeRangeValue(draftValueRef.current, direction, { min, max, step });
+        draftValueRef.current = nextValue;
+        setDraftValue(nextValue);
+        commitDraftValue();
+    };
+
     const numericValue = Number(draftValue);
     const rangeProgress = max > min
         ? Math.min(100, Math.max(0, ((numericValue - min) / (max - min)) * 100))
         : 0;
 
     return (
-        <label className={styles.range_control}>
+        <div className={styles.range_control}>
             <span>{label}</span>
             <strong>{draftValue}{suffix}</strong>
+            <button
+                type="button"
+                className={styles.range_step_button}
+                aria-label={`${t("main_page.overlay_studio.decrease")} ${label}`}
+                disabled={disabled || numericValue <= min}
+                onClick={() => nudge(-1)}
+            >
+                −
+            </button>
             <input
                 type="range"
+                aria-label={label}
                 min={min}
                 max={max}
                 step={step}
@@ -857,6 +886,15 @@ const RangeControl = ({ label, value, min, max, step = 1, suffix, disabled = fal
                 onKeyUp={commitDraftValue}
                 onBlur={commitDraftValue}
             />
-        </label>
+            <button
+                type="button"
+                className={styles.range_step_button}
+                aria-label={`${t("main_page.overlay_studio.increase")} ${label}`}
+                disabled={disabled || numericValue >= max}
+                onClick={() => nudge(1)}
+            >
+                +
+            </button>
+        </div>
     );
 };

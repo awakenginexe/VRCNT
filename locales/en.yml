@@ -349,6 +349,8 @@ main_page:
         tab_desktop: "Desktop"
         tab_vr: "VR"
         more_options: "More options"
+        decrease: "Decrease"
+        increase: "Increase"
         desktop_settings: "Desktop overlay settings"
         vr_settings: "VR overlay settings"
         desktop_kicker: "Desktop overlay live preview"

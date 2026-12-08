@@ -349,6 +349,8 @@ main_page:
         tab_desktop: "桌面"
         tab_vr: "VR"
         more_options: "更多选项"
+        decrease: "减少"
+        increase: "增加"
         desktop_settings: "桌面叠加层设置"
         vr_settings: "VR 叠加层设置"
         desktop_kicker: "桌面叠加层实时预览"
