@@ -38,8 +38,8 @@ niquests==3.21.0
 exejs==1.0.1
 cloudscraper==1.2.71
 aiohttp==3.14.5
-translators @ git+https://github.com/UlionTse/translators@1cb4f3b0dda82a84622878622ec22ee89ea11d72
-SpeechRecognition @ git+https://github.com/misyaguziya/custom_speech_recognition@afae7ff78cd5da36e864122f16972d2b0044e03f
+translators @ git+https://github.com/awakenginexe/translators@1cb4f3b0dda82a84622878622ec22ee89ea11d72
+SpeechRecognition @ git+https://github.com/awakenginexe/speech_recognition@afae7ff78cd5da36e864122f16972d2b0044e03f
 tinyoscquery @ git+https://github.com/cyberkitsune/tinyoscquery@5765a85b0d83da41b8266f75dfd3c99f0dec4411
 aptabase==0.1.0
 PyAutoGUI==0.9.54
