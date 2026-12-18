@@ -21,6 +21,7 @@ import {
     CPU_RECOMMENDATIONS,
     getModelSuitability,
     getModelsHubCopyKey,
+    getWhisperWeightTitle,
     MODEL_FILTER_CATEGORIES,
 } from "../engines/engineModelUtils";
 import { ModelDownloadProgress } from "./ModelDownloadProgress.jsx";
@@ -410,7 +411,7 @@ export const ModelsHub = () => {
                                     <div key={status.id} className={styles.model_row} data-state={downloadState}>
                                         <div className={styles.model_identity}>
                                             <div className={styles.model_name_row}>
-                                                <strong>{status.label ?? status.display_name ?? status.id}</strong>
+                                                <strong>{getWhisperWeightTitle(status, t)}</strong>
                                                 <span className={styles.row_suit_badge} data-tier={suit.tier}>{suit.badge}</span>
                                             </div>
                                             <div className={styles.model_specs_row}>

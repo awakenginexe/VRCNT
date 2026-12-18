@@ -25,7 +25,11 @@ import {
     getActiveModelAvailability,
     getProfileControlVisibility,
 } from "./transcriptionProfileUi.js";
-import { WHISPER_CLOUD_MODELS, WHISPER_GPU_MEMORY_GB } from "./engineModelUtils.js";
+import {
+    getWhisperWeightTitle,
+    WHISPER_CLOUD_MODELS,
+    WHISPER_GPU_MEMORY_GB,
+} from "./engineModelUtils.js";
 import { getTranscriptionEngineMetadata } from "@logics_common/transcriptionEngineMetadata.js";
 import { getTranscriptionEngineIconSource } from "@logics_common/transcriptionEngineIconSources.js";
 import { getTranslationProviderIcon } from "@logics_common/translationProviderMetadata.js";
@@ -96,7 +100,7 @@ export const SourceRuntimeCard = ({
         .filter((item) => item?.is_downloaded === true || item?.id === activeModel)
         .map((item) => ({
             id: item.id,
-            title: item.label ?? item.id,
+            title: getWhisperWeightTitle(item, t),
             ...(selectedDevice?.device === "cuda" && WHISPER_GPU_MEMORY_GB[item.id] && {
                 subtitle: t("main_page.engines_workspace.model_gpu_memory", {
                     size: WHISPER_GPU_MEMORY_GB[item.id],

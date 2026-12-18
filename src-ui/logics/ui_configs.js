@@ -187,6 +187,12 @@ export const whisper_weight_type_status = [
     { id: "large-v3", capacity: "2.87GB"},
     { id: "large-v3-turbo-int8", capacity: "794MB"},
     { id: "large-v3-turbo", capacity: "1.58GB"},
+    {
+        id: "breeze-asr-25-int8",
+        capacity: "1.56GB",
+        label: "Breeze ASR 25 INT8",
+        tuned_for_key: "config_page.transcription.whisper_tuned_for.zh_tw",
+    },
 ].map(item => ({ ...item, is_downloaded: false, progress: null }));
 
 export const whisper_thai_weight_type_status = [

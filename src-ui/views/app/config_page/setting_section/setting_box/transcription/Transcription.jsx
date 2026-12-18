@@ -36,6 +36,7 @@ import {
     resolveProfileBackedState,
 } from "../../../../main_page/engines/transcriptionProfileUi.js";
 import { LegacyApplyToBothConfirmation } from "./LegacyApplyToBothConfirmation";
+import { getWhisperWeightTitle } from "../../../../main_page/engines/engineModelUtils.js";
 import { groq_auth_key_url } from "@ui_configs";
 import { getUnsupportedBingLanguageSlots } from "@logics_common/bingLanguageSupport.js";
 
@@ -597,13 +598,14 @@ const WhisperWeightType_Box = () => {
         "large-v3": "~5.5 GB VRAM (FP16) / ~3.2 GB (INT8)",
         "large-v3-turbo": "~2.8 GB VRAM (FP16) / ~1.6 GB (INT8)",
         "large-v3-turbo-int8": "~1.8 GB VRAM (INT8)",
+        "breeze-asr-25-int8": "~2 GB VRAM (INT8)",
     };
 
     const whisper_weight_types = currentWhisperWeightTypeStatus.data.map(item => {
         const vram = WHISPER_VRAM[item.id] ? ` — ${WHISPER_VRAM[item.id]}` : "";
         return {
             ...item,
-            label: `${item.id} (${item.capacity})${vram}`,
+            label: `${getWhisperWeightTitle(item, t)} (${item.capacity})${vram}`,
         };
     });
 

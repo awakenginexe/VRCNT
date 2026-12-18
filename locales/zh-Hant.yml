@@ -1105,6 +1105,8 @@ config_page:
             model:
                 label: "選擇 Whisper Cloud 模型"
                 desc: "選擇準確度較高的 whisper-large-v3，或延遲與成本較低的 whisper-large-v3-turbo。"
+        whisper_tuned_for:
+            zh_tw: "針對中文（台灣）最佳化"
         whisper_weight_type:
             label: "Whisper 模型類型"
             desc: "容量越大的模型精度越高，但會占用更多 CPU/GPU 資源。\n※特別是比 medium 更大的模型，根據 CPU/GPU 效能可能難以使用。"

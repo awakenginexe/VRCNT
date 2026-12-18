@@ -26,10 +26,17 @@ export const WHISPER_GPU_MEMORY_GB = {
     "large-v3": 2,
     "large-v3-turbo-int8": 1.1,
     "large-v3-turbo": 1.1,
+    "breeze-asr-25-int8": 2,
     "thai-thonburian-small": 0.4,
     "thai-thonburian-large-v2": 2,
     "thai-thonburian-large-v3-int8": 2,
     "thai-mort666-large-v3-fp16": 2,
+};
+
+// Language-tuned models name what they are tuned for next to the model name.
+export const getWhisperWeightTitle = (item, t) => {
+    const name = item.label ?? item.display_name ?? item.id;
+    return item.tuned_for_key ? `${name} · ${t(item.tuned_for_key)}` : name;
 };
 
 export const WHISPER_PRESETS = [

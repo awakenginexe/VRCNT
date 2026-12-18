@@ -1106,6 +1106,8 @@ config_page:
             model:
                 label: "เลือกโมเดล Whisper Cloud"
                 desc: "เลือก whisper-large-v3 เพื่อความแม่นยำ หรือ whisper-large-v3-turbo เพื่อความหน่วงและต้นทุนที่ต่ำกว่า"
+        whisper_tuned_for:
+            zh_tw: "ปรับแต่งสำหรับภาษาจีน (ไต้หวัน)"
         whisper_weight_type:
             label: "โมเดล Whisper"
             desc: "โมเดลขนาดใหญ่มีความแม่นยำสูงกว่า แต่ใช้ทรัพยากร CPU หรือ GPU มากกว่า\nโดยเฉพาะโมเดลที่ใหญ่กว่า medium อาจใช้งานได้ยากหรือใช้งานไม่ได้ ขึ้นอยู่กับประสิทธิภาพ CPU/GPU ของคุณ"
