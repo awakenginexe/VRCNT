@@ -48,13 +48,6 @@ _MODELS = {
     "large-v3": "Systran/faster-whisper-large-v3",
     "large-v3-turbo-int8": "Zoont/faster-whisper-large-v3-turbo-int8-ct2", #794MB
     "large-v3-turbo": "deepdml/faster-whisper-large-v3-turbo-ct2", #1.58GB
-    # MediaTek Breeze-ASR-25: Taiwan Mandarin and Mandarin-English, Apache-2.0.
-    "breeze-asr-25-int8": "phate334/Breeze-ASR-25-int8-CT2", #1.56GB
-}
-
-# Community conversions are pinned to the revision that was reviewed.
-_MODEL_REVISIONS = {
-    "breeze-asr-25-int8": "94e2fbe7140d7b8094e47352ad0e8a338c4317c6",
 }
 
 _FILENAMES = [
@@ -272,17 +265,12 @@ def downloadWhisperWeight(
         end_callback: called when download completes
     """
     path = os_path.join(root, "weights", "whisper", weight_type)
-    revision = _MODEL_REVISIONS.get(weight_type)
     os_makedirs(path, exist_ok=True)
     try:
         raise_if_download_cancelled(cancel_event)
         if not checkWhisperWeight(root, weight_type):
             try:
-                filenames = [
-                    filename
-                    for filename in huggingface_hub.list_repo_files(_MODELS[weight_type], revision=revision)
-                    if filename in _FILENAMES
-                ]
+                filenames = [filename for filename in huggingface_hub.list_repo_files(_MODELS[weight_type]) if filename in _FILENAMES]
             except Exception:
                 errorLogging()
                 filenames = _FILENAMES
@@ -292,7 +280,7 @@ def downloadWhisperWeight(
                 file_path = os_path.join(path, filename)
                 if _isValidWhisperFile(file_path, filename):
                     continue
-                url = huggingface_hub.hf_hub_url(_MODELS[weight_type], filename, revision=revision)
+                url = huggingface_hub.hf_hub_url(_MODELS[weight_type], filename)
                 download_result = downloadFile(
                     url,
                     file_path,

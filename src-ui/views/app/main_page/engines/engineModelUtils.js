@@ -26,17 +26,17 @@ export const WHISPER_GPU_MEMORY_GB = {
     "large-v3": 2,
     "large-v3-turbo-int8": 1.1,
     "large-v3-turbo": 1.1,
-    "breeze-asr-25-int8": 2,
     "thai-thonburian-small": 0.4,
     "thai-thonburian-large-v2": 2,
     "thai-thonburian-large-v3-int8": 2,
     "thai-mort666-large-v3-fp16": 2,
-};
-
-// Language-tuned models name what they are tuned for next to the model name.
-export const getWhisperWeightTitle = (item, t) => {
-    const name = item.label ?? item.display_name ?? item.id;
-    return item.tuned_for_key ? `${name} · ${t(item.tuned_for_key)}` : name;
+    "breeze-asr-25-int8": 2,
+    "chinese-belle-large-v3-turbo-int8": 1.1,
+    "chinese-belle-large-v3-punct-int8": 2,
+    "chinese-taiwan-small": 0.4,
+    "chinese-breeze-asr-26-taigi-int8": 2,
+    "chinese-cantonese-small": 0.4,
+    "chinese-cantonese-large-v3-turbo": 1.1,
 };
 
 export const WHISPER_PRESETS = [
@@ -84,6 +84,40 @@ export const WHISPER_THAI_PRESETS = [
         decodingProfile: "accurate",
     },
 ];
+
+export const WHISPER_CHINESE_PRESETS = [
+    {
+        id: "fast",
+        candidates: ["chinese-belle-large-v3-turbo-int8"],
+        decodingProfile: "fast",
+    },
+    {
+        id: "balanced",
+        candidates: ["breeze-asr-25-int8"],
+        decodingProfile: "balanced",
+    },
+    {
+        id: "best_accuracy",
+        candidates: ["chinese-belle-large-v3-punct-int8"],
+        decodingProfile: "accurate",
+    },
+];
+
+export const isChineseTunedModel = (modelId = "") => (
+    modelId === "breeze-asr-25-int8" || String(modelId).startsWith("chinese-")
+);
+
+export const getTunedLanguageFamily = (modelId) => (
+    isChineseTunedModel(modelId) ? "chinese" : "thai"
+);
+
+// Whisper Tuning (engine id "Whisper Thai") limits recognition languages to
+// the language of the profile's tuned model; other engines return null.
+export const getTunedLanguageLock = (engine, profile) => (
+    engine === "Whisper Thai"
+        ? getTunedLanguageFamily(profile?.models?.["Whisper Thai"])
+        : null
+);
 
 export const CLOUD_RECOMMENDATIONS = [
     {
@@ -196,6 +230,7 @@ export const MODEL_FILTER_CATEGORIES = [
     { id: "gpu", labelKey: "main_page.models_hub.filter_gpu", fallback: "🚀 GPU Accelerated" },
     { id: "cloud", labelKey: "main_page.models_hub.filter_cloud", fallback: "☁️ Cloud Zero-Load" },
     { id: "thai", labelKey: "main_page.models_hub.filter_thai", fallback: "🇹🇭 Thai Specialist" },
+    { id: "chinese", labelKey: "main_page.models_hub.filter_chinese", fallback: "中 Chinese Specialist" },
 ];
 
 export const getModelsHubCopyKey = (key) => (
@@ -215,6 +250,16 @@ export const getModelSuitability = (engine, modelId = "") => {
             tier: "cloud",
             badge: "☁️ Zero PC Load",
             summary: "Groq-hosted Cloud AI · 0% CPU/VRAM usage",
+        };
+    }
+
+    if (isChineseTunedModel(id)) {
+        return {
+            speed: 2,
+            quality: 3,
+            tier: "chinese",
+            badge: "中 Chinese Specialist",
+            summary: "Whisper fine-tuned for Mandarin, Taiwanese or Cantonese",
         };
     }
 

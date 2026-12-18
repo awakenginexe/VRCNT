@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef } from "react";
+import { getTranscriptionEngineMetadata } from "@logics_common/transcriptionEngineMetadata.js";
 import { useI18n } from "@useI18n";
 import { useLanguageSettings } from "@logics_main";
 import { useTranscription, useTranslation } from "@logics_configs";
@@ -117,7 +118,7 @@ export const SpeechRecognitionCards = () => {
     const emptyLabel = t("main_page.engines_workspace.loading_options");
     const engineLabelFor = (engine) => engine === "Whisper Cloud"
         ? t("main_page.engines_workspace.whisper_cloud_engine")
-        : engine;
+        : getTranscriptionEngineMetadata(engine).displayName || engine;
     const profileLabels = {
         model: t("main_page.engines_workspace.model_label"),
         decoding: t("main_page.engines_workspace.decoding_label"),

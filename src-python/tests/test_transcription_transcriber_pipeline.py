@@ -828,6 +828,29 @@ class TranscriberPipelineTests(unittest.TestCase):
         self.assertEqual([], lease.restricted_calls)
         self.assertEqual("Thai", transcriber.getTranscript()["language"])
 
+    def test_whisper_tuning_chinese_model_uses_the_chinese_slot_language(self):
+        lease = FakeRestrictedWhisperLease()
+        context = make_pipeline_context(lease)
+        transcriber = make_transcriber(lease, context)
+        transcriber.transcription_engine = "Whisper Thai"
+
+        result = transcriber.transcribeAudioQueue(
+            queue_with(
+                AudioChunk(
+                    pcm(1200),
+                    datetime.now(timezone.utc),
+                    time.perf_counter(),
+                )
+            ),
+            ["Chinese Traditional"],
+            ["Taiwan"],
+        )
+
+        self.assertTrue(result)
+        self.assertEqual("zh", lease.calls[0][1]["language"])
+        self.assertEqual([], lease.restricted_calls)
+        self.assertEqual("Chinese Traditional", transcriber.getTranscript()["language"])
+
     def test_vad_rejected_music_like_audio_never_becomes_a_transcript(self):
         lease = EmptyWhisperLease()
         events = []

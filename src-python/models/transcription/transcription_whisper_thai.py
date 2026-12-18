@@ -98,6 +98,7 @@ THAI_WHISPER_MODELS = {
         "quantization": "int8",
         "feature_size": 128,
         "experimental": False,
+        "recommended": True,
         "required_files": (
             "config.json",
             "model.bin",
@@ -149,6 +150,156 @@ THAI_WHISPER_MODELS = {
         ),
     },
 }
+
+for _metadata in THAI_WHISPER_MODELS.values():
+    _metadata.update(
+        language_family="thai",
+        whisper_language="th",
+        default_language={"language": "Thai", "country": "Thailand"},
+    )
+
+_CT2_FILES = (
+    "config.json",
+    "model.bin",
+    "preprocessor_config.json",
+    "tokenizer.json",
+    "vocabulary.json",
+)
+_TAIWAN = {"language": "Chinese Traditional", "country": "Taiwan"}
+_CHINA = {"language": "Chinese Simplified", "country": "China"}
+_HONG_KONG = {"language": "Chinese Traditional", "country": "Hong Kong"}
+
+# Chinese-tuned models. Every one was fine-tuned with the "zh" language token,
+# the Cantonese ones included, so "zh" is what they are prompted with.
+CHINESE_WHISPER_MODELS = {
+    # Keeps its original id so a copy downloaded under the plain Whisper list
+    # (same weights/whisper/<id> folder) is reused.
+    "breeze-asr-25-int8": {
+        "display_name": "Breeze ASR 25 INT8 (Taiwan Mandarin)",
+        "repository": "phate334/Breeze-ASR-25-int8-CT2",
+        "repository_url": "https://huggingface.co/phate334/Breeze-ASR-25-int8-CT2",
+        "revision": "94e2fbe7140d7b8094e47352ad0e8a338c4317c6",
+        "source_model": "MediaTek-Research/Breeze-ASR-25",
+        "family": "MediaTek Breeze ASR",
+        "converter": "phate334",
+        "license": "apache-2.0",
+        "architecture": "openai/whisper-large-v2",
+        "quantization": "int8",
+        "experimental": False,
+        "recommended": True,
+        "default_language": _TAIWAN,
+        "required_files": _CT2_FILES,
+    },
+    "chinese-belle-large-v3-turbo-int8": {
+        "display_name": "Belle Large V3 Turbo INT8 (Mandarin)",
+        "repository": "wolfofbackstreet/faster-whisper-belle-whisper-large-v3-turbo-zh-ct2-int8",
+        "repository_url": "https://huggingface.co/wolfofbackstreet/faster-whisper-belle-whisper-large-v3-turbo-zh-ct2-int8",
+        "revision": "ef9ab19499832591c015da632b9848c7edfaea64",
+        "source_model": "BELLE-2/Belle-whisper-large-v3-turbo-zh",
+        "family": "BELLE Whisper",
+        "converter": "wolfofbackstreet",
+        "license": "apache-2.0",
+        "architecture": "openai/whisper-large-v3-turbo",
+        "quantization": "int8",
+        "feature_size": 128,
+        "experimental": False,
+        "default_language": _CHINA,
+        "required_files": _CT2_FILES,
+    },
+    "chinese-belle-large-v3-punct-int8": {
+        "display_name": "Belle Large V3 INT8 with punctuation (Mandarin)",
+        "repository": "XA9/Belle-faster-whisper-large-v3-zh-punct-int8",
+        "repository_url": "https://huggingface.co/XA9/Belle-faster-whisper-large-v3-zh-punct-int8",
+        "revision": "a1e0c8839a853c34dacb68df428cd46e04527939",
+        "source_model": "BELLE-2/Belle-whisper-large-v3-zh-punct",
+        "family": "BELLE Whisper",
+        "converter": "XA9",
+        "license": "mit",
+        "architecture": "openai/whisper-large-v3",
+        "quantization": "int8",
+        "feature_size": 128,
+        "experimental": False,
+        "default_language": _CHINA,
+        "required_files": _CT2_FILES,
+    },
+    "chinese-taiwan-small": {
+        "display_name": "Taiwan Mandarin Small (Experimental)",
+        "repository": "Luigi/whisper-small-zh_tw-ct2",
+        "repository_url": "https://huggingface.co/Luigi/whisper-small-zh_tw-ct2",
+        "revision": "05b2cc58d4768b719cfb9b7826e3a0662fe539d9",
+        "source_model": "Jingmiao/whisper-small-zh_tw",
+        "family": "Whisper Small zh-TW fine-tune",
+        "converter": "Luigi",
+        "license": "apache-2.0",
+        "architecture": "openai/whisper-small",
+        "quantization": "CTranslate2",
+        "experimental": True,
+        "default_language": _TAIWAN,
+        "required_files": (
+            "config.json",
+            "model.bin",
+            "tokenizer.json",
+            "vocabulary.json",
+        ),
+        # Neither the CT2 copy nor its source ships tokenizer.json. A fine-tune
+        # keeps its base vocabulary, so the pinned whisper-small one matches.
+        "tokenizer_repository": "openai/whisper-small",
+        "tokenizer_revision": "973afd24965f72e36ca33b3055d56a652f456b4d",
+        "tokenizer_file": "tokenizer.json",
+    },
+    "chinese-breeze-asr-26-taigi-int8": {
+        "display_name": "Breeze ASR 26 INT8 (Taiwanese Hokkien)",
+        "repository": "phate334/Breeze-ASR-26-int8-CT2",
+        "repository_url": "https://huggingface.co/phate334/Breeze-ASR-26-int8-CT2",
+        "revision": "2bd03c124cc25e9e199401411a916c0b6f022071",
+        "source_model": "MediaTek-Research/Breeze-ASR-26",
+        "family": "MediaTek Breeze ASR",
+        "converter": "phate334",
+        "license": "apache-2.0",
+        "architecture": "openai/whisper-large-v2",
+        "quantization": "int8",
+        "experimental": False,
+        "default_language": _TAIWAN,
+        "required_files": _CT2_FILES,
+    },
+    "chinese-cantonese-small": {
+        "display_name": "Cantonese Small (Cantonese + English)",
+        "repository": "JackyHoCL/whisper-small-cantonese-yue-english-ct2",
+        "repository_url": "https://huggingface.co/JackyHoCL/whisper-small-cantonese-yue-english-ct2",
+        "revision": "412514cdaa89a07232ddb8d5eb3ceb16f4699970",
+        "source_model": "JackyHoCL/whisper-small-cantonese-yue-english",
+        "family": "JackyHoCL Cantonese Whisper",
+        "converter": "JackyHoCL",
+        "license": "mit",
+        "architecture": "openai/whisper-small",
+        "quantization": "CTranslate2",
+        "experimental": False,
+        "default_language": _HONG_KONG,
+        "required_files": _CT2_FILES,
+    },
+    "chinese-cantonese-large-v3-turbo": {
+        "display_name": "Cantonese Large V3 Turbo (Cantonese + English)",
+        "repository": "JackyHoCL/whisper-large-v3-turbo-cantonese-yue-english-ct2",
+        "repository_url": "https://huggingface.co/JackyHoCL/whisper-large-v3-turbo-cantonese-yue-english-ct2",
+        "revision": "9eb002ff5427bdcbddbb661ff652f2d919a07a79",
+        "source_model": "JackyHoCL/whisper-large-v3-turbo-cantonese-yue-english",
+        "family": "JackyHoCL Cantonese Whisper",
+        "converter": "JackyHoCL",
+        "license": "mit",
+        "architecture": "openai/whisper-large-v3-turbo",
+        "quantization": "float16",
+        "feature_size": 128,
+        "experimental": False,
+        "default_language": _HONG_KONG,
+        "required_files": _CT2_FILES,
+    },
+}
+for _metadata in CHINESE_WHISPER_MODELS.values():
+    _metadata.update(language_family="chinese", whisper_language="zh")
+
+# The engine id "Whisper Thai" is saved in user profiles, so it stays; users
+# see it as "Whisper Tuning" and its catalog now covers every tuned language.
+THAI_WHISPER_MODELS.update(CHINESE_WHISPER_MODELS)
 
 THAI_WHISPER_MODEL_IDS = tuple(THAI_WHISPER_MODELS)
 DEFAULT_WHISPER_THAI_WEIGHT_TYPE = THAI_WHISPER_MODEL_IDS[0]
@@ -224,7 +375,7 @@ def downloadWhisperThaiWeight(
             tokenizer_repository = metadata.get("tokenizer_repository")
             tokenizer_file = metadata.get("tokenizer_file")
             if tokenizer_repository and tokenizer_file:
-                # The Small CT2 repository is known not to contain its tokenizer.
+                # These CT2 repositories are known not to contain a tokenizer.
                 # Keep the fallback path from ever treating a target-repository
                 # tokenizer as authoritative for this assembled package.
                 filenames = [
@@ -252,10 +403,10 @@ def downloadWhisperThaiWeight(
                 if not download_result:
                     raise_if_download_cancelled(cancel_event)
 
-            # The approved Small CT2 conversion intentionally does not package a
-            # tokenizer.  Assemble that one missing runtime artifact only from the
-            # pinned BioDataLab source repository; never borrow a normal Whisper
-            # tokenizer or mark the package ready without it.
+            # Some approved CT2 conversions do not package a tokenizer. Assemble
+            # that one missing runtime artifact only from the pinned repository
+            # the catalog names for that model; never guess a tokenizer or mark
+            # the package ready without it.
             if tokenizer_repository and tokenizer_file:
                 raise_if_download_cancelled(cancel_event)
                 tokenizer_path = os_path.join(model_path, tokenizer_file)

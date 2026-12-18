@@ -91,12 +91,29 @@ LOCAL_WHISPER_AUDIO_QUEUE_SIZE = 24
 TRANSCRIPTION_PIPELINE_METRIC_HISTORY_SIZE = 256
 
 
+def _tunedWhisperModel(direction: str) -> str:
+    """Return the Whisper Tuning model of the profile used for ``direction``."""
+
+    profile = getattr(
+        config,
+        "TRANSCRIPTION_PROFILE_RECEIVE" if direction == "received" else "TRANSCRIPTION_PROFILE_SEND",
+        None,
+    )
+    models = profile.get("models", {}) if isinstance(profile, dict) else {}
+    return models.get("Whisper Thai") or getattr(config, "WHISPER_THAI_WEIGHT_TYPE", "")
+
+
 def _runtimeTranscriptionLanguageLists(
     engine: str,
     selected_languages: dict,
     direction: str,
 ) -> tuple[list[str], list[str]]:
-    active_slots = runtime_language_slots(engine, selected_languages, direction)
+    active_slots = runtime_language_slots(
+        engine,
+        selected_languages,
+        direction,
+        tuned_model=_tunedWhisperModel(direction),
+    )
     return (
         [slot["language"] for slot in active_slots],
         [slot["country"] for slot in active_slots],

@@ -3,6 +3,8 @@ import AddSvg from "@images/add.svg?react";
 import RemoveSvg from "@images/remove.svg?react";
 import { useI18n } from "@useI18n";
 import { useStore_IsOpenedLanguageSelector } from "@store";
+import { useTranscription } from "@logics_configs";
+import { getTunedLanguageLock } from "../../../engines/engineModelUtils.js";
 import {
     canAddLanguage,
     canRemoveLanguage,
@@ -14,8 +16,12 @@ import { LanguageFlag } from "../LanguageFlag.jsx";
 import styles from "./LanguageProfileGroup.module.scss";
 
 
-const helperText = ({ t, group, engine, capability, count }) => {
-    if (engine === "Whisper Thai") return t("main_page.language_panels.whisper_thai_hint");
+const helperText = ({ t, group, engine, tunedFamily, capability, count }) => {
+    if (engine === "Whisper Thai") {
+        return tunedFamily === "chinese"
+            ? t("main_page.language_panels.whisper_tuning_chinese_hint")
+            : t("main_page.language_panels.whisper_thai_hint");
+    }
     if (group === "speaking") {
         if (capability?.parallel_candidates && count > 1) {
             return t("main_page.language_panels.google_parallel_hint", { count });
@@ -50,7 +56,12 @@ export const LanguageProfileGroup = ({
 }) => {
     const { t } = useI18n();
     const { updateIsOpenedLanguageSelector } = useStore_IsOpenedLanguageSelector();
-    const isThaiOnly = engine === "Whisper Thai" && (group === "speaking" || group === "target");
+    const { currentTranscriptionProfileSend, currentTranscriptionProfileReceive } = useTranscription();
+    const tunedFamily = getTunedLanguageLock(
+        engine,
+        group === "speaking" ? currentTranscriptionProfileSend.data : currentTranscriptionProfileReceive.data,
+    );
+    const isThaiOnly = tunedFamily === "thai" && (group === "speaking" || group === "target");
     const displayedLanguages = isThaiOnly
         ? {
             1: { language: "Thai", country: "Thailand", enable: true },
@@ -161,7 +172,7 @@ export const LanguageProfileGroup = ({
             )}
 
             <p id={helperId} className={styles.helper_text}>
-                {helperText({ t, group, engine, capability, count })}
+                {helperText({ t, group, engine, tunedFamily, capability, count })}
             </p>
         </section>
     );

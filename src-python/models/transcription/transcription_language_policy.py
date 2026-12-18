@@ -136,17 +136,46 @@ def enabled_language_slots(slots: Mapping, maximum_enabled: int = 3) -> tuple[di
     )
 
 
-def runtime_language_slots(engine: str, slots: Mapping, direction: str) -> tuple[dict, ...]:
-    """Return active language hints without changing the saved profile."""
+CHINESE_LANGUAGES = ("Chinese Simplified", "Chinese Traditional")
+
+
+def _tuned_model_language(tuned_model) -> tuple[str, dict]:
+    """Return (language family, default slot) of a Whisper Tuning model.
+
+    An unknown or missing model keeps the original Thai lock.
+    """
+
+    try:
+        from models.transcription.transcription_whisper_thai import (
+            getWhisperThaiModelMeta,
+        )
+
+        metadata = getWhisperThaiModelMeta(tuned_model)
+        return metadata["language_family"], dict(metadata["default_language"])
+    except Exception:
+        return "thai", {"language": "Thai", "country": "Thailand"}
+
+
+def runtime_language_slots(
+    engine: str,
+    slots: Mapping,
+    direction: str,
+    tuned_model: str | None = None,
+) -> tuple[dict, ...]:
+    """Return active language hints without changing the saved profile.
+
+    ``tuned_model`` is the Whisper Tuning (engine "Whisper Thai") model for
+    this direction. Its language decides the slot: Thai is fixed, Chinese
+    keeps the user's first enabled Chinese slot so the right script is used.
+    """
 
     if str(engine) == "Whisper Thai":
-        return (
-            {
-                "language": "Thai",
-                "country": "Thailand",
-                "enable": True,
-            },
-        )
+        family, default_slot = _tuned_model_language(tuned_model)
+        if family == "chinese":
+            for slot in enabled_language_slots(slots):
+                if slot["language"] in CHINESE_LANGUAGES:
+                    return (slot,)
+        return ({**default_slot, "enable": True},)
 
     capability = TRANSCRIPTION_LANGUAGE_CAPABILITIES.get(
         str(engine),

@@ -1656,7 +1656,12 @@ class Controller:
         )
         engine = self._getSourceTranscriptionEngine(source)
         language_values = (
-            runtime_language_slots(engine, tab_languages, direction)
+            runtime_language_slots(
+                engine,
+                tab_languages,
+                direction,
+                tuned_model=self._getSourceTranscriptionProfile(source).get("models", {}).get("Whisper Thai"),
+            )
             if only_enabled
             else tab_languages.values()
         )

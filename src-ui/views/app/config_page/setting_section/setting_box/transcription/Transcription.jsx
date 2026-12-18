@@ -36,7 +36,7 @@ import {
     resolveProfileBackedState,
 } from "../../../../main_page/engines/transcriptionProfileUi.js";
 import { LegacyApplyToBothConfirmation } from "./LegacyApplyToBothConfirmation";
-import { getPhraseModeOptions, getWhisperWeightTitle } from "../../../../main_page/engines/engineModelUtils.js";
+import { getPhraseModeOptions } from "../../../../main_page/engines/engineModelUtils.js";
 import { groq_auth_key_url } from "@ui_configs";
 import { getUnsupportedBingLanguageSlots } from "@logics_common/bingLanguageSupport.js";
 
@@ -368,7 +368,7 @@ const TranscriptionEngine_Box = () => {
                 { id: "Google", label: "Google (Cloud, 0 GB VRAM)" },
                 { id: "Bing", label: "Bing (Cloud, 0 GB VRAM)" },
                 { id: "Whisper", label: "Whisper / faster-whisper (CPU or GPU)" },
-                { id: "Whisper Thai", label: "Whisper Thai (Thai-only, CPU or GPU)" },
+                { id: "Whisper Thai", label: "Whisper Tuning (Thai or Chinese, CPU or GPU)" },
                 { id: "Whisper Cloud", label: "Whisper Cloud (Cloud, 0 GB VRAM)" },
                 { id: "Parakeet", label: "NVIDIA Parakeet TDT v3 (GPU, ~3 GB VRAM)" },
                 { id: "Vosk", label: "Vosk (CPU, 0 GB VRAM)" },
@@ -634,14 +634,13 @@ const WhisperWeightType_Box = () => {
         "large-v3": "~5.5 GB VRAM (FP16) / ~3.2 GB (INT8)",
         "large-v3-turbo": "~2.8 GB VRAM (FP16) / ~1.6 GB (INT8)",
         "large-v3-turbo-int8": "~1.8 GB VRAM (INT8)",
-        "breeze-asr-25-int8": "~2 GB VRAM (INT8)",
     };
 
     const whisper_weight_types = currentWhisperWeightTypeStatus.data.map(item => {
         const vram = WHISPER_VRAM[item.id] ? ` — ${WHISPER_VRAM[item.id]}` : "";
         return {
             ...item,
-            label: `${getWhisperWeightTitle(item, t)} (${item.capacity})${vram}`,
+            label: `${item.id} (${item.capacity})${vram}`,
         };
     });
 
@@ -690,7 +689,7 @@ const WhisperThaiWeightType_Box = () => {
 
     const items = (currentWhisperThaiWeightTypeStatus.data || []).map((item) => ({
         ...item,
-        label: `${item.label ?? item.display_name ?? item.id}${item.experimental ? ` — ${t("config_page.transcription.whisper_thai.experimental")}` : ""} (${item.capacity ?? ""})`,
+        label: `${t(`config_page.transcription.whisper_thai.language_${item.language_family === "chinese" ? "chinese" : "thai"}`)} · ${item.label ?? item.display_name ?? item.id}${item.experimental ? ` — ${t("config_page.transcription.whisper_thai.experimental")}` : ""}${item.recommended ? ` — ${t("config_page.transcription.whisper_thai.recommended")}` : ""} (${item.capacity ?? ""})`,
     }));
 
     return (

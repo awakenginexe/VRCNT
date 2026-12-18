@@ -29,7 +29,7 @@ export const DownloadModelsContainer = () => {
                     <DownloadModelsProgress key={model.id} progress={model.progress} type_label={`Transcription: ${model.id}`} />
                 ))}
                 {downloadingWhisperThai.map((model) => (
-                    <DownloadModelsProgress key={model.id} progress={model.progress} type_label={`Whisper Thai: ${model.label ?? model.id}`} />
+                    <DownloadModelsProgress key={model.id} progress={model.progress} type_label={`Whisper Tuning: ${model.label ?? model.id}`} />
                 ))}
             </div>
             <div className={styles.labels_wrapper}>

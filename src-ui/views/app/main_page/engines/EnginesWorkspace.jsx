@@ -27,7 +27,6 @@ import {
 } from "./transcriptionProfileUi.js";
 import {
     getPhraseModeOptions,
-    getWhisperWeightTitle,
     WHISPER_CLOUD_MODELS,
     WHISPER_GPU_MEMORY_GB,
 } from "./engineModelUtils.js";
@@ -101,7 +100,7 @@ export const SourceRuntimeCard = ({
         .filter((item) => item?.is_downloaded === true || item?.id === activeModel)
         .map((item) => ({
             id: item.id,
-            title: getWhisperWeightTitle(item, t),
+            title: item.label ?? item.id,
             ...(selectedDevice?.device === "cuda" && WHISPER_GPU_MEMORY_GB[item.id] && {
                 subtitle: t("main_page.engines_workspace.model_gpu_memory", {
                     size: WHISPER_GPU_MEMORY_GB[item.id],

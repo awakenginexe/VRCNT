@@ -16,14 +16,15 @@ import {
     resolveWhisperRecommendation,
     WHISPER_PRESETS,
     WHISPER_THAI_PRESETS,
+    WHISPER_CHINESE_PRESETS,
     WHISPER_CLOUD_MODELS,
     CLOUD_RECOMMENDATIONS,
     CPU_RECOMMENDATIONS,
     getModelSuitability,
     getModelsHubCopyKey,
-    getWhisperWeightTitle,
     MODEL_FILTER_CATEGORIES,
 } from "../engines/engineModelUtils";
+import { getTranscriptionEngineMetadata } from "@logics_common/transcriptionEngineMetadata.js";
 import { ModelDownloadProgress } from "./ModelDownloadProgress.jsx";
 import { getModelDownloadState } from "./modelDownloadDisplay.js";
 import styles from "./ModelsHub.module.scss";
@@ -65,6 +66,26 @@ const THAI_PRESET_COPY = {
         detail: "main_page.models_hub.thai_best_detail",
     },
 };
+
+const CHINESE_PRESET_COPY = {
+    fast: {
+        title: "main_page.models_hub.chinese_fast_title",
+        detail: "main_page.models_hub.chinese_fast_detail",
+    },
+    balanced: {
+        title: "main_page.models_hub.chinese_balanced_title",
+        detail: "main_page.models_hub.chinese_balanced_detail",
+    },
+    best_accuracy: {
+        title: "main_page.models_hub.chinese_best_title",
+        detail: "main_page.models_hub.chinese_best_detail",
+    },
+};
+
+const TUNED_PRESET_GROUPS = [
+    { key: "thai", presets: WHISPER_THAI_PRESETS, copy: THAI_PRESET_COPY },
+    { key: "chinese", presets: WHISPER_CHINESE_PRESETS, copy: CHINESE_PRESET_COPY },
+];
 
 const getStatusLabel = (downloadState, t) => {
     if (downloadState === "installed") return t("main_page.models_hub.installed");
@@ -322,7 +343,7 @@ export const ModelsHub = () => {
                             />
                         );
                     })}
-                    {WHISPER_THAI_PRESETS.map((preset) => {
+                    {TUNED_PRESET_GROUPS.flatMap(({ key, presets, copy }) => presets.map((preset) => {
                         const modelId = preset.candidates[0];
                         const group = modelGroupByEngine.get("Whisper Thai");
                         const candidate = group?.statuses.find((status) => status.id === modelId);
@@ -330,23 +351,24 @@ export const ModelsHub = () => {
                         if (activeFilter !== "all" && suitability.tier !== activeFilter) return null;
                         return (
                             <RecommendationCard
-                                key={`whisper-thai-${preset.id}`}
+                                key={`whisper-${key}-${preset.id}`}
                                 t={t}
                                 definition={{
                                     engine: "Whisper Thai",
                                     modelId,
                                     profile: preset.decodingProfile,
-                                    titleKey: THAI_PRESET_COPY[preset.id].title,
-                                    detailKey: THAI_PRESET_COPY[preset.id].detail,
+                                    titleKey: copy[preset.id].title,
+                                    detailKey: copy[preset.id].detail,
                                 }}
                                 status={candidate}
                                 suitability={suitability}
+                                isRecommended={candidate?.recommended === true}
                                 onAction={() => handleModelAction("Whisper Thai", modelId)}
                                 onCancel={(id) => group?.cancel(id)}
                                 actionDisabled={!candidate || group?.statuses.some((status) => status?.is_pending === true)}
                             />
                         );
-                    })}
+                    }))}
                     {CPU_RECOMMENDATIONS.map((definition) => {
                         const group = modelGroupByEngine.get(definition.engine);
                         const status = definition.modelId
@@ -398,7 +420,7 @@ export const ModelsHub = () => {
                         id={`advanced-${group.id.toLowerCase().replaceAll(" ", "-")}`}
                         className={styles.advanced_models}
                     >
-                        <summary>{group.id} · {t("main_page.models_hub.advanced_models")}</summary>
+                        <summary>{getTranscriptionEngineMetadata(group.id).displayName || group.id} · {t("main_page.models_hub.advanced_models")}</summary>
                         <p>{t("main_page.models_hub.advanced_models_detail")}</p>
                         <div className={styles.model_list}>
                             {group.statuses.map((status) => {
@@ -411,7 +433,7 @@ export const ModelsHub = () => {
                                     <div key={status.id} className={styles.model_row} data-state={downloadState}>
                                         <div className={styles.model_identity}>
                                             <div className={styles.model_name_row}>
-                                                <strong>{getWhisperWeightTitle(status, t)}</strong>
+                                                <strong>{status.label ?? status.display_name ?? status.id}</strong>
                                                 <span className={styles.row_suit_badge} data-tier={suit.tier}>{suit.badge}</span>
                                             </div>
                                             <div className={styles.model_specs_row}>
