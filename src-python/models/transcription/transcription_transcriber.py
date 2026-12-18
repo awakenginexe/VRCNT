@@ -527,7 +527,9 @@ class AudioTranscriber:
             chunk.captured_at_monotonic,
         )
         final_chunk = chunk
-        if not (
+        # A zero phrase timeout (Auto mode) makes every chunk its own phrase, so
+        # draining would discard all but the last; take them one at a time.
+        if self.phrase_timeout > 0 and not (
             self.transcription_engine in ("Whisper", "Whisper Thai")
             and getattr(audio_queue, "preserve_pending_audio", False)
         ):

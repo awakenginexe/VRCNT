@@ -482,6 +482,30 @@ class TranscriberPipelineTests(unittest.TestCase):
         self.assertEqual(trimmed[0].audio_trimmed_ms, 1000)
         self.assertNotIn("audio_data", trimmed[0].to_payload())
 
+    def test_auto_phrase_mode_transcribes_each_queued_phrase(self):
+        lease = FakeLease()
+        transcriber = make_transcriber(lease, make_pipeline_context(lease))
+        transcriber.phrase_timeout = 0  # Auto: every queued chunk is a whole phrase.
+        spoken_at = datetime.now(timezone.utc)
+        chunks = queue_with(*(
+            AudioChunk(
+                pcm(1200, samples=(index + 1) * 16000),
+                spoken_at + timedelta(seconds=index),
+                time.perf_counter(),
+            )
+            for index in range(3)
+        ))
+
+        for _ in range(3):
+            self.assertTrue(transcriber.transcribeAudioQueue(
+                chunks, ["English"], ["United States"]
+            ))
+
+        self.assertEqual(
+            [len(call[0]) for call in lease.calls],
+            [1 * 16000, 2 * 16000, 3 * 16000],
+        )
+
     def test_audio_buffer_reports_trimmed_duration(self):
         lease = FakeLease()
         events = []
