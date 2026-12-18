@@ -53,6 +53,23 @@ class ChineseScriptTests(unittest.TestCase):
             self.assertEqual(to_traditional_chinese("网络", "Chinese Traditional", "Taiwan"), "网络")
         self.assertEqual(error_logging.call_count, 1)
 
+    def test_one_failing_config_leaves_the_other_working(self):
+        import opencc
+
+        real_open_cc = opencc.OpenCC
+
+        def fail_hong_kong(config):
+            if config == "s2hk":
+                raise RuntimeError("s2hk data missing")
+            return real_open_cc(config)
+
+        with patch.object(opencc, "OpenCC", side_effect=fail_hong_kong), \
+                patch.object(chinese_script, "errorLogging") as error_logging:
+            self.assertEqual(to_traditional_chinese("头发", "Chinese Traditional", "Hong Kong"), "头发")
+            self.assertEqual(to_traditional_chinese("头发", "Chinese Traditional", "Hong Kong"), "头发")
+            self.assertEqual(to_traditional_chinese("软件", "Chinese Traditional", "Taiwan"), "軟體")
+        self.assertEqual(error_logging.call_count, 1)
+
 
 if __name__ == "__main__":
     unittest.main()

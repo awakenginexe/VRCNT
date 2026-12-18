@@ -10,35 +10,27 @@ from typing import Optional
 
 from utils import errorLogging
 
+# config -> converter, or None once that config failed (logged once per config).
 _converters: dict = {}
 _lock = Lock()
-_unavailable = False
 
 
 def _reset_for_tests() -> None:
-    global _unavailable
     with _lock:
         _converters.clear()
-        _unavailable = False
 
 
 def _converter(config: str):
-    global _unavailable
     with _lock:
-        if _unavailable:
-            return None
-        converter = _converters.get(config)
-        if converter is None:
+        if config not in _converters:
             try:
                 import opencc
 
-                converter = opencc.OpenCC(config)
+                _converters[config] = opencc.OpenCC(config)
             except Exception:
-                _unavailable = True
+                _converters[config] = None
                 errorLogging()
-                return None
-            _converters[config] = converter
-        return converter
+        return _converters[config]
 
 
 def to_traditional_chinese(
