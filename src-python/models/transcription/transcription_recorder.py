@@ -29,6 +29,8 @@ from models.transcription.transcription_vad_segmenter import (
     VadPhraseSegmenter,
 )
 
+AUTO_PHRASE_READ_WINDOW_SECONDS = 1.0
+
 
 logger = logging.getLogger(__name__)
 AUDIO_OPEN_TIMEOUT_SECONDS = 8.0
@@ -539,13 +541,15 @@ class BaseEnergyAndAudioRecorder:
                 channels=getattr(self.source, "channels", 1),
                 probability=SileroStreamingProbability(),
             )
-            # Phrase length is bounded by the segmenter, not by wall time.
+            # Phrase length is bounded by the segmenter. The 1 s read window only lets
+            # the listener check pause (VRChat mute) and stop; the segmenter keeps its
+            # state across windows, so no audio is lost.
             self.stop, self.pause, self.resume = self.recorder.listen_with_segmenter_in_background(
                 self.source,
                 audioRecordCallback,
                 segmenter,
                 callback_energy=callback_energy,
-                record_timeout=float("inf"),
+                record_timeout=AUTO_PHRASE_READ_WINDOW_SECONDS,
             )
             self.stop = _unblocking_stopper(self.source, self.stop, self.resume)
             return

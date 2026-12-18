@@ -140,7 +140,8 @@ class PhraseModeRecorderTests(unittest.TestCase):
         self.assertIsInstance(fake.segmenter_kwargs["segmenter"], VadPhraseSegmenter)
         self.assertEqual(fake.segmenter_kwargs["segmenter"].sample_rate, 48000)
         self.assertEqual(fake.segmenter_kwargs["segmenter"].channels, 2)
-        self.assertEqual(fake.segmenter_kwargs["record_timeout"], float("inf"))
+        # Finite so a VRChat mute (pause) takes effect within a second, not after the next phrase.
+        self.assertLessEqual(fake.segmenter_kwargs["record_timeout"], 1.0)
         self.assertIsNotNone(fake.segmenter_kwargs["callback_energy"])
 
     def test_manual_mode_keeps_the_energy_recorder(self):
@@ -268,6 +269,71 @@ class PhraseModeModelTests(unittest.TestCase):
 
                 self.assertEqual(seen["recorder"]["phrase_mode"], "manual")
                 self.assertEqual(seen["transcriber"]["phrase_timeout"], 3)
+
+
+class AutoReadWindowTests(unittest.TestCase):
+    def test_phrase_longer_than_the_read_window_arrives_whole(self):
+        import threading
+        import time as time_module
+        import speech_recognition as sr
+        from models.transcription.transcription_recorder import AUTO_PHRASE_READ_WINDOW_SECONDS
+
+        chunk = b"\x01\x00" * 64
+
+        class Stream:
+            def read(self, size):
+                time_module.sleep(0.05)
+                return chunk
+
+        class Source(sr.AudioSource):
+            CHUNK = 64
+            SAMPLE_WIDTH = 2
+            SAMPLE_RATE = 16000
+
+            def __init__(self):
+                self.stream = None
+
+            def __enter__(self):
+                self.stream = Stream()
+                return self
+
+            def __exit__(self, *exc):
+                self.stream = None
+
+        reads_per_phrase = int(AUTO_PHRASE_READ_WINDOW_SECONDS / 0.05) + 10  # spans a window
+
+        class Segmenter:
+            sample_rate = 16000
+            sample_width = 2
+
+            def __init__(self):
+                self.pending = b""
+
+            def process(self, buffer):
+                self.pending += buffer
+                if len(self.pending) >= reads_per_phrase * len(chunk):
+                    audio, self.pending = self.pending, b""
+                    return [SimpleNamespace(audio=audio, reason="silence")]
+                return []
+
+            def flush(self):
+                return None
+
+        got = threading.Event()
+        phrases = []
+
+        def callback(_recognizer, audio):
+            phrases.append(audio.get_raw_data())
+            got.set()
+
+        stop, _pause, _resume = sr.Recognizer().listen_with_segmenter_in_background(
+            Source(), callback, Segmenter(), record_timeout=AUTO_PHRASE_READ_WINDOW_SECONDS
+        )
+        try:
+            self.assertTrue(got.wait(5))
+        finally:
+            stop(wait_for_stop=False)
+        self.assertEqual(len(phrases[0]), reads_per_phrase * len(chunk))
 
 
 if __name__ == "__main__":
