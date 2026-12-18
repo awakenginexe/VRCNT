@@ -49,6 +49,7 @@ public sealed class InstallerViewModel : INotifyPropertyChanged
     private TransactionPhase _currentPhase = TransactionPhase.Preflight;
     private string _progressDetail = string.Empty;
     private string _errorDetail = string.Empty;
+    private string? _errorCode;
 
     public InstallerViewModel(
         ISetupCommandOperations operations,
@@ -301,7 +302,14 @@ public sealed class InstallerViewModel : INotifyPropertyChanged
     public string ProgressTitle => T("progress_title");
     public string ProgressBody => T("progress_body");
     public string ErrorTitle => T("error_title");
-    public string ErrorBody => T("error_body");
+    public string ErrorBody => T(_errorCode switch
+    {
+        "install_path_foreign" => "error_install_path_foreign",
+        "recovery_required" or "unsafe_journal" => "error_recovery_required",
+        "insufficient_space" => "error_insufficient_space",
+        "processes_running" or "shutdown_acknowledgement_timeout" => "error_processes_running",
+        _ => "error_body",
+    });
     public string RetryText => T("retry");
     public string ErrorActionText => IsSwitch ? T("close_return_to_vrcnt") : RetryText;
     public string CompleteTitle => T("complete_title");
@@ -352,6 +360,7 @@ public sealed class InstallerViewModel : INotifyPropertyChanged
         ProgressDetail = string.Empty;
         _progressHistory.Clear();
         ErrorDetail = string.Empty;
+        _errorCode = null;
         IsInstalling = true;
         CurrentPage = InstallerPage.Progress;
         try
@@ -373,6 +382,8 @@ public sealed class InstallerViewModel : INotifyPropertyChanged
         catch (Exception exception)
         {
             IsProgressIndeterminate = false;
+            _errorCode = (exception as SetupOperationException)?.Code;
+            OnPropertyChanged(nameof(ErrorBody));
             ErrorDetail = _describeFailure(exception);
             CurrentPage = InstallerPage.Error;
         }

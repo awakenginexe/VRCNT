@@ -1,6 +1,7 @@
 using VRCNT.RuntimeCore.Models;
 using VRCNT.RuntimeCore.Migration;
 using VRCNT.RuntimeCore.Paths;
+using VRCNT.RuntimeCore.Transactions;
 using Xunit;
 
 namespace VRCNT.RuntimeCore.Tests;
@@ -133,19 +134,93 @@ public sealed class LegacyMigrationTests : IDisposable
     }
 
     [Fact]
-    public void Legacy_aware_state_transition_allows_only_a_markerless_legacy_payload()
+    public void Legacy_aware_state_transition_allows_a_markerless_legacy_payload()
     {
         var installPath = Path.Combine(_root, "legacy-install");
         Write(Path.Combine(installPath, "VRCNT.exe"), "legacy-app");
-        var paths = new UserDataPathResolver();
-        var detector = new LegacyInstallationDetector(paths);
-        var transition = new LegacyAwareRuntimeStateTransition(
-            new RejectingStateTransition(), detector, paths);
 
-        transition.ValidateExistingRuntime(installPath);
+        CreateTransition().ValidateExistingRuntime(installPath);
+    }
 
+    [Fact]
+    public void Legacy_aware_state_transition_allows_an_empty_folder()
+    {
+        var installPath = Path.Combine(_root, "picked-empty");
+        Directory.CreateDirectory(installPath);
+
+        CreateTransition().ValidateExistingRuntime(installPath);
+    }
+
+    [Fact]
+    public void Legacy_aware_state_transition_allows_a_vrcnt_runtime_whose_state_file_was_lost()
+    {
+        var installPath = Path.Combine(_root, "lost-state");
+        Write(Path.Combine(installPath, "VRCNT.exe"), "app");
+        Write(Path.Combine(installPath, "VRCNT-backend.exe"), "backend");
         Write(Path.Combine(installPath, "VRCNT.runtime.json"), "stale-marker");
-        Assert.Throws<InvalidDataException>(() => transition.ValidateExistingRuntime(installPath));
+        Write(Path.Combine(installPath, "_internal", "base_library.zip"), "lib");
+        Write(Path.Combine(installPath, "frontend", "index.html"), "ui");
+        Write(Path.Combine(installPath, "error.log"), "log");
+        Write(Path.Combine(installPath, "process.log.1"), "log");
+
+        CreateTransition().ValidateExistingRuntime(installPath);
+    }
+
+    [Fact]
+    public void Legacy_aware_state_transition_allows_a_folder_left_with_only_logs()
+    {
+        var installPath = Path.Combine(_root, "leftovers");
+        Write(Path.Combine(installPath, "error.log"), "log");
+        Write(Path.Combine(installPath, "process.log"), "log");
+
+        CreateTransition().ValidateExistingRuntime(installPath);
+    }
+
+    [Fact]
+    public void Legacy_aware_state_transition_refuses_a_marker_bearing_folder_with_foreign_files()
+    {
+        var installPath = Path.Combine(_root, "shared-folder");
+        Write(Path.Combine(installPath, "VRCNT.exe"), "app");
+        Write(Path.Combine(installPath, "VRCNT.runtime.json"), "stale-marker");
+        Write(Path.Combine(installPath, "notes.txt"), "mine");
+
+        var exception = Assert.Throws<RuntimeInstallException>(() => CreateTransition().ValidateExistingRuntime(installPath));
+
+        Assert.Equal("install_path_foreign", exception.Code);
+        Assert.Equal("mine", File.ReadAllText(Path.Combine(installPath, "notes.txt")));
+    }
+
+    [Fact]
+    public void Legacy_aware_state_transition_refuses_a_folder_with_a_junction()
+    {
+        if (!OperatingSystem.IsWindows()) return;
+        var installPath = Path.Combine(_root, "junction-install");
+        var elsewhere = Path.Combine(_root, "elsewhere");
+        Directory.CreateDirectory(installPath);
+        Directory.CreateDirectory(elsewhere);
+        var start = new System.Diagnostics.ProcessStartInfo("cmd.exe", $"/d /c mklink /J \"{Path.Combine(installPath, "_internal")}\" \"{elsewhere}\"")
+        {
+            UseShellExecute = false,
+            CreateNoWindow = true,
+        };
+        using (var command = System.Diagnostics.Process.Start(start)!) command.WaitForExit();
+        Assert.True(new DirectoryInfo(Path.Combine(installPath, "_internal")).Attributes.HasFlag(FileAttributes.ReparsePoint));
+
+        try
+        {
+            Assert.Throws<RuntimeInstallException>(() => CreateTransition().ValidateExistingRuntime(installPath));
+            Assert.True(Directory.Exists(elsewhere));
+        }
+        finally
+        {
+            Directory.Delete(Path.Combine(installPath, "_internal"));
+        }
+    }
+
+    private static LegacyAwareRuntimeStateTransition CreateTransition()
+    {
+        var paths = new UserDataPathResolver();
+        return new LegacyAwareRuntimeStateTransition(new RejectingStateTransition(), new LegacyInstallationDetector(paths), paths);
     }
 
     public void Dispose()
