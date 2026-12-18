@@ -3,6 +3,7 @@ from pathlib import Path
 
 COMMON_HIDDEN_IMPORTS = [
     "ctranslate2",
+    "opencc.clib.opencc_clib",
     "translators",
     "models.translation.translation_plamo",
     "models.translation.translation_gemini",
@@ -103,6 +104,8 @@ def create_backend_analysis(
             *config["project_datas"],
             *config["environment_datas"],
             *collect_data_files("translators"),
+            # OpenCC configs and dictionaries; the rest of clib is build tooling.
+            *collect_data_files("opencc", subdir="clib/share"),
             *copy_metadata("sherpa-onnx"),
             *copy_metadata("onnx-asr"),
             *copy_metadata("translators"),

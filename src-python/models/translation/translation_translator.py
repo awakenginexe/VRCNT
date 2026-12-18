@@ -31,6 +31,7 @@ except Exception:
 
 from utils import errorLogging, getBestComputeType
 from models.pipeline.pipeline_types import TranslationAttempt, TranslationStatus
+from models.chinese_script import to_traditional_chinese
 
 import warnings
 from typing import Any, Callable, Iterable, Optional, Tuple
@@ -1168,7 +1169,11 @@ class Translator:
             return TranslationAttempt(
                 status=TranslationStatus.SUCCESS,
                 engine=translator_name,
-                message=str(result),
+                message=to_traditional_chinese(
+                    str(result),
+                    target_language,
+                    target_country,
+                ),
                 duration_ms=duration_ms,
                 error_code=None,
             )

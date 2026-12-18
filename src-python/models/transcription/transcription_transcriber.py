@@ -17,6 +17,7 @@ from speech_recognition import Recognizer, AudioData, AudioFile
 from speech_recognition.exceptions import UnknownValueError
 from datetime import timedelta
 from pyaudiowpatch import get_sample_size, paInt16
+from models.chinese_script import to_traditional_chinese
 from models.pipeline.latest_queue import QueueClosed
 from models.pipeline.pipeline_types import PipelineSource, PipelineStatusEvent
 from .transcription_languages import transcription_lang
@@ -133,6 +134,7 @@ class AudioTranscriber:
         self.phrase_timeout = phrase_timeout
         self.max_phrases = max_phrases
         self.transcript_data: List[Dict[str, Any]] = []
+        self._language_countries: Dict[str, str] = {}
         self.transcript_changed_event = Event()
         self.audio_recognizer = Recognizer()
         self.audio_recognizer.operation_timeout = GOOGLE_RECOGNITION_TIMEOUT_SECONDS
@@ -496,6 +498,10 @@ class AudioTranscriber:
         vad_parameters: Optional[Union[dict, Any]] = None,
         on_audio_consumed: Optional[Callable[[], None]] = None,
     ) -> bool:
+        language_countries: Dict[str, str] = {}
+        for language, country in zip(languages, countries):
+            language_countries.setdefault(language, country)
+        self._language_countries = language_countries
         try:
             if audio_queue.empty():
                 if self.transcription_engine == "Whisper Cloud":
@@ -1015,6 +1021,11 @@ class AudioTranscriber:
     def updateTranscript(self, result: dict) -> None:
         source_info = self.audio_sources
         transcript = self.transcript_data
+        result["text"] = to_traditional_chinese(
+            result.get("text", ""),
+            result.get("language"),
+            self._language_countries.get(result.get("language")),
+        )
 
         if source_info["new_phrase"] or len(transcript) == 0:
             if len(transcript) > self.max_phrases:

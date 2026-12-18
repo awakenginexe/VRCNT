@@ -1296,6 +1296,40 @@ class TranscriberPipelineTests(unittest.TestCase):
         self.assertEqual("สวัสดี", transcript["text"])
         self.assertEqual("Thai", transcript["language"])
 
+    def _transcribe_google_once(self, text, languages, countries, winning_code):
+        transcriber = make_non_whisper_transcriber("Google", [], [])
+        transcriber.audio_recognizer = SimpleNamespace(
+            recognize_google=lambda audio, language, with_confidence: (
+                (text, 0.9) if language == winning_code else ("", 0.0)
+            ),
+        )
+        self.assertTrue(transcriber.transcribeAudioQueue(
+            queue_with(AudioChunk(pcm(100), datetime.now(timezone.utc), time.perf_counter())),
+            languages,
+            countries,
+        ))
+        return transcriber.getTranscript()
+
+    def test_chinese_traditional_result_is_converted_to_taiwan_script(self):
+        transcript = self._transcribe_google_once(
+            "软件和网络",
+            ["Chinese Simplified", "Chinese Traditional"],
+            ["China", "Taiwan"],
+            "cmn-Hant-TW",
+        )
+        self.assertEqual("Chinese Traditional", transcript["language"])
+        self.assertEqual("軟體和網路", transcript["text"])
+
+    def test_chinese_simplified_result_is_left_unchanged(self):
+        transcript = self._transcribe_google_once(
+            "软件和网络",
+            ["Chinese Simplified", "Chinese Traditional"],
+            ["China", "Taiwan"],
+            "cmn-Hans-CN",
+        )
+        self.assertEqual("Chinese Simplified", transcript["language"])
+        self.assertEqual("软件和网络", transcript["text"])
+
     def test_google_equal_confidence_uses_profile_slot_order(self):
         transcriber = make_non_whisper_transcriber("Google", [], [])
         barrier = Barrier(2)
