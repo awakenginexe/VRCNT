@@ -1105,6 +1105,11 @@ config_page:
             model:
                 label: "Whisper Cloudモデルを選択"
                 desc: "精度重視のwhisper-large-v3、または速度とコスト重視のwhisper-large-v3-turboを選択します。"
+        phrase_mode:
+            label: "フレーズの区切り"
+            desc: "自動は話の切れ目でフレーズを区切ります。手動は下のタイムアウト設定を使います。"
+            auto: "自動（話の切れ目）"
+            manual: "手動（タイムアウト）"
         whisper_tuned_for:
             zh_tw: "中国語（台湾）向けに調整"
         whisper_weight_type:

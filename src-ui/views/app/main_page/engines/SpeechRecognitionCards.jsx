@@ -11,7 +11,7 @@ import {
     useStore_ExperienceRoute,
     useStore_SelectedConfigTabId,
 } from "@store";
-import { WHISPER_CLOUD_MODELS } from "./engineModelUtils.js";
+import { WHISPER_CLOUD_MODELS, getPhraseModeOptions } from "./engineModelUtils.js";
 import { getUnsupportedBingLanguageSlots } from "@logics_common/bingLanguageSupport.js";
 import { SourceRuntimeCard } from "./EnginesWorkspace.jsx";
 import styles from "./EnginesWorkspace.module.scss";
@@ -47,12 +47,16 @@ export const SpeechRecognitionCards = () => {
         setMicPhraseTimeout,
         currentMicMaxWords,
         setMicMaxWords,
+        currentMicPhraseMode,
+        setMicPhraseMode,
         currentSpeakerRecordTimeout,
         setSpeakerRecordTimeout,
         currentSpeakerPhraseTimeout,
         setSpeakerPhraseTimeout,
         currentSpeakerMaxWords,
         setSpeakerMaxWords,
+        currentSpeakerPhraseMode,
+        setSpeakerPhraseMode,
     } = useTranscription();
     const { currentGroqAuthKey } = useTranslation();
     const {
@@ -145,6 +149,7 @@ export const SpeechRecognitionCards = () => {
         }
         setter(patch);
     };
+    const phraseModeOptions = useMemo(() => getPhraseModeOptions(t), [t]);
     const timeoutOptions = useMemo(
         () => Array.from({ length: 31 }, (_, id) => ({ id, title: String(id) })),
         [],
@@ -177,11 +182,19 @@ export const SpeechRecognitionCards = () => {
     };
     const outgoingRuntimeSettings = [
         {
+            id: "mic-phrase-mode",
+            label: t("config_page.transcription.phrase_mode.label"),
+            value: currentMicPhraseMode.data,
+            options: phraseModeOptions,
+            onChange: setMicPhraseMode,
+        },
+        {
             id: "mic-record-timeout",
             label: t("config_page.transcription.mic_record_timeout.label"),
             value: currentMicRecordTimeout.data,
             options: timeoutOptions,
             onChange: setMicRecordTimeout,
+            disabled: currentMicPhraseMode.data === "auto",
         },
         {
             id: "mic-phrase-timeout",
@@ -189,6 +202,7 @@ export const SpeechRecognitionCards = () => {
             value: currentMicPhraseTimeout.data,
             options: timeoutOptions,
             onChange: setMicPhraseTimeout,
+            disabled: currentMicPhraseMode.data === "auto",
         },
         {
             id: "mic-max-words",
@@ -200,11 +214,19 @@ export const SpeechRecognitionCards = () => {
     ];
     const incomingRuntimeSettings = [
         {
+            id: "speaker-phrase-mode",
+            label: t("config_page.transcription.phrase_mode.label"),
+            value: currentSpeakerPhraseMode.data,
+            options: phraseModeOptions,
+            onChange: setSpeakerPhraseMode,
+        },
+        {
             id: "speaker-record-timeout",
             label: t("config_page.transcription.speaker_record_timeout.label"),
             value: currentSpeakerRecordTimeout.data,
             options: timeoutOptions,
             onChange: setSpeakerRecordTimeout,
+            disabled: currentSpeakerPhraseMode.data === "auto",
         },
         {
             id: "speaker-phrase-timeout",
@@ -212,6 +234,7 @@ export const SpeechRecognitionCards = () => {
             value: currentSpeakerPhraseTimeout.data,
             options: timeoutOptions,
             onChange: setSpeakerPhraseTimeout,
+            disabled: currentSpeakerPhraseMode.data === "auto",
         },
         {
             id: "speaker-max-words",

@@ -1105,6 +1105,11 @@ config_page:
             model:
                 label: "Select Whisper Cloud model"
                 desc: "Choose whisper-large-v3 for accuracy or whisper-large-v3-turbo for lower latency and cost."
+        phrase_mode:
+            label: "Phrase End"
+            desc: "Auto ends each phrase when you pause. Manual uses the timeout settings below."
+            auto: "Auto (natural pauses)"
+            manual: "Manual (timeouts)"
         whisper_tuned_for:
             zh_tw: "Tuned for Chinese (Taiwan)"
         whisper_weight_type:

@@ -1105,6 +1105,11 @@ config_page:
             model:
                 label: "Whisper Cloud 모델 선택"
                 desc: "정확도가 높은 whisper-large-v3 또는 지연 시간과 비용이 낮은 whisper-large-v3-turbo를 선택합니다."
+        phrase_mode:
+            label: "문장 끝 감지"
+            desc: "자동은 말을 멈출 때 문장을 끝냅니다. 수동은 아래 시간 제한 설정을 사용합니다."
+            auto: "자동 (자연스러운 멈춤)"
+            manual: "수동 (시간 제한)"
         whisper_tuned_for:
             zh_tw: "중국어(대만)에 맞춤"
         whisper_weight_type:

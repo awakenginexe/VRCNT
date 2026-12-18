@@ -379,6 +379,10 @@ class ManagedList(list):
 # Descriptor for simple managed config properties to reduce repetitive getters/setters.
 # It performs optional type validation, optional allowed-values check, and calls
 # instance.saveConfig(...) on successful set.
+# Auto ends phrases at natural pauses (Silero VAD); manual uses the timeout fields.
+PHRASE_MODES = ("auto", "manual")
+
+
 class ManagedProperty:
     def __init__(self, name: str, type_: type = None, allowed=None, immediate_save: bool = False, serialize: bool = True, readonly: bool = False, mutable_tracking: bool = False):
         self.name = name
@@ -1125,6 +1129,7 @@ class Config:
     MIC_AUTOMATIC_THRESHOLD = ManagedProperty('MIC_AUTOMATIC_THRESHOLD', type_=bool)
     MIC_RECORD_TIMEOUT = ManagedProperty('MIC_RECORD_TIMEOUT', type_=int)
     MIC_PHRASE_TIMEOUT = ManagedProperty('MIC_PHRASE_TIMEOUT', type_=int)
+    MIC_PHRASE_MODE = ManagedProperty('MIC_PHRASE_MODE', type_=str, allowed=lambda v, inst: v in PHRASE_MODES)
     MIC_MAX_PHRASES = ManagedProperty('MIC_MAX_PHRASES', type_=int)
     MIC_AVG_LOGPROB = ManagedProperty('MIC_AVG_LOGPROB', type_=(int, float))
     MIC_NO_SPEECH_PROB = ManagedProperty('MIC_NO_SPEECH_PROB', type_=(int, float))
@@ -1148,6 +1153,7 @@ class Config:
     SPEAKER_AUTOMATIC_THRESHOLD = ManagedProperty('SPEAKER_AUTOMATIC_THRESHOLD', type_=bool)
     SPEAKER_RECORD_TIMEOUT = ManagedProperty('SPEAKER_RECORD_TIMEOUT', type_=int)
     SPEAKER_PHRASE_TIMEOUT = ManagedProperty('SPEAKER_PHRASE_TIMEOUT', type_=int)
+    SPEAKER_PHRASE_MODE = ManagedProperty('SPEAKER_PHRASE_MODE', type_=str, allowed=lambda v, inst: v in PHRASE_MODES)
     SPEAKER_MAX_PHRASES = ManagedProperty('SPEAKER_MAX_PHRASES', type_=int)
     SPEAKER_AVG_LOGPROB = ManagedProperty('SPEAKER_AVG_LOGPROB', type_=(int, float))
     SPEAKER_NO_SPEECH_PROB = ManagedProperty('SPEAKER_NO_SPEECH_PROB', type_=(int, float))
@@ -1442,6 +1448,7 @@ class Config:
         self._MIC_AUTOMATIC_THRESHOLD = False
         self._MIC_RECORD_TIMEOUT = 3
         self._MIC_PHRASE_TIMEOUT = 3
+        self._MIC_PHRASE_MODE = "auto"
         self._MIC_MAX_PHRASES = 10
         self._MIC_WORD_FILTER = []
         self._HOTKEYS = {
@@ -1476,6 +1483,7 @@ class Config:
         self._SPEAKER_AUTOMATIC_THRESHOLD = False
         self._SPEAKER_RECORD_TIMEOUT = 3
         self._SPEAKER_PHRASE_TIMEOUT = 3
+        self._SPEAKER_PHRASE_MODE = "auto"
         self._SPEAKER_MAX_PHRASES = 10
         self._SPEAKER_AVG_LOGPROB = -0.8
         self._SPEAKER_NO_SPEECH_PROB = 0.6

@@ -33,10 +33,12 @@ export const _useBackendErrorHandling = () => {
         updateMicRecordTimeout,
         updateMicPhraseTimeout,
         updateMicMaxWords,
+        updateMicPhraseMode,
 
         updateSpeakerRecordTimeout,
         updateSpeakerPhraseTimeout,
         updateSpeakerMaxWords,
+        updateSpeakerPhraseMode,
         updateGroqWhisperAuthKey,
 
         downloadFailedWhisperWeightTypeStatus,
@@ -267,6 +269,12 @@ export const _useBackendErrorHandling = () => {
             case "VALIDATION_MIC_PHRASE_TIMEOUT":
                 updateMicPhraseTimeout(data);
                 showNotification_Error(t("common_error.invalid_value_mic_phrase_timeout", { mic_record_timeout_label: t("config_page.transcription.mic_record_timeout.label") }), { category_id: error_code });
+                return;
+            case "VALIDATION_MIC_PHRASE_MODE":
+                updateMicPhraseMode(data);
+                return;
+            case "VALIDATION_SPEAKER_PHRASE_MODE":
+                updateSpeakerPhraseMode(data);
                 return;
             case "VALIDATION_MIC_MAX_PHRASES":
                 updateMicMaxWords(data);

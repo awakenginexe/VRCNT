@@ -1106,6 +1106,11 @@ config_page:
             model:
                 label: "เลือกโมเดล Whisper Cloud"
                 desc: "เลือก whisper-large-v3 เพื่อความแม่นยำ หรือ whisper-large-v3-turbo เพื่อความหน่วงและต้นทุนที่ต่ำกว่า"
+        phrase_mode:
+            label: "การจบวลี"
+            desc: "อัตโนมัติจะจบวลีเมื่อคุณหยุดพูด ส่วนแบบกำหนดเองจะใช้การตั้งค่าเวลาด้านล่าง"
+            auto: "อัตโนมัติ (ช่วงหยุดพูด)"
+            manual: "กำหนดเอง (หมดเวลา)"
         whisper_tuned_for:
             zh_tw: "ปรับแต่งสำหรับภาษาจีน (ไต้หวัน)"
         whisper_weight_type:

@@ -36,7 +36,7 @@ import {
     resolveProfileBackedState,
 } from "../../../../main_page/engines/transcriptionProfileUi.js";
 import { LegacyApplyToBothConfirmation } from "./LegacyApplyToBothConfirmation";
-import { getWhisperWeightTitle } from "../../../../main_page/engines/engineModelUtils.js";
+import { getPhraseModeOptions, getWhisperWeightTitle } from "../../../../main_page/engines/engineModelUtils.js";
 import { groq_auth_key_url } from "@ui_configs";
 import { getUnsupportedBingLanguageSlots } from "@logics_common/bingLanguageSupport.js";
 
@@ -91,6 +91,7 @@ const Mic_Container = () => {
     return (
         <div>
             <SectionLabelComponent label={t("config_page.transcription.section_label_mic")} />
+            <MicPhraseMode_Box />
             <MicRecordTimeout_Box />
             <MicPhraseTimeout_Box />
             <MicMaxWords_Box />
@@ -99,9 +100,24 @@ const Mic_Container = () => {
     );
 };
 
+const MicPhraseMode_Box = () => {
+    const { t } = useI18n();
+    const { currentMicPhraseMode, setMicPhraseMode } = useTranscription();
+
+    return (
+        <RadioButtonContainer
+            label={t("config_page.transcription.phrase_mode.label")}
+            desc={t("config_page.transcription.phrase_mode.desc")}
+            name="mic_phrase_mode"
+            options={getPhraseModeOptions(t).map(({ id, title }) => ({ id, label: title }))}
+            checked_variable={currentMicPhraseMode}
+            selectFunction={setMicPhraseMode}
+        />
+    );
+};
 const MicRecordTimeout_Box = () => {
     const { t } = useI18n();
-    const { currentMicRecordTimeout, setMicRecordTimeout } = useTranscription();
+    const { currentMicRecordTimeout, setMicRecordTimeout, currentMicPhraseMode } = useTranscription();
 
     const selectFunction = (selected_data) => {
         setMicRecordTimeout(selected_data.selected_id);
@@ -116,12 +132,13 @@ const MicRecordTimeout_Box = () => {
             list={genNumObjArray(31)}
             selectFunction={selectFunction}
             state={currentMicRecordTimeout.state}
+            is_disabled={currentMicPhraseMode.data === "auto"}
         />
     );
 };
 const MicPhraseTimeout_Box = () => {
     const { t } = useI18n();
-    const { currentMicPhraseTimeout, setMicPhraseTimeout } = useTranscription();
+    const { currentMicPhraseTimeout, setMicPhraseTimeout, currentMicPhraseMode } = useTranscription();
 
     const selectFunction = (selected_data) => {
         setMicPhraseTimeout(selected_data.selected_id);
@@ -136,6 +153,7 @@ const MicPhraseTimeout_Box = () => {
             list={genNumObjArray(31)}
             selectFunction={selectFunction}
             state={currentMicPhraseTimeout.state}
+            is_disabled={currentMicPhraseMode.data === "auto"}
         />
     );
 };
@@ -179,6 +197,7 @@ const Speaker_Container = () => {
     return (
         <div>
             <SectionLabelComponent label={t("config_page.transcription.section_label_speaker")} />
+            <SpeakerPhraseMode_Box />
             <SpeakerRecordTimeout_Box />
             <SpeakerPhraseTimeout_Box />
             <SpeakerMaxWords_Box />
@@ -186,9 +205,24 @@ const Speaker_Container = () => {
     );
 };
 
+const SpeakerPhraseMode_Box = () => {
+    const { t } = useI18n();
+    const { currentSpeakerPhraseMode, setSpeakerPhraseMode } = useTranscription();
+
+    return (
+        <RadioButtonContainer
+            label={t("config_page.transcription.phrase_mode.label")}
+            desc={t("config_page.transcription.phrase_mode.desc")}
+            name="speaker_phrase_mode"
+            options={getPhraseModeOptions(t).map(({ id, title }) => ({ id, label: title }))}
+            checked_variable={currentSpeakerPhraseMode}
+            selectFunction={setSpeakerPhraseMode}
+        />
+    );
+};
 const SpeakerRecordTimeout_Box = () => {
     const { t } = useI18n();
-    const { currentSpeakerRecordTimeout, setSpeakerRecordTimeout } = useTranscription();
+    const { currentSpeakerRecordTimeout, setSpeakerRecordTimeout, currentSpeakerPhraseMode } = useTranscription();
 
     const selectFunction = (selected_data) => {
         setSpeakerRecordTimeout(selected_data.selected_id);
@@ -203,12 +237,13 @@ const SpeakerRecordTimeout_Box = () => {
             list={genNumObjArray(31)}
             selectFunction={selectFunction}
             state={currentSpeakerRecordTimeout.state}
+            is_disabled={currentSpeakerPhraseMode.data === "auto"}
         />
     );
 };
 const SpeakerPhraseTimeout_Box = () => {
     const { t } = useI18n();
-    const { currentSpeakerPhraseTimeout, setSpeakerPhraseTimeout } = useTranscription();
+    const { currentSpeakerPhraseTimeout, setSpeakerPhraseTimeout, currentSpeakerPhraseMode } = useTranscription();
 
     const selectFunction = (selected_data) => {
         setSpeakerPhraseTimeout(selected_data.selected_id);
@@ -222,6 +257,7 @@ const SpeakerPhraseTimeout_Box = () => {
             list={genNumObjArray(31)}
             selectFunction={selectFunction}
             state={currentSpeakerPhraseTimeout.state}
+            is_disabled={currentSpeakerPhraseMode.data === "auto"}
         />
     );
 };

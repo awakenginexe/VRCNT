@@ -487,6 +487,14 @@ export const SETTINGS_ARRAY = [
     // Mic
     {
         Category: "Transcription",
+        Base_Name: "MicPhraseMode",
+        default_value: "auto",
+        ui_template_id: "select",
+        logics_template_id: "get_set",
+        base_endpoint_name: "mic_phrase_mode",
+    },
+    {
+        Category: "Transcription",
         Base_Name: "MicRecordTimeout",
         default_value: 0,
         ui_template_id: "slider",
@@ -518,6 +526,14 @@ export const SETTINGS_ARRAY = [
         base_endpoint_name: "mic_word_filter",
     },
     // Speaker
+    {
+        Category: "Transcription",
+        Base_Name: "SpeakerPhraseMode",
+        default_value: "auto",
+        ui_template_id: "select",
+        logics_template_id: "get_set",
+        base_endpoint_name: "speaker_phrase_mode",
+    },
     {
         Category: "Transcription",
         Base_Name: "SpeakerRecordTimeout",

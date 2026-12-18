@@ -395,6 +395,8 @@ mapping = {
 
     "/get/data/mic_phrase_timeout": {"status": True, "variable":controller.getMicPhraseTimeout},
     "/set/data/mic_phrase_timeout": {"status": True, "variable":controller.setMicPhraseTimeout},
+    "/get/data/mic_phrase_mode": {"status": True, "variable":controller.getMicPhraseMode},
+    "/set/data/mic_phrase_mode": {"status": True, "variable":controller.setMicPhraseMode},
 
     "/get/data/mic_max_phrases": {"status": True, "variable":controller.getMicMaxPhrases},
     "/set/data/mic_max_phrases": {"status": True, "variable":controller.setMicMaxPhrases},
@@ -433,6 +435,8 @@ mapping = {
 
     "/get/data/speaker_phrase_timeout": {"status": True, "variable":controller.getSpeakerPhraseTimeout},
     "/set/data/speaker_phrase_timeout": {"status": True, "variable":controller.setSpeakerPhraseTimeout},
+    "/get/data/speaker_phrase_mode": {"status": True, "variable":controller.getSpeakerPhraseMode},
+    "/set/data/speaker_phrase_mode": {"status": True, "variable":controller.setSpeakerPhraseMode},
 
     "/get/data/speaker_max_phrases": {"status": True, "variable":controller.getSpeakerMaxPhrases},
     "/set/data/speaker_max_phrases": {"status": True, "variable":controller.setSpeakerMaxPhrases},

@@ -14,7 +14,7 @@ import hmac
 from os import path as os_path
 import uuid
 from device_manager import device_manager
-from config import config
+from config import PHRASE_MODES, config
 from model import (
     collapseTranslationEngineSelection,
     model,
@@ -4311,6 +4311,20 @@ class Controller:
         return response
 
     @staticmethod
+    def getMicPhraseMode(*args, **kwargs) -> dict:
+        return {"status":200, "result":config.MIC_PHRASE_MODE}
+
+    @staticmethod
+    def setMicPhraseMode(data, *args, **kwargs) -> dict:
+        if data in PHRASE_MODES:
+            config.MIC_PHRASE_MODE = data
+            return {"status":200, "result":config.MIC_PHRASE_MODE}
+        return VRCTError.create_error_response(
+            ErrorCode.VALIDATION_MIC_PHRASE_MODE,
+            data=config.MIC_PHRASE_MODE
+        )
+
+    @staticmethod
     def getMicMaxPhrases(*args, **kwargs) -> dict:
         return {"status":200, "result":config.MIC_MAX_PHRASES}
 
@@ -4486,6 +4500,20 @@ class Controller:
         else:
             response = {"status":200, "result":config.SPEAKER_PHRASE_TIMEOUT}
         return response
+
+    @staticmethod
+    def getSpeakerPhraseMode(*args, **kwargs) -> dict:
+        return {"status":200, "result":config.SPEAKER_PHRASE_MODE}
+
+    @staticmethod
+    def setSpeakerPhraseMode(data, *args, **kwargs) -> dict:
+        if data in PHRASE_MODES:
+            config.SPEAKER_PHRASE_MODE = data
+            return {"status":200, "result":config.SPEAKER_PHRASE_MODE}
+        return VRCTError.create_error_response(
+            ErrorCode.VALIDATION_SPEAKER_PHRASE_MODE,
+            data=config.SPEAKER_PHRASE_MODE
+        )
 
     @staticmethod
     def getSpeakerMaxPhrases(*args, **kwargs) -> dict:

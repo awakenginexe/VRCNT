@@ -24,6 +24,10 @@ from audio_runtime import (
 )
 
 from models.pipeline.pipeline_types import AudioChunk
+from models.transcription.transcription_vad_segmenter import (
+    SileroStreamingProbability,
+    VadPhraseSegmenter,
+)
 
 
 logger = logging.getLogger(__name__)
@@ -465,8 +469,10 @@ class BaseEnergyAndAudioRecorder:
         phrase_time_limit: int,
         phrase_timeout: int,
         record_timeout: int,
+        phrase_mode: str = "manual",
     ) -> None:
         self.recorder = Recognizer()
+        self.phrase_mode = phrase_mode
         self.recorder.energy_threshold = energy_threshold
         self.recorder.dynamic_energy_threshold = dynamic_energy_threshold
         self.phrase_time_limit = phrase_time_limit
@@ -518,6 +524,32 @@ class BaseEnergyAndAudioRecorder:
             if on_heartbeat is not None:
                 on_heartbeat(captured_at)
 
+        callback_energy = (
+            energyRecordCallback
+            if energy_queue is not None
+            or on_heartbeat is not None
+            or on_voice_activity is not None
+            else None
+        )
+
+        if self.phrase_mode == "auto":
+            segmenter = VadPhraseSegmenter(
+                sample_rate=self.source.SAMPLE_RATE,
+                sample_width=self.source.SAMPLE_WIDTH,
+                channels=getattr(self.source, "channels", 1),
+                probability=SileroStreamingProbability(),
+            )
+            # Phrase length is bounded by the segmenter, not by wall time.
+            self.stop, self.pause, self.resume = self.recorder.listen_with_segmenter_in_background(
+                self.source,
+                audioRecordCallback,
+                segmenter,
+                callback_energy=callback_energy,
+                record_timeout=float("inf"),
+            )
+            self.stop = _unblocking_stopper(self.source, self.stop, self.resume)
+            return
+
         capture_read_timeout = self.record_timeout
         if getattr(audio_queue, "preserve_pending_audio", False) and self.phrase_time_limit > 0:
             # The pinned listener checks wall time before the audio-duration
@@ -530,13 +562,7 @@ class BaseEnergyAndAudioRecorder:
             source=self.source,
             callback=audioRecordCallback,
             phrase_time_limit=self.phrase_time_limit,
-            callback_energy=(
-                energyRecordCallback
-                if energy_queue is not None
-                or on_heartbeat is not None
-                or on_voice_activity is not None
-                else None
-            ),
+            callback_energy=callback_energy,
             phrase_timeout=self.phrase_timeout,
             record_timeout=capture_read_timeout,
         )
@@ -552,6 +578,7 @@ class SelectedMicEnergyAndAudioRecorder(BaseEnergyAndAudioRecorder):
         phrase_time_limit: int,
         phrase_timeout: int = 1,
         record_timeout: int = 5,
+        phrase_mode: str = "manual",
     ) -> None:
         source = _create_microphone(
             {},
@@ -567,6 +594,7 @@ class SelectedMicEnergyAndAudioRecorder(BaseEnergyAndAudioRecorder):
             phrase_time_limit=phrase_time_limit,
             phrase_timeout=phrase_timeout,
             record_timeout=record_timeout,
+            phrase_mode=phrase_mode,
         )
         # self.adjustForNoise()
 
@@ -580,6 +608,7 @@ class SelectedSpeakerEnergyAndAudioRecorder(BaseEnergyAndAudioRecorder):
         phrase_time_limit: int,
         phrase_timeout: int = 1,
         record_timeout: int = 5,
+        phrase_mode: str = "manual",
     ) -> None:
 
         source = _create_microphone(
@@ -596,6 +625,7 @@ class SelectedSpeakerEnergyAndAudioRecorder(BaseEnergyAndAudioRecorder):
             phrase_time_limit=phrase_time_limit,
             phrase_timeout=phrase_timeout,
             record_timeout=record_timeout,
+            phrase_mode=phrase_mode,
         )
         # self.adjustForNoise()
 

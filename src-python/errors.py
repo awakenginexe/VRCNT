@@ -63,6 +63,8 @@ class ErrorCode(str, Enum):
     VALIDATION_SPEAKER_RECORD_TIMEOUT = "VALIDATION_SPEAKER_RECORD_TIMEOUT"
     VALIDATION_SPEAKER_PHRASE_TIMEOUT = "VALIDATION_SPEAKER_PHRASE_TIMEOUT"
     VALIDATION_SPEAKER_MAX_PHRASES = "VALIDATION_SPEAKER_MAX_PHRASES"
+    VALIDATION_MIC_PHRASE_MODE = "VALIDATION_MIC_PHRASE_MODE"
+    VALIDATION_SPEAKER_PHRASE_MODE = "VALIDATION_SPEAKER_PHRASE_MODE"
     VALIDATION_INVALID_IP = "VALIDATION_INVALID_IP"
     VALIDATION_CANNOT_SET_IP = "VALIDATION_CANNOT_SET_IP"
     
@@ -335,6 +337,18 @@ ERROR_METADATA: Dict[ErrorCode, Dict[str, Any]] = {
     ErrorCode.VALIDATION_SPEAKER_PHRASE_TIMEOUT: {
         "category": ErrorCategory.VALIDATION,
         "message": "Speaker phrase timeout value is out of range",
+        "severity": "warning",
+        "user_action_required": True,
+    },
+    ErrorCode.VALIDATION_MIC_PHRASE_MODE: {
+        "category": ErrorCategory.VALIDATION,
+        "message": "Mic phrase mode must be auto or manual",
+        "severity": "warning",
+        "user_action_required": True,
+    },
+    ErrorCode.VALIDATION_SPEAKER_PHRASE_MODE: {
+        "category": ErrorCategory.VALIDATION,
+        "message": "Speaker phrase mode must be auto or manual",
         "severity": "warning",
         "user_action_required": True,
     },
@@ -694,6 +708,12 @@ ENDPOINT_ERROR_MAPPING: Dict[str, Dict[str, ErrorCode]] = {
     },
     "/set/data/speaker_max_phrases": {
         "OUT_OF_RANGE": ErrorCode.VALIDATION_SPEAKER_MAX_PHRASES,
+    },
+    "/set/data/mic_phrase_mode": {
+        "OUT_OF_RANGE": ErrorCode.VALIDATION_MIC_PHRASE_MODE,
+    },
+    "/set/data/speaker_phrase_mode": {
+        "OUT_OF_RANGE": ErrorCode.VALIDATION_SPEAKER_PHRASE_MODE,
     },
     "/set/data/osc_ip_address": {
         "INVALID": ErrorCode.VALIDATION_INVALID_IP,

@@ -266,3 +266,8 @@ export const getModelSuitability = (engine, modelId = "") => {
         summary: "High precision · Best on NVIDIA CUDA GPU",
     };
 };
+
+export const getPhraseModeOptions = (t) => [
+    { id: "auto", title: t("config_page.transcription.phrase_mode.auto") },
+    { id: "manual", title: t("config_page.transcription.phrase_mode.manual") },
+];

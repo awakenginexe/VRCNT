@@ -2498,6 +2498,7 @@ class Model:
             phrase_timeout = config.MIC_PHRASE_TIMEOUT
             if record_timeout > phrase_timeout:
                 record_timeout = phrase_timeout
+            phrase_mode = config.MIC_PHRASE_MODE
 
             if transcription_engine == "Bing":
                 def recorder_factory():
@@ -2515,6 +2516,7 @@ class Model:
                         phrase_time_limit=record_timeout,
                         phrase_timeout=phrase_timeout,
                         record_timeout=record_timeout,
+                        phrase_mode=phrase_mode,
                     )
 
             try:
@@ -2571,7 +2573,8 @@ class Model:
                     self.mic_transcriber = AudioTranscriber(
                         speaker=False,
                         source=self.mic_audio_recorder.source,
-                        phrase_timeout=phrase_timeout,
+                        # Auto: every VAD segment is already a whole phrase.
+                        phrase_timeout=0 if phrase_mode == "auto" else phrase_timeout,
                         max_phrases=config.MIC_MAX_PHRASES,
                         transcription_engine=transcription_engine,
                         root=config.PATH_DATA,
@@ -3103,6 +3106,7 @@ class Model:
             phrase_timeout = config.SPEAKER_PHRASE_TIMEOUT
             if record_timeout > phrase_timeout:
                 record_timeout = phrase_timeout
+            phrase_mode = config.SPEAKER_PHRASE_MODE
 
             if transcription_engine == "Bing":
                 def recorder_factory():
@@ -3120,6 +3124,7 @@ class Model:
                         phrase_time_limit=record_timeout,
                         phrase_timeout=phrase_timeout,
                         record_timeout=record_timeout,
+                        phrase_mode=phrase_mode,
                     )
 
             try:
@@ -3176,7 +3181,8 @@ class Model:
                     self.speaker_transcriber = AudioTranscriber(
                         speaker=True,
                         source=self.speaker_audio_recorder.source,
-                        phrase_timeout=phrase_timeout,
+                        # Auto: every VAD segment is already a whole phrase.
+                        phrase_timeout=0 if phrase_mode == "auto" else phrase_timeout,
                         max_phrases=config.SPEAKER_MAX_PHRASES,
                         transcription_engine=transcription_engine,
                         root=config.PATH_DATA,

@@ -1105,6 +1105,11 @@ config_page:
             model:
                 label: "选择 Whisper Cloud 模型"
                 desc: "选择准确度更高的 whisper-large-v3，或延迟和成本更低的 whisper-large-v3-turbo。"
+        phrase_mode:
+            label: "短语结束"
+            desc: "自动会在你停顿时结束每个短语。手动则使用下方的超时设置。"
+            auto: "自动（自然停顿）"
+            manual: "手动（超时）"
         whisper_tuned_for:
             zh_tw: "针对中文（台湾）优化"
         whisper_weight_type:
