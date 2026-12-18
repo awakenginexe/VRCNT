@@ -11,10 +11,17 @@ GOOGLE_CLOUD_LANGUAGES_URL = f"{GOOGLE_CLOUD_TRANSLATE_URL}/languages"
 class GoogleCloudTranslationError(Exception):
     """HTTP failure; status_code lets the translator classify rate limits."""
 
-    def __init__(self, message: str, status_code: Optional[int] = None, response: Any = None) -> None:
+    def __init__(
+        self,
+        message: str,
+        status_code: Optional[int] = None,
+        response: Any = None,
+        category: Optional[str] = None,
+    ) -> None:
         super().__init__(message)
         self.status_code = status_code
         self.response = response
+        self.category = category
 
 
 class GoogleCloudTranslationClient:
@@ -28,7 +35,7 @@ class GoogleCloudTranslationClient:
             message = response.json().get("error", {}).get("message", "")
         except Exception:
             message = ""
-        # The key travels as a query parameter; never let it reach logs.
+        # Never let the key reach logs.
         message = str(message).replace(self._api_key, "[redacted]")
         return GoogleCloudTranslationError(
             f"Google Cloud Translation HTTP {response.status_code}: {message}",
@@ -36,10 +43,25 @@ class GoogleCloudTranslationClient:
             response=response,
         )
 
+    def _request(self, method: str, url: str, **kwargs: Any) -> Any:
+        """Sends with the key in a header; network errors drop their URL and text."""
+        try:
+            return getattr(self._session, method)(
+                url, headers={"X-goog-api-key": self._api_key}, **kwargs
+            )
+        except requests.Timeout:
+            raise GoogleCloudTranslationError(
+                "Google Cloud Translation timed out", category="timeout"
+            ) from None
+        except requests.RequestException as error:
+            raise GoogleCloudTranslationError(
+                f"Google Cloud Translation network error ({type(error).__name__})"
+            ) from None
+
     def translate(self, text: str, source: str, target: str, timeout: Optional[float] = None) -> str:
-        response = self._session.post(
+        response = self._request(
+            "post",
             GOOGLE_CLOUD_TRANSLATE_URL,
-            params={"key": self._api_key},
             json={"q": text, "source": source, "target": target, "format": "text"},
             timeout=self._timeout if timeout is None else timeout,
         )
@@ -49,11 +71,7 @@ class GoogleCloudTranslationClient:
 
     def validate(self) -> bool:
         """True if the key works, False if Google rejects it; raises if it cannot tell."""
-        response = self._session.get(
-            GOOGLE_CLOUD_LANGUAGES_URL,
-            params={"key": self._api_key},
-            timeout=self._timeout,
-        )
+        response = self._request("get", GOOGLE_CLOUD_LANGUAGES_URL, timeout=self._timeout)
         if response.status_code == 200:
             return True
         if response.status_code in (400, 401, 403):

@@ -45,7 +45,7 @@ class GoogleCloudClientTests(unittest.TestCase):
         url = session.post.call_args.args[0]
         kwargs = session.post.call_args.kwargs
         self.assertEqual(url, GOOGLE_CLOUD_TRANSLATE_URL)
-        self.assertEqual(kwargs["params"], {"key": FAKE_KEY})
+        self.assertEqual(kwargs["headers"], {"X-goog-api-key": FAKE_KEY})
         self.assertEqual(
             kwargs["json"],
             {"q": "Hello & <world>", "source": "en", "target": "zh-TW", "format": "text"},
@@ -65,13 +65,50 @@ class GoogleCloudClientTests(unittest.TestCase):
         self.assertEqual(raised.exception.status_code, 429)
         self.assertNotIn(FAKE_KEY, str(raised.exception))
 
+    def test_key_travels_in_a_header_not_the_url(self):
+        session = Mock()
+        session.post.return_value = _response(200, {"data": {"translations": [{"translatedText": "x"}]}})
+        session.get.return_value = _response(200, {"data": {"languages": []}})
+        client = GoogleCloudTranslationClient(FAKE_KEY, timeout=4.0, session=session)
+
+        client.translate("Hello", "en", "ja")
+        client.validate()
+
+        for call in (session.post.call_args, session.get.call_args):
+            self.assertNotIn("params", call.kwargs)
+            self.assertEqual(call.kwargs["headers"], {"X-goog-api-key": FAKE_KEY})
+
+    def test_network_errors_keep_the_key_out_of_tracebacks(self):
+        import traceback
+        import requests
+
+        url = f"{GOOGLE_CLOUD_TRANSLATE_URL}?key={FAKE_KEY}&q=private-chat-7d"
+        for raised, category in ((requests.ConnectionError(f"Max retries exceeded with url: {url}"), None),
+                                 (requests.ConnectTimeout(f"timed out: {url}"), "timeout")):
+            with self.subTest(raised=type(raised).__name__):
+                session = Mock()
+                session.post.side_effect = raised
+                session.get.side_effect = raised
+                client = GoogleCloudTranslationClient(FAKE_KEY, timeout=4.0, session=session)
+                chat = "".join(["private", "-chat-7d"])
+                for call in (lambda: client.translate(chat, "en", "ja"), client.validate):
+                    try:
+                        call()
+                    except GoogleCloudTranslationError as error:
+                        logged = "".join(traceback.format_exception(error))
+                        self.assertEqual(getattr(error, "category", None), category)
+                    else:
+                        self.fail("GoogleCloudTranslationError not raised")
+                    self.assertNotIn(FAKE_KEY, logged)
+                    self.assertNotIn(chat, logged)
+
     def test_validate_lists_languages_with_the_key(self):
         session = Mock()
         session.get.return_value = _response(200, {"data": {"languages": [{"language": "en"}]}})
         client = GoogleCloudTranslationClient(FAKE_KEY, timeout=4.0, session=session)
 
         self.assertTrue(client.validate())
-        self.assertEqual(session.get.call_args.kwargs["params"], {"key": FAKE_KEY})
+        self.assertEqual(session.get.call_args.kwargs["headers"], {"X-goog-api-key": FAKE_KEY})
 
         session.get.return_value = _response(400, {"error": {"message": "API key not valid."}})
         self.assertFalse(client.validate())

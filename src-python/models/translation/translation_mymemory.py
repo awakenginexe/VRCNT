@@ -19,9 +19,12 @@ _SENTENCE_END = re.compile(r"[。！？!?.;；…]")
 class MyMemoryError(Exception):
     """Failure; status_code 429 marks the daily quota so it enters cooldown."""
 
-    def __init__(self, message: str, status_code: Optional[int] = None) -> None:
+    def __init__(
+        self, message: str, status_code: Optional[int] = None, category: Optional[str] = None
+    ) -> None:
         super().__init__(message)
         self.status_code = status_code
+        self.category = category
 
 
 def _byte_prefix(text: str, limit: int) -> int:
@@ -84,7 +87,13 @@ class MyMemoryClient:
             params["de"] = self.email
         if self.api_key:
             params["key"] = self.api_key
-        response = self._session.get(MYMEMORY_URL, params=params, timeout=timeout)
+        # The URL carries the chat text, email and key: never let it reach logs.
+        try:
+            response = self._session.get(MYMEMORY_URL, params=params, timeout=timeout)
+        except requests.Timeout:
+            raise MyMemoryError("MyMemory timed out", category="timeout") from None
+        except requests.RequestException as error:
+            raise MyMemoryError(f"MyMemory network error ({type(error).__name__})") from None
         if response.status_code != 200:
             raise MyMemoryError(f"MyMemory HTTP {response.status_code}", status_code=response.status_code)
         payload = response.json()

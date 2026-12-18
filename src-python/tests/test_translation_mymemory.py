@@ -80,6 +80,28 @@ class MyMemoryClientTests(unittest.TestCase):
 
         self.assertEqual(raised.exception.status_code, 403)
 
+    def test_network_errors_keep_email_key_and_text_out_of_tracebacks(self):
+        import traceback
+        import requests
+
+        url = "https://api.mymemory.translated.net/get?q=private-chat-7d&de=me%40example.com&key=fake-mymemory-key"
+        for raised, category in ((requests.ConnectionError(f"Max retries exceeded with url: {url}"), None),
+                                 (requests.ReadTimeout(f"Read timed out. url: {url}"), "timeout")):
+            with self.subTest(raised=type(raised).__name__):
+                session = Mock()
+                session.get.side_effect = raised
+                client = MyMemoryClient(email="me@example.com", api_key="fake-mymemory-key", session=session)
+                chat = "".join(["private", "-chat-7d"])
+                try:
+                    client.translate(chat, "en", "ja")
+                except MyMemoryError as error:
+                    logged = "".join(traceback.format_exception(error))
+                    self.assertEqual(getattr(error, "category", None), category)
+                else:
+                    self.fail("MyMemoryError not raised")
+                for secret in ("me@example.com", "me%40example.com", "fake-mymemory-key", chat):
+                    self.assertNotIn(secret, logged)
+
     def test_long_text_is_split_under_the_byte_limit_and_joined_in_order(self):
         sentence = "我们今天在这个世界里一起说话。"  # 15 chars, 45 bytes
         text = sentence * 23  # 1,035 bytes
