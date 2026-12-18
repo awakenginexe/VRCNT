@@ -411,8 +411,11 @@ class Translator:
         self.mymemory_client = MyMemoryClient(email=email or None, api_key=api_key or None)
 
     def authenticationGoogleCloudAuthKey(self, auth_key: str) -> Optional[bool]:
-        """True: key works. False: Google rejected it. None: could not check."""
-        self.google_cloud_client = None
+        """True: key works. False: Google rejected it. None: could not check.
+
+        Only a working key replaces the client, so a failed re-save keeps the
+        saved key translating.
+        """
         try:
             client = GoogleCloudTranslationClient(auth_key)
             if not client.validate():

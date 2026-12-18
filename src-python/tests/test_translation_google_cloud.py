@@ -177,16 +177,19 @@ class GoogleCloudTranslatorTests(unittest.TestCase):
         ) as client_class:
             client_class.return_value.validate.return_value = True
             self.assertTrue(self.translator.authenticationGoogleCloudAuthKey(FAKE_KEY))
-            self.assertIs(self.translator.google_cloud_client, client_class.return_value)
+            working = client_class.return_value
+            self.assertIs(self.translator.google_cloud_client, working)
 
+            # A rejected or unchecked new key leaves the saved, working key in use.
+            client_class.return_value = Mock()
             client_class.return_value.validate.return_value = False
-            self.assertIs(self.translator.authenticationGoogleCloudAuthKey(FAKE_KEY), False)
-            self.assertIsNone(self.translator.google_cloud_client)
+            self.assertIs(self.translator.authenticationGoogleCloudAuthKey("bad-key"), False)
+            self.assertIs(self.translator.google_cloud_client, working)
 
             # Network trouble is "could not check", not a rejected key.
             client_class.return_value.validate.side_effect = OSError("offline")
-            self.assertIsNone(self.translator.authenticationGoogleCloudAuthKey(FAKE_KEY))
-            self.assertIsNone(self.translator.google_cloud_client)
+            self.assertIsNone(self.translator.authenticationGoogleCloudAuthKey("bad-key"))
+            self.assertIs(self.translator.google_cloud_client, working)
 
 
 class GoogleCloudControllerTests(unittest.TestCase):
