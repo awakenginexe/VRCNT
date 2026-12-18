@@ -34,6 +34,7 @@ common_error:
     deepl_auth_key_invalid_length: "DeepL 인증 키의 문자 수가 잘못되었습니다."
     deepl_auth_key_failed_authentication: "인증키가 잘못되었거나 API 사용 제한이 상한에 도달했습니다."
     google_cloud_auth_key_failed_authentication: "Google Cloud Translation API 키가 거부되었거나 Cloud Translation API가 활성화되지 않았습니다."
+    mymemory_email_invalid: "올바른 이메일 주소를 입력하거나 비워 두세요."
 
     invalid_value_mic_record_timeout: "0 이상에서 '{{mic_phrase_timeout_label}}'보다 클 수 없습니다."
     invalid_value_mic_phrase_timeout: "0 이상에서 '{{mic_record_timeout_label}}'보다 작을 수 없습니다."
@@ -970,6 +971,13 @@ config_page:
         translation_compute_device:
             label: "AI 번역 처리 장치"
 
+        mymemory:
+            email:
+                label: "MyMemory 이메일 (선택)"
+                desc: "MyMemory는 무료이며 계정이 필요 없습니다. 이메일을 입력하면 하루 무료 한도가 늘어납니다. 이메일은 MyMemory에만 전송됩니다."
+            auth_key:
+                label: "MyMemory 키 (선택)"
+                desc: "MyMemory 계정 키가 있을 때만 입력하세요. 없으면 비워 두세요."
         google_cloud_auth_key:
             label: "Google Cloud API 키"
             desc: "본인의 Google Cloud Translation API 키를 사용합니다(요금은 본인 Google Cloud 계정에 청구됩니다). 사용할 때는 메인 화면의 {{translator}}를 Google Cloud API로 바꾸세요."

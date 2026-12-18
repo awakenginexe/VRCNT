@@ -37,6 +37,8 @@ class DeepSeekConfigTests(unittest.TestCase):
             {
                 "DeepL_API": None,
                 "Google_Cloud_API": None,
+                "MyMemory_Email": None,
+                "MyMemory_API": None,
                 "Plamo_API": None,
                 "Gemini_API": None,
                 "OpenAI_API": "existing-openai-key",

@@ -131,6 +131,10 @@ def writeRuntimeActivationProof(activation_context: dict, proof: dict) -> None:
         pipe.write(json.dumps(proof, separators=(",", ":")))
         pipe.write("\n")
 
+# A light check: the address is only passed to MyMemory to raise its free quota.
+_EMAIL_PATTERN = re.compile(r"[^@\s]+@[^@\s]+\.[^@\s]+")
+
+
 class Controller:
     def __init__(self) -> None:
         # typed attributes to satisfy static type checkers
@@ -4706,6 +4710,65 @@ class Controller:
         self.updateTranslationEngineAndEngineList()
         return {"status":200, "result":config.AUTH_KEYS[translator_name]}
 
+    @staticmethod
+    def _saveMyMemoryCredential(name: str, value) -> None:
+        auth_keys = config.AUTH_KEYS
+        auth_keys[name] = value
+        config.AUTH_KEYS = auth_keys
+        model.setTranslatorMyMemoryCredentials(
+            config.AUTH_KEYS["MyMemory_Email"],
+            config.AUTH_KEYS["MyMemory_API"],
+        )
+
+    @staticmethod
+    def getMyMemoryEmail(*args, **kwargs) -> dict:
+        return {"status":200, "result":config.AUTH_KEYS["MyMemory_Email"]}
+
+    def setMyMemoryEmail(self, data, *args, **kwargs) -> dict:
+        printLog("Set MyMemory Email")
+        try:
+            data = "" if data is None else str(data).strip()
+            if data and not _EMAIL_PATTERN.fullmatch(data):
+                return VRCTError.create_error_response(
+                    ErrorCode.VALIDATION_MYMEMORY_EMAIL,
+                    data=config.AUTH_KEYS["MyMemory_Email"]
+                )
+            self._saveMyMemoryCredential("MyMemory_Email", data or None)
+            response = {"status":200, "result":config.AUTH_KEYS["MyMemory_Email"]}
+        except Exception as e:
+            errorLogging()
+            response = VRCTError.create_exception_error_response(
+                e,
+                data=config.AUTH_KEYS["MyMemory_Email"]
+            )
+        return response
+
+    def delMyMemoryEmail(self, *args, **kwargs) -> dict:
+        self._saveMyMemoryCredential("MyMemory_Email", None)
+        return {"status":200, "result":config.AUTH_KEYS["MyMemory_Email"]}
+
+    @staticmethod
+    def getMyMemoryAuthKey(*args, **kwargs) -> dict:
+        return {"status":200, "result":config.AUTH_KEYS["MyMemory_API"]}
+
+    def setMyMemoryAuthKey(self, data, *args, **kwargs) -> dict:
+        printLog("Set MyMemory AuthKey")
+        try:
+            data = "" if data is None else str(data).strip()
+            self._saveMyMemoryCredential("MyMemory_API", data or None)
+            response = {"status":200, "result":config.AUTH_KEYS["MyMemory_API"]}
+        except Exception as e:
+            errorLogging()
+            response = VRCTError.create_exception_error_response(
+                e,
+                data=config.AUTH_KEYS["MyMemory_API"]
+            )
+        return response
+
+    def delMyMemoryAuthKey(self, *args, **kwargs) -> dict:
+        self._saveMyMemoryCredential("MyMemory_API", None)
+        return {"status":200, "result":config.AUTH_KEYS["MyMemory_API"]}
+
     def getPlamoAuthKey(self, *args, **kwargs) -> dict:
         return {"status":200, "result":config.AUTH_KEYS["Plamo_API"]}
 
@@ -7325,7 +7388,7 @@ class Controller:
         )
 
     def _applyFastStartupTranslationStatus(self, connected_network: bool, ctranslate2_available: bool) -> None:
-        online_engines = {"Google", "Bing", "Papago", "DeepL"}
+        online_engines = {"Google", "Bing", "Papago", "DeepL", "MyMemory"}
         for engine in config.SELECTABLE_TRANSLATION_ENGINE_STATUS.keys():
             if engine == "CTranslate2":
                 config.SELECTABLE_TRANSLATION_ENGINE_STATUS[engine] = ctranslate2_available
@@ -7401,6 +7464,12 @@ class Controller:
                                     status = True
                                 else:
                                     auth_key_invalid = True
+                        case "MyMemory":
+                            model.setTranslatorMyMemoryCredentials(
+                                config.AUTH_KEYS["MyMemory_Email"],
+                                config.AUTH_KEYS["MyMemory_API"],
+                            )
+                            status = connected_network is True
                         case "Google_Cloud_API":
                             # Offline is not a rejected key: keep the saved key.
                             if config.AUTH_KEYS[engine] is None or connected_network is not True:

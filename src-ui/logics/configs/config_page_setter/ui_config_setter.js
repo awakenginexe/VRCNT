@@ -275,6 +275,23 @@ export const SETTINGS_ARRAY = [
         logics_template_id: "get_set_delete",
         base_endpoint_name: "google_cloud_auth_key",
     },
+    // MyMemory (both optional)
+    {
+        Category: "Translation",
+        Base_Name: "MyMemoryEmail",
+        default_value: "",
+        ui_template_id: "input",
+        logics_template_id: "get_set_delete",
+        base_endpoint_name: "mymemory_email",
+    },
+    {
+        Category: "Translation",
+        Base_Name: "MyMemoryAuthKey",
+        default_value: "",
+        ui_template_id: "input",
+        logics_template_id: "get_set_delete",
+        base_endpoint_name: "mymemory_auth_key",
+    },
     // Plamo
     {
         Category: "Translation",

@@ -949,7 +949,7 @@ def _auth_keys_validator(val, inst):
         return None
 
     expected_keys = set(current)
-    legacy_optional_keys = {"DeepSeek_API", "Groq_Whisper_API", "Google_Cloud_API"}
+    legacy_optional_keys = {"DeepSeek_API", "Groq_Whisper_API", "Google_Cloud_API", "MyMemory_Email", "MyMemory_API"}
     received_keys = set(val)
     if not received_keys.issubset(expected_keys):
         return None
@@ -1502,6 +1502,8 @@ class Config:
         self._AUTH_KEYS = {
             "DeepL_API": None,
             "Google_Cloud_API": None,
+            "MyMemory_Email": None,
+            "MyMemory_API": None,
             "Plamo_API": None,
             "Gemini_API": None,
             "OpenAI_API": None,

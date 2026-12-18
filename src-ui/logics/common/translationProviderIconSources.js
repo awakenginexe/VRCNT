@@ -12,6 +12,7 @@ import openrouterIconSource from "../../views/assets/translation/openrouter.svg"
 import lmstudioIconSource from "../../views/assets/translation/lmstudio.svg";
 import ollamaIconSource from "../../views/assets/translation/ollama.svg";
 import localIconSource from "../../views/assets/transcription/local.svg";
+import webIconSource from "../../views/assets/translation.svg";
 
 export const TRANSLATION_PROVIDER_ICON_SOURCES = Object.freeze({
     ctranslate2: ctranslate2IconSource,
@@ -28,6 +29,7 @@ export const TRANSLATION_PROVIDER_ICON_SOURCES = Object.freeze({
     lmstudio: lmstudioIconSource,
     ollama: ollamaIconSource,
     local: localIconSource,
+    web: webIconSource,
 });
 
 export const getTranslationProviderIconSource = (provider) => (

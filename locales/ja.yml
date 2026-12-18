@@ -34,6 +34,7 @@ common_error:
     deepl_auth_key_invalid_length: "認証キーの文字数が間違っています。"
     deepl_auth_key_failed_authentication: "認証キーが間違っているか、API使用制限が上限に達しています。"
     google_cloud_auth_key_failed_authentication: "Google Cloud Translation の API キーが拒否されたか、Cloud Translation API が有効になっていません。"
+    mymemory_email_invalid: "正しいメールアドレスを入力するか、空欄にしてください。"
 
     invalid_value_mic_record_timeout: "0 以上で 「{{mic_phrase_timeout_label}}」 より大きくすることはできません。"
     invalid_value_mic_phrase_timeout: "0 以上で 「{{mic_record_timeout_label}}」 より小さくすることはできません。"
@@ -970,6 +971,13 @@ config_page:
         translation_compute_device:
             label: "AI翻訳の処理デバイス"
 
+        mymemory:
+            email:
+                label: "MyMemory メールアドレス（任意）"
+                desc: "MyMemory は無料でアカウント不要です。メールアドレスを入れると 1 日の無料上限が増えます。MyMemory にだけ送られます。"
+            auth_key:
+                label: "MyMemory キー（任意）"
+                desc: "MyMemory のアカウントキーがある場合だけ入力してください。なければ空欄のままで大丈夫です。"
         google_cloud_auth_key:
             label: "Google Cloud API キー"
             desc: "ご自身の Google Cloud Translation API キーを使います（料金はご自身の Google Cloud アカウントに請求されます）。使う時はメイン画面の{{translator}}を Google Cloud API に変更してください。"

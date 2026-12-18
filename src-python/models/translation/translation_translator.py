@@ -33,6 +33,7 @@ from utils import errorLogging, getBestComputeType
 from models.pipeline.pipeline_types import TranslationAttempt, TranslationStatus
 from models.chinese_script import to_traditional_chinese
 from models.translation.translation_google_cloud import GoogleCloudTranslationClient
+from models.translation.translation_mymemory import MyMemoryClient
 
 import warnings
 from typing import Any, Callable, Iterable, Optional, Tuple
@@ -105,6 +106,7 @@ class Translator:
     def __init__(self) -> None:
         self.deepl_client: Optional[DeepLClient] = None
         self.google_cloud_client: Any = None
+        self.mymemory_client = MyMemoryClient()
         self.plamo_client: Any = None
         self.gemini_client: Any = None
         self.openai_client: Any = None
@@ -404,6 +406,9 @@ class Translator:
             self.deepl_client = None
             result = False
         return result
+
+    def setMyMemoryCredentials(self, email: Optional[str], api_key: Optional[str]) -> None:
+        self.mymemory_client = MyMemoryClient(email=email or None, api_key=api_key or None)
 
     def authenticationGoogleCloudAuthKey(self, auth_key: str) -> Optional[bool]:
         """True: key works. False: Google rejected it. None: could not check."""
@@ -983,6 +988,10 @@ class Translator:
                             source_lang=source,
                             target_lang=target,
                         ).text
+            case "MyMemory":
+                result = self.mymemory_client.translate(
+                    message, source, target, timeout=timeout_seconds
+                )
             case "Google_Cloud_API":
                 if self.google_cloud_client is not None:
                     result = self.google_cloud_client.translate(

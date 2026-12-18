@@ -300,6 +300,13 @@ mapping = {
     "/set/data/google_cloud_auth_key": {"status": False, "variable":controller.setGoogleCloudAuthKey},
     "/delete/data/google_cloud_auth_key": {"status": False, "variable":controller.delGoogleCloudAuthKey},
 
+    "/get/data/mymemory_email": {"status": False, "variable":controller.getMyMemoryEmail},
+    "/set/data/mymemory_email": {"status": False, "variable":controller.setMyMemoryEmail},
+    "/delete/data/mymemory_email": {"status": False, "variable":controller.delMyMemoryEmail},
+    "/get/data/mymemory_auth_key": {"status": False, "variable":controller.getMyMemoryAuthKey},
+    "/set/data/mymemory_auth_key": {"status": False, "variable":controller.setMyMemoryAuthKey},
+    "/delete/data/mymemory_auth_key": {"status": False, "variable":controller.delMyMemoryAuthKey},
+
     "/get/data/selectable_plamo_model_list": {"status": False, "variable":controller.getPlamoModelList},
     "/get/data/selected_plamo_model": {"status": False, "variable":controller.getPlamoModel},
     "/set/data/selected_plamo_model": {"status": False, "variable":controller.setPlamoModel},

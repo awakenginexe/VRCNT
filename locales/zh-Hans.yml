@@ -34,6 +34,7 @@ common_error:
     deepl_auth_key_invalid_length: "授权密钥字符数错误。"
     deepl_auth_key_failed_authentication: "授权密钥错误或已达API使用上限。"
     google_cloud_auth_key_failed_authentication: "Google Cloud Translation API 密钥被拒绝，或未启用 Cloud Translation API。"
+    mymemory_email_invalid: "请输入有效的邮箱地址，或留空。"
 
     invalid_value_mic_record_timeout: "数值应为 0 至 「{{mic_phrase_timeout_label}}」"
     invalid_value_mic_phrase_timeout: "转录间隔时间大于0秒且不能小于「{{mic_record_timeout_label}}」"
@@ -970,6 +971,13 @@ config_page:
         translation_compute_device:
             label: "AI 翻译的处理设备"
 
+        mymemory:
+            email:
+                label: "MyMemory 邮箱（可选）"
+                desc: "MyMemory 免费且无需账号。填写邮箱可提高每日免费额度，邮箱只会发送给 MyMemory。"
+            auth_key:
+                label: "MyMemory 密钥（可选）"
+                desc: "仅在你有 MyMemory 账号密钥时填写，否则留空即可。"
         google_cloud_auth_key:
             label: "Google Cloud API 密钥"
             desc: "使用你自己的 Google Cloud Translation API 密钥（费用计入你的 Google Cloud 账号）。使用时请将主界面的{{translator}}改为 Google Cloud API。"

@@ -20,6 +20,7 @@ import { CTranslate2ComputeDevice } from "../translation_models/CTranslate2Compu
 import {
     deepl_auth_key_url,
     google_cloud_auth_key_url,
+    mymemory_url,
     plamo_auth_key_url,
     gemini_auth_key_url,
     openai_auth_key_url,
@@ -54,6 +55,10 @@ export const CloudTranslationProviders = () => {
 
             <div className={styles.provider_group} data-provider="google_cloud">
                 <GoogleCloudAuthKey_Box />
+            </div>
+
+            <div className={styles.provider_group} data-provider="mymemory">
+                <MyMemory_Box />
             </div>
 
             <div className={styles.provider_group} data-provider="plamo">
@@ -213,6 +218,53 @@ const GoogleCloudAuthKey_Box = () => {
             onChangeFunction={onChangeFunction}
             saveFunction={saveFunction}
         />
+    );
+};
+
+const MyMemory_Box = () => {
+    const { t } = useI18n();
+    const {
+        currentMyMemoryEmail, setMyMemoryEmail, deleteMyMemoryEmail,
+        currentMyMemoryAuthKey, setMyMemoryAuthKey, deleteMyMemoryAuthKey,
+    } = useTranslation();
+
+    const email = useSaveButtonLogic({
+        variable: currentMyMemoryEmail.data,
+        state: currentMyMemoryEmail.state,
+        setFunction: setMyMemoryEmail,
+        deleteFunction: deleteMyMemoryEmail,
+    });
+
+    const authKey = useSaveButtonLogic({
+        variable: currentMyMemoryAuthKey.data,
+        state: currentMyMemoryAuthKey.state,
+        setFunction: setMyMemoryAuthKey,
+        deleteFunction: deleteMyMemoryAuthKey,
+    });
+
+    return (
+        <>
+            <AuthKeyContainer
+                label={t("config_page.translation.mymemory.email.label")}
+                desc={t("config_page.translation.mymemory.email.desc")}
+                webpage_url={mymemory_url}
+                open_webpage_label={t("config_page.common.open_auth_key_webpage")}
+                variable={email.variable}
+                state={currentMyMemoryEmail.state}
+                onChangeFunction={email.onChangeFunction}
+                saveFunction={email.saveFunction}
+            />
+            <AuthKeyContainer
+                label={t("config_page.translation.mymemory.auth_key.label")}
+                desc={t("config_page.translation.mymemory.auth_key.desc")}
+                webpage_url={mymemory_url}
+                open_webpage_label={t("config_page.common.open_auth_key_webpage")}
+                variable={authKey.variable}
+                state={currentMyMemoryAuthKey.state}
+                onChangeFunction={authKey.onChangeFunction}
+                saveFunction={authKey.saveFunction}
+            />
+        </>
     );
 };
 

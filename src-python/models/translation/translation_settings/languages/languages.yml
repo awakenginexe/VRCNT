@@ -223,6 +223,14 @@ Google_Cloud_API:
   source: *google_langs
   target: *google_langs
 
+# MyMemory takes ISO codes and wants a region for Chinese.
+MyMemory:
+  source: &mymemory_langs
+    <<: *google_langs
+    Chinese Simplified: zh-CN
+    Javanese: jv
+  target: *mymemory_langs
+
 Bing:
   source: &bing_langs
     Japanese: ja

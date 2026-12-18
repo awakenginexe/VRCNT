@@ -382,6 +382,6 @@ if __name__ == "__main__":
 
 
 def redact_endpoint_payload(endpoint, payload):
-    if isinstance(endpoint, str) and endpoint.endswith(("_auth_key", "/websocket_token")):
+    if isinstance(endpoint, str) and endpoint.endswith(("_auth_key", "_email", "/websocket_token")):
         return "[redacted]"
     return payload

@@ -65,6 +65,7 @@ class ErrorCode(str, Enum):
     VALIDATION_SPEAKER_MAX_PHRASES = "VALIDATION_SPEAKER_MAX_PHRASES"
     VALIDATION_MIC_PHRASE_MODE = "VALIDATION_MIC_PHRASE_MODE"
     VALIDATION_SPEAKER_PHRASE_MODE = "VALIDATION_SPEAKER_PHRASE_MODE"
+    VALIDATION_MYMEMORY_EMAIL = "VALIDATION_MYMEMORY_EMAIL"
     VALIDATION_INVALID_IP = "VALIDATION_INVALID_IP"
     VALIDATION_CANNOT_SET_IP = "VALIDATION_CANNOT_SET_IP"
     
@@ -350,6 +351,12 @@ ERROR_METADATA: Dict[ErrorCode, Dict[str, Any]] = {
     ErrorCode.VALIDATION_SPEAKER_PHRASE_MODE: {
         "category": ErrorCategory.VALIDATION,
         "message": "Speaker phrase mode must be auto or manual",
+        "severity": "warning",
+        "user_action_required": True,
+    },
+    ErrorCode.VALIDATION_MYMEMORY_EMAIL: {
+        "category": ErrorCategory.VALIDATION,
+        "message": "MyMemory email address is not valid",
         "severity": "warning",
         "user_action_required": True,
     },
@@ -732,6 +739,9 @@ ENDPOINT_ERROR_MAPPING: Dict[str, Dict[str, ErrorCode]] = {
     },
     "/set/data/google_cloud_auth_key": {
         "FAILED": ErrorCode.AUTH_GOOGLE_CLOUD_FAILED,
+    },
+    "/set/data/mymemory_email": {
+        "INVALID": ErrorCode.VALIDATION_MYMEMORY_EMAIL,
     },
     "/set/data/plamo_auth_key": {
         "LENGTH": ErrorCode.AUTH_PLAMO_LENGTH,

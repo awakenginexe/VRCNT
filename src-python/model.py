@@ -1194,6 +1194,10 @@ class Model:
         self.ensure_initialized()
         return self.translator.authenticationGoogleCloudAuthKey(auth_key)
 
+    def setTranslatorMyMemoryCredentials(self, email, api_key) -> None:
+        self.ensure_initialized()
+        self.translator.setMyMemoryCredentials(email, api_key)
+
     def authenticationTranslatorPlamoAuthKey(self, auth_key: str) -> bool:
         result = self.translator.authenticationPlamoAuthKey(auth_key, root_path=config.PATH_LOCAL)
         return result
