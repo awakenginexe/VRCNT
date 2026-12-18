@@ -267,12 +267,13 @@ export const LanguageSelector = ({ title, onClickFunction, selectorType }) => {
     }, [currentSelectableLanguageList.data, query]);
 
     const groupLanguagesByFirstLetter = (languages) => {
-        return languages.reduce((acc, { language, country }) => {
-            const firstLetter = language[0].toUpperCase();
+        return languages.reduce((acc, languageData) => {
+            const firstLetter = languageData.language[0].toUpperCase();
             if (!acc[firstLetter]) {
                 acc[firstLetter] = [];
             }
-            acc[firstLetter].push({ language, country });
+            // Keep the whole entry: support checks read fields like bing_supported.
+            acc[firstLetter].push(languageData);
             return acc;
         }, {});
     };
