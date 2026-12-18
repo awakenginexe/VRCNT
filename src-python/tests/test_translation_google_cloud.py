@@ -242,6 +242,19 @@ class GoogleCloudControllerTests(unittest.TestCase):
         self.assertEqual(response["result"]["error_code"], "AUTH_GOOGLE_CLOUD_FAILED")
         self.assertIsNone(fake_config.AUTH_KEYS["Google_Cloud_API"])
 
+    def test_unchecked_key_says_google_could_not_be_reached(self):
+        fake_config, fake_model = self._config(), Mock()
+        fake_model.authenticationTranslatorGoogleCloudAuthKey.return_value = None
+        controller = self._controller()
+
+        with patch.object(controller_module, "config", fake_config), \
+                patch.object(controller_module, "model", fake_model):
+            response = controller.setGoogleCloudAuthKey(FAKE_KEY)
+
+        self.assertEqual(response["status"], 400)
+        self.assertEqual(response["result"]["error_code"], "CONNECTION_GOOGLE_CLOUD_FAILED")
+        self.assertIsNone(fake_config.AUTH_KEYS["Google_Cloud_API"])
+
     def test_delete_clears_the_key_and_disables_the_engine(self):
         fake_config = self._config()
         fake_config.AUTH_KEYS["Google_Cloud_API"] = FAKE_KEY

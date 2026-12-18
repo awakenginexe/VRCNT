@@ -34,6 +34,7 @@ common_error:
     deepl_auth_key_invalid_length: "ความยาวของ DeepL Auth Key ไม่ถูกต้อง"
     deepl_auth_key_failed_authentication: "Auth Key ไม่ถูกต้อง หรือถึงขีดจำกัดการใช้งาน API"
     google_cloud_auth_key_failed_authentication: "คีย์ API ของ Google Cloud Translation ถูกปฏิเสธ หรือยังไม่ได้เปิดใช้ Cloud Translation API"
+    google_cloud_auth_key_unchecked: "ตรวจสอบคีย์ API ของ Google Cloud Translation ไม่ได้ ตรวจสอบการเชื่อมต่อ การเปิดใช้การเรียกเก็บเงิน และการเปิดใช้ Cloud Translation API แล้วบันทึกอีกครั้ง"
     mymemory_email_invalid: "กรอกอีเมลที่ถูกต้อง หรือเว้นว่างไว้"
 
     invalid_value_mic_record_timeout: "ค่านี้ต้องไม่มากกว่า '{{mic_phrase_timeout_label}}' และต้องเป็น 0 ขึ้นไป"

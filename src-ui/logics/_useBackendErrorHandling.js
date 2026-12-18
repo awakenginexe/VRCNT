@@ -315,6 +315,10 @@ export const _useBackendErrorHandling = () => {
                 updateMyMemoryEmail(data);
                 showNotification_Error(t("common_error.mymemory_email_invalid"), { category_id: error_code });
                 return;
+            case "CONNECTION_GOOGLE_CLOUD_FAILED":
+                updateGoogleCloudAuthKey(data);
+                showNotification_Error(t("common_error.google_cloud_auth_key_unchecked"), { category_id: error_code });
+                return;
             case "AUTH_GOOGLE_CLOUD_FAILED":
                 updateGoogleCloudAuthKey(data);
                 showNotification_Error(t("common_error.google_cloud_auth_key_failed_authentication"), { category_id: error_code });

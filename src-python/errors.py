@@ -107,6 +107,7 @@ class ErrorCode(str, Enum):
     # ============================================================================
     CONNECTION_LMSTUDIO_FAILED = "CONNECTION_LMSTUDIO_FAILED"
     CONNECTION_OLLAMA_FAILED = "CONNECTION_OLLAMA_FAILED"
+    CONNECTION_GOOGLE_CLOUD_FAILED = "CONNECTION_GOOGLE_CLOUD_FAILED"
     CONNECTION_LMSTUDIO_URL_INVALID = "CONNECTION_LMSTUDIO_URL_INVALID"
     
     # ============================================================================
@@ -543,6 +544,12 @@ ERROR_METADATA: Dict[ErrorCode, Dict[str, Any]] = {
     ErrorCode.CONNECTION_OLLAMA_FAILED: {
         "category": ErrorCategory.CONNECTION,
         "message": "Cannot connect to ollama server",
+        "severity": "error",
+        "user_action_required": True,
+    },
+    ErrorCode.CONNECTION_GOOGLE_CLOUD_FAILED: {
+        "category": ErrorCategory.CONNECTION,
+        "message": "Could not check the Google Cloud Translation API key",
         "severity": "error",
         "user_action_required": True,
     },

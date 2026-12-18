@@ -68,3 +68,20 @@ test("all locales describe the Google Cloud key and its failure", () => {
         assert.ok(data.common_error.google_cloud_auth_key_failed_authentication?.trim(), locale);
     }
 });
+
+test("an unchecked key restores the field and says Google could not be reached", () => {
+    const source = fs.readFileSync(
+        path.join(root, "src-ui", "logics", "_useBackendErrorHandling.js"),
+        "utf8",
+    );
+    const start = source.indexOf('case "CONNECTION_GOOGLE_CLOUD_FAILED":');
+    assert.notEqual(start, -1);
+    const handler = source.slice(start, source.indexOf("return;", start));
+    assert.match(handler, /updateGoogleCloudAuthKey\(data\)/);
+    assert.match(handler, /common_error\.google_cloud_auth_key_unchecked/);
+
+    for (const locale of ["en", "ja", "ko", "th", "zh-Hans", "zh-Hant"]) {
+        const data = yaml.load(fs.readFileSync(path.join(root, "locales", `${locale}.yml`), "utf8"));
+        assert.ok(data.common_error.google_cloud_auth_key_unchecked?.trim(), locale);
+    }
+});

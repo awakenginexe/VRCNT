@@ -4681,7 +4681,8 @@ class Controller:
         translator_name = "Google_Cloud_API"
         try:
             data = str(data).strip()
-            if data and model.authenticationTranslatorGoogleCloudAuthKey(auth_key=data) is True:
+            checked = model.authenticationTranslatorGoogleCloudAuthKey(auth_key=data) if data else False
+            if checked is True:
                 auth_keys = config.AUTH_KEYS
                 auth_keys[translator_name] = data
                 config.AUTH_KEYS = auth_keys
@@ -4689,8 +4690,9 @@ class Controller:
                 self.updateTranslationEngineAndEngineList()
                 response = {"status":200, "result":config.AUTH_KEYS[translator_name]}
             else:
+                # None: Google could not be reached or would not say (billing, API off).
                 response = VRCTError.create_error_response(
-                    ErrorCode.AUTH_GOOGLE_CLOUD_FAILED,
+                    ErrorCode.CONNECTION_GOOGLE_CLOUD_FAILED if checked is None else ErrorCode.AUTH_GOOGLE_CLOUD_FAILED,
                     data=config.AUTH_KEYS[translator_name]
                 )
         except Exception as e:

@@ -34,6 +34,7 @@ common_error:
     deepl_auth_key_invalid_length: "授权密钥字符数错误。"
     deepl_auth_key_failed_authentication: "授权密钥错误或已达API使用上限。"
     google_cloud_auth_key_failed_authentication: "Google Cloud Translation API 密钥被拒绝，或未启用 Cloud Translation API。"
+    google_cloud_auth_key_unchecked: "无法验证 Google Cloud Translation API 密钥。请检查网络连接、是否已启用结算以及 Cloud Translation API，然后重新保存。"
     mymemory_email_invalid: "请输入有效的邮箱地址，或留空。"
 
     invalid_value_mic_record_timeout: "数值应为 0 至 「{{mic_phrase_timeout_label}}」"

@@ -34,6 +34,7 @@ common_error:
     deepl_auth_key_invalid_length: "DeepL 인증 키의 문자 수가 잘못되었습니다."
     deepl_auth_key_failed_authentication: "인증키가 잘못되었거나 API 사용 제한이 상한에 도달했습니다."
     google_cloud_auth_key_failed_authentication: "Google Cloud Translation API 키가 거부되었거나 Cloud Translation API가 활성화되지 않았습니다."
+    google_cloud_auth_key_unchecked: "Google Cloud Translation API 키를 확인할 수 없습니다. 연결 상태, 결제 사용 여부, Cloud Translation API 사용 설정을 확인한 뒤 다시 저장하세요."
     mymemory_email_invalid: "올바른 이메일 주소를 입력하거나 비워 두세요."
 
     invalid_value_mic_record_timeout: "0 이상에서 '{{mic_phrase_timeout_label}}'보다 클 수 없습니다."
