@@ -122,6 +122,28 @@ class MyMemoryClientTests(unittest.TestCase):
         self.assertTrue(all(q.endswith("。") for q in sent))
         self.assertEqual(result, "".join(f"[{i}]" for i in range(1, len(sent) + 1)))
 
+    def test_split_message_shares_one_timeout(self):
+        import models.translation.translation_mymemory as mymemory_module
+
+        clock = [100.0]
+        timeouts = []
+
+        def slow_get(url, params, timeout):
+            timeouts.append(timeout)
+            clock[0] += 2.0
+            return _ok("x")
+
+        session = Mock()
+        session.get.side_effect = slow_get
+        text = " ".join(["word"] * 300)  # four pieces
+
+        with patch.object(mymemory_module, "monotonic", lambda: clock[0]):
+            with self.assertRaises(MyMemoryError) as raised:
+                MyMemoryClient(session=session).translate(text, "en", "ja", timeout=5.0)
+
+        self.assertEqual(raised.exception.category, "timeout")
+        self.assertEqual(timeouts, [5.0, 3.0, 1.0])
+
     def test_long_text_without_punctuation_splits_at_spaces(self):
         text = " ".join(["word"] * 200)  # 999 bytes
         session = Mock()

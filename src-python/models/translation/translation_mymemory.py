@@ -6,6 +6,7 @@ so longer messages are split at sentence ends or spaces.
 """
 
 import re
+from time import monotonic
 from typing import Any, List, Optional, Tuple
 
 import requests
@@ -106,9 +107,14 @@ class MyMemoryClient:
         return translated
 
     def translate(self, text: str, source: str, target: str, timeout: Optional[float] = None) -> str:
-        timeout = self._timeout if timeout is None else timeout
-        return "".join(
-            self._translate_piece(piece, source, target, timeout) + separator
-            for piece, separator in split_query(text)
-            if piece or separator
-        )
+        # One deadline for the whole message, however many pieces it splits into.
+        deadline = monotonic() + (self._timeout if timeout is None else timeout)
+        parts = []
+        for piece, separator in split_query(text):
+            if not (piece or separator):
+                continue
+            remaining = deadline - monotonic()
+            if remaining <= 0:
+                raise MyMemoryError("MyMemory timed out", category="timeout")
+            parts.append(self._translate_piece(piece, source, target, remaining) + separator)
+        return "".join(parts)
