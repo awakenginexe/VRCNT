@@ -93,7 +93,8 @@
         border-color: rgba(167, 139, 250, 0.28);
     }
 
-    &[data-tier="thai"] {
+    &[data-tier="thai"],
+    &[data-tier="chinese"] {
         background: rgba(245, 158, 11, 0.14);
         color: #fbbf24;
         border-color: rgba(245, 158, 11, 0.28);
