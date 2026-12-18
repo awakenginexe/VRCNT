@@ -1190,6 +1190,10 @@ class Model:
         result = self.translator.authenticationDeepLAuthKey(auth_key)
         return result
 
+    def authenticationTranslatorGoogleCloudAuthKey(self, auth_key: str):
+        self.ensure_initialized()
+        return self.translator.authenticationGoogleCloudAuthKey(auth_key)
+
     def authenticationTranslatorPlamoAuthKey(self, auth_key: str) -> bool:
         result = self.translator.authenticationPlamoAuthKey(auth_key, root_path=config.PATH_LOCAL)
         return result

@@ -73,6 +73,7 @@ class ErrorCode(str, Enum):
     # ============================================================================
     AUTH_DEEPL_LENGTH = "AUTH_DEEPL_LENGTH"
     AUTH_DEEPL_FAILED = "AUTH_DEEPL_FAILED"
+    AUTH_GOOGLE_CLOUD_FAILED = "AUTH_GOOGLE_CLOUD_FAILED"
     AUTH_PLAMO_LENGTH = "AUTH_PLAMO_LENGTH"
     AUTH_PLAMO_FAILED = "AUTH_PLAMO_FAILED"
     AUTH_GEMINI_LENGTH = "AUTH_GEMINI_LENGTH"
@@ -381,6 +382,12 @@ ERROR_METADATA: Dict[ErrorCode, Dict[str, Any]] = {
     ErrorCode.AUTH_DEEPL_FAILED: {
         "category": ErrorCategory.AUTH,
         "message": "Authentication failure of deepL auth key",
+        "severity": "error",
+        "user_action_required": True,
+    },
+    ErrorCode.AUTH_GOOGLE_CLOUD_FAILED: {
+        "category": ErrorCategory.AUTH,
+        "message": "Google Cloud Translation rejected the API key",
         "severity": "error",
         "user_action_required": True,
     },
@@ -722,6 +729,9 @@ ENDPOINT_ERROR_MAPPING: Dict[str, Dict[str, ErrorCode]] = {
     "/set/data/deepl_auth_key": {
         "LENGTH": ErrorCode.AUTH_DEEPL_LENGTH,
         "FAILED": ErrorCode.AUTH_DEEPL_FAILED,
+    },
+    "/set/data/google_cloud_auth_key": {
+        "FAILED": ErrorCode.AUTH_GOOGLE_CLOUD_FAILED,
     },
     "/set/data/plamo_auth_key": {
         "LENGTH": ErrorCode.AUTH_PLAMO_LENGTH,

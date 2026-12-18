@@ -85,6 +85,7 @@ export const translator_status = [
     { id: "Papago", label: "Papago", is_available: false },
     { id: "DeepL", label: "DeepL", is_available: false },
     { id: "DeepL_API", label: `DeepL API`, is_available: false },
+    { id: "Google_Cloud_API", label: `Google Cloud API`, is_available: false },
     { id: "Plamo_API", label: `Plamo API`, is_available: false },
     { id: "Gemini_API", label: `Gemini API`, is_available: false },
     { id: "OpenAI_API", label: `OpenAI API`, is_available: false },
@@ -409,6 +410,7 @@ export const sensevoice_weight_type_status = [
 }));
 
 export const deepl_auth_key_url = "https://www.deepl.com/ja/your-account/keys";
+export const google_cloud_auth_key_url = "https://console.cloud.google.com/apis/credentials";
 export const plamo_auth_key_url = "https://plamo.preferredai.jp/api";
 export const gemini_auth_key_url = "https://aistudio.google.com/api-keys";
 export const openai_auth_key_url = "https://platform.openai.com/api-keys";

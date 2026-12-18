@@ -296,6 +296,10 @@ mapping = {
     "/set/data/deepl_auth_key": {"status": False, "variable":controller.setDeeplAuthKey},
     "/delete/data/deepl_auth_key": {"status": False, "variable":controller.delDeeplAuthKey},
 
+    "/get/data/google_cloud_auth_key": {"status": False, "variable":controller.getGoogleCloudAuthKey},
+    "/set/data/google_cloud_auth_key": {"status": False, "variable":controller.setGoogleCloudAuthKey},
+    "/delete/data/google_cloud_auth_key": {"status": False, "variable":controller.delGoogleCloudAuthKey},
+
     "/get/data/selectable_plamo_model_list": {"status": False, "variable":controller.getPlamoModelList},
     "/get/data/selected_plamo_model": {"status": False, "variable":controller.getPlamoModel},
     "/set/data/selected_plamo_model": {"status": False, "variable":controller.setPlamoModel},

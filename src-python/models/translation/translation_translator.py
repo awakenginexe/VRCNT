@@ -32,6 +32,7 @@ except Exception:
 from utils import errorLogging, getBestComputeType
 from models.pipeline.pipeline_types import TranslationAttempt, TranslationStatus
 from models.chinese_script import to_traditional_chinese
+from models.translation.translation_google_cloud import GoogleCloudTranslationClient
 
 import warnings
 from typing import Any, Callable, Iterable, Optional, Tuple
@@ -103,6 +104,7 @@ class Translator:
 
     def __init__(self) -> None:
         self.deepl_client: Optional[DeepLClient] = None
+        self.google_cloud_client: Any = None
         self.plamo_client: Any = None
         self.gemini_client: Any = None
         self.openai_client: Any = None
@@ -402,6 +404,19 @@ class Translator:
             self.deepl_client = None
             result = False
         return result
+
+    def authenticationGoogleCloudAuthKey(self, auth_key: str) -> Optional[bool]:
+        """True: key works. False: Google rejected it. None: could not check."""
+        self.google_cloud_client = None
+        try:
+            client = GoogleCloudTranslationClient(auth_key)
+            if not client.validate():
+                return False
+        except Exception:
+            errorLogging()
+            return None
+        self.google_cloud_client = client
+        return True
 
     def authenticationPlamoAuthKey(self, auth_key: str, root_path: str = None) -> bool:
         """Authenticate Plamo API with the provided key.
@@ -968,6 +983,11 @@ class Translator:
                             source_lang=source,
                             target_lang=target,
                         ).text
+            case "Google_Cloud_API":
+                if self.google_cloud_client is not None:
+                    result = self.google_cloud_client.translate(
+                        message, source, target, timeout=timeout_seconds
+                    )
             case "Plamo_API":
                 if self.plamo_client is not None:
                     result = self._translate_context_provider(

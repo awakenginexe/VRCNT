@@ -52,6 +52,7 @@ export const _useBackendErrorHandling = () => {
 
     const {
         updateDeepLAuthKey,
+        updateGoogleCloudAuthKey,
 
         updatePlamoAuthKey,
         updateSelectedPlamoModel,
@@ -308,6 +309,10 @@ export const _useBackendErrorHandling = () => {
             case "AUTH_DEEPL_FAILED":
                 updateDeepLAuthKey(data);
                 showNotification_Error(t("common_error.deepl_auth_key_failed_authentication"), { category_id: error_code });
+                return;
+            case "AUTH_GOOGLE_CLOUD_FAILED":
+                updateGoogleCloudAuthKey(data);
+                showNotification_Error(t("common_error.google_cloud_auth_key_failed_authentication"), { category_id: error_code });
                 return;
             case "AUTH_PLAMO_LENGTH":
             case "AUTH_PLAMO_FAILED":

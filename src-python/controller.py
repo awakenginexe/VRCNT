@@ -4668,6 +4668,44 @@ class Controller:
         self.updateTranslationEngineAndEngineList()
         return {"status":200, "result":config.AUTH_KEYS[translator_name]}
 
+    @staticmethod
+    def getGoogleCloudAuthKey(*args, **kwargs) -> dict:
+        return {"status":200, "result":config.AUTH_KEYS["Google_Cloud_API"]}
+
+    def setGoogleCloudAuthKey(self, data, *args, **kwargs) -> dict:
+        printLog("Set Google Cloud Auth Key")
+        translator_name = "Google_Cloud_API"
+        try:
+            data = str(data).strip()
+            if data and model.authenticationTranslatorGoogleCloudAuthKey(auth_key=data) is True:
+                auth_keys = config.AUTH_KEYS
+                auth_keys[translator_name] = data
+                config.AUTH_KEYS = auth_keys
+                config.SELECTABLE_TRANSLATION_ENGINE_STATUS[translator_name] = True
+                self.updateTranslationEngineAndEngineList()
+                response = {"status":200, "result":config.AUTH_KEYS[translator_name]}
+            else:
+                response = VRCTError.create_error_response(
+                    ErrorCode.AUTH_GOOGLE_CLOUD_FAILED,
+                    data=config.AUTH_KEYS[translator_name]
+                )
+        except Exception as e:
+            errorLogging()
+            response = VRCTError.create_exception_error_response(
+                e,
+                data=config.AUTH_KEYS[translator_name]
+            )
+        return response
+
+    def delGoogleCloudAuthKey(self, *args, **kwargs) -> dict:
+        translator_name = "Google_Cloud_API"
+        auth_keys = config.AUTH_KEYS
+        auth_keys[translator_name] = None
+        config.AUTH_KEYS = auth_keys
+        config.SELECTABLE_TRANSLATION_ENGINE_STATUS[translator_name] = False
+        self.updateTranslationEngineAndEngineList()
+        return {"status":200, "result":config.AUTH_KEYS[translator_name]}
+
     def getPlamoAuthKey(self, *args, **kwargs) -> dict:
         return {"status":200, "result":config.AUTH_KEYS["Plamo_API"]}
 
@@ -7363,6 +7401,15 @@ class Controller:
                                     status = True
                                 else:
                                     auth_key_invalid = True
+                        case "Google_Cloud_API":
+                            # Offline is not a rejected key: keep the saved key.
+                            if config.AUTH_KEYS[engine] is None or connected_network is not True:
+                                status = False
+                            else:
+                                checked = model.authenticationTranslatorGoogleCloudAuthKey(auth_key=config.AUTH_KEYS[engine])
+                                status = checked is True
+                                # Only a rejected key is cleared; a failed check keeps it.
+                                auth_key_invalid = checked is False
                         case "Plamo_API":
                             if config.AUTH_KEYS[engine] is None:
                                 status = False

@@ -218,6 +218,11 @@ Google:
     Frisian: fy
   target: *google_langs
 
+# Cloud Translation v2 takes the same codes as the Google web translator.
+Google_Cloud_API:
+  source: *google_langs
+  target: *google_langs
+
 Bing:
   source: &bing_langs
     Japanese: ja

@@ -266,6 +266,15 @@ export const SETTINGS_ARRAY = [
         logics_template_id: "get_set_delete",
         base_endpoint_name: "deepl_auth_key",
     },
+    // Google Cloud Translation
+    {
+        Category: "Translation",
+        Base_Name: "GoogleCloudAuthKey",
+        default_value: "",
+        ui_template_id: "input",
+        logics_template_id: "get_set_delete",
+        base_endpoint_name: "google_cloud_auth_key",
+    },
     // Plamo
     {
         Category: "Translation",

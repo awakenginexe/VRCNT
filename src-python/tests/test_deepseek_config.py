@@ -36,6 +36,7 @@ class DeepSeekConfigTests(unittest.TestCase):
             normalized,
             {
                 "DeepL_API": None,
+                "Google_Cloud_API": None,
                 "Plamo_API": None,
                 "Gemini_API": None,
                 "OpenAI_API": "existing-openai-key",

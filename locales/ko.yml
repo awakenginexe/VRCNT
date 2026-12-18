@@ -33,6 +33,7 @@ common_error:
     translation_rate_limited: "{{engines}} 사용량이 제한되었습니다. {{seconds}}초 후 다음 번역에서 자동으로 다시 테스트합니다."
     deepl_auth_key_invalid_length: "DeepL 인증 키의 문자 수가 잘못되었습니다."
     deepl_auth_key_failed_authentication: "인증키가 잘못되었거나 API 사용 제한이 상한에 도달했습니다."
+    google_cloud_auth_key_failed_authentication: "Google Cloud Translation API 키가 거부되었거나 Cloud Translation API가 활성화되지 않았습니다."
 
     invalid_value_mic_record_timeout: "0 이상에서 '{{mic_phrase_timeout_label}}'보다 클 수 없습니다."
     invalid_value_mic_phrase_timeout: "0 이상에서 '{{mic_record_timeout_label}}'보다 작을 수 없습니다."
@@ -969,6 +970,9 @@ config_page:
         translation_compute_device:
             label: "AI 번역 처리 장치"
 
+        google_cloud_auth_key:
+            label: "Google Cloud API 키"
+            desc: "본인의 Google Cloud Translation API 키를 사용합니다(요금은 본인 Google Cloud 계정에 청구됩니다). 사용할 때는 메인 화면의 {{translator}}를 Google Cloud API로 바꾸세요."
         deepl_auth_key:
             label: "DeepL 인증키"
             desc: "사용시 메인화면에 있는 {{translator}}를 DeepL_API로 변경해 주세요.\n지원하지 않는 언어도 있습니다."

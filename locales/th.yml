@@ -33,6 +33,7 @@ common_error:
     translation_rate_limited: "{{engines}} ถูกจำกัดอัตรา ระบบจะทดสอบอีกครั้งอัตโนมัติกับคำแปลถัดไปใน {{seconds}} วินาที"
     deepl_auth_key_invalid_length: "ความยาวของ DeepL Auth Key ไม่ถูกต้อง"
     deepl_auth_key_failed_authentication: "Auth Key ไม่ถูกต้อง หรือถึงขีดจำกัดการใช้งาน API"
+    google_cloud_auth_key_failed_authentication: "คีย์ API ของ Google Cloud Translation ถูกปฏิเสธ หรือยังไม่ได้เปิดใช้ Cloud Translation API"
 
     invalid_value_mic_record_timeout: "ค่านี้ต้องไม่มากกว่า '{{mic_phrase_timeout_label}}' และต้องเป็น 0 ขึ้นไป"
     invalid_value_mic_phrase_timeout: "ค่านี้ต้องไม่ต่ำกว่า '{{mic_record_timeout_label}}' และต้องเป็น 0 ขึ้นไป"
@@ -969,6 +970,9 @@ config_page:
         translation_compute_device:
             label: "อุปกรณ์ประมวลผลสำหรับการแปลด้วย AI"
 
+        google_cloud_auth_key:
+            label: "คีย์ Google Cloud API"
+            desc: "ใช้คีย์ API ของ Google Cloud Translation ของคุณเอง (ค่าใช้จ่ายเรียกเก็บจากบัญชี Google Cloud ของคุณ) เมื่อต้องการใช้ ให้เปลี่ยน {{translator}} บนหน้าจอหลักเป็น Google Cloud API"
         deepl_auth_key:
             label: "DeepL Auth Key"
             desc: "เมื่อต้องการใช้งาน โปรดเปลี่ยน {{translator}} บนหน้าหลักเป็น DeepL_API ※บางภาษาอาจไม่รองรับ"
