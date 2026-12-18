@@ -113,6 +113,16 @@ class GoogleCloudClientTests(unittest.TestCase):
         session.get.return_value = _response(400, {"error": {"message": "API key not valid."}})
         self.assertFalse(client.validate())
 
+    def test_billing_or_api_403_is_not_a_rejected_key(self):
+        session = Mock()
+        session.get.return_value = _response(403, {"error": {"message": "Billing is disabled."}})
+        client = GoogleCloudTranslationClient(FAKE_KEY, timeout=4.0, session=session)
+
+        # 403 means billing, API enablement or key restrictions: fixable without a new key.
+        with self.assertRaises(GoogleCloudTranslationError) as raised:
+            client.validate()
+        self.assertEqual(raised.exception.status_code, 403)
+
     def test_validate_raises_when_the_key_cannot_be_checked(self):
         session = Mock()
         session.get.return_value = _response(503, {"error": {"message": "Backend unavailable"}})

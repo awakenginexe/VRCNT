@@ -74,6 +74,7 @@ class GoogleCloudTranslationClient:
         response = self._request("get", GOOGLE_CLOUD_LANGUAGES_URL, timeout=self._timeout)
         if response.status_code == 200:
             return True
-        if response.status_code in (400, 401, 403):
+        # 403 is billing, API enablement or key restrictions: fixable without a new key.
+        if response.status_code in (400, 401):
             return False
         raise self._error(response)
