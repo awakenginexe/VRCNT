@@ -226,11 +226,11 @@ export const getPresetForModel = (modelId) => (
 
 export const MODEL_FILTER_CATEGORIES = [
     { id: "all", labelKey: "main_page.models_hub.filter_all", fallback: "All Models" },
-    { id: "cpu", labelKey: "main_page.models_hub.filter_cpu", fallback: "⚡ CPU Friendly" },
-    { id: "gpu", labelKey: "main_page.models_hub.filter_gpu", fallback: "🚀 GPU Accelerated" },
-    { id: "cloud", labelKey: "main_page.models_hub.filter_cloud", fallback: "☁️ Cloud Zero-Load" },
-    { id: "thai", labelKey: "main_page.models_hub.filter_thai", fallback: "🇹🇭 Thai Specialist" },
-    { id: "chinese", labelKey: "main_page.models_hub.filter_chinese", fallback: "中 Chinese Specialist" },
+    { id: "cpu", labelKey: "main_page.models_hub.filter_cpu", fallback: "CPU Friendly" },
+    { id: "gpu", labelKey: "main_page.models_hub.filter_gpu", fallback: "GPU Accelerated" },
+    { id: "cloud", labelKey: "main_page.models_hub.filter_cloud", fallback: "Cloud" },
+    { id: "thai", labelKey: "main_page.models_hub.filter_thai", fallback: "Thai Specialist" },
+    { id: "chinese", labelKey: "main_page.models_hub.filter_chinese", fallback: "Chinese Specialist" },
 ];
 
 export const getModelsHubCopyKey = (key) => (
@@ -248,7 +248,7 @@ export const getModelSuitability = (engine, modelId = "") => {
             speed: 3,
             quality: 3,
             tier: "cloud",
-            badge: "☁️ Zero PC Load",
+            badge: "Zero PC Load",
             summary: "Groq-hosted Cloud AI · 0% CPU/VRAM usage",
         };
     }
@@ -258,7 +258,7 @@ export const getModelSuitability = (engine, modelId = "") => {
             speed: 2,
             quality: 3,
             tier: "chinese",
-            badge: "中 Chinese Specialist",
+            badge: "Chinese Specialist",
             summary: "Whisper fine-tuned for Mandarin, Taiwanese or Cantonese",
         };
     }
@@ -268,7 +268,7 @@ export const getModelSuitability = (engine, modelId = "") => {
             speed: 2,
             quality: 3,
             tier: "thai",
-            badge: "🇹🇭 Thai Specialist",
+            badge: "Thai Specialist",
             summary: "BioDataLab Thonburian fine-tuned for Thai",
         };
     }
@@ -278,7 +278,7 @@ export const getModelSuitability = (engine, modelId = "") => {
             speed: 3,
             quality: 2,
             tier: "cpu",
-            badge: "⚡ CPU Friendly",
+            badge: "CPU Friendly",
             summary: "Low-resource local recognition for CPU runtimes",
         };
     }
@@ -288,7 +288,7 @@ export const getModelSuitability = (engine, modelId = "") => {
             speed: 3,
             quality: 2,
             tier: "cpu",
-            badge: "⚡ CPU Friendly",
+            badge: "CPU Friendly",
             summary: "Ultra-fast response · Lightweight memory footprint",
         };
     }
@@ -298,7 +298,7 @@ export const getModelSuitability = (engine, modelId = "") => {
             speed: 2,
             quality: 2,
             tier: "cpu",
-            badge: "⚖️ CPU / GPU Balanced",
+            badge: "CPU / GPU Balanced",
             summary: "Great balance of accuracy and speech speed",
         };
     }
@@ -307,7 +307,7 @@ export const getModelSuitability = (engine, modelId = "") => {
         speed: 2,
         quality: 3,
         tier: "gpu",
-        badge: "🚀 GPU Recommended",
+        badge: "GPU Recommended",
         summary: "High precision · Best on NVIDIA CUDA GPU",
     };
 };

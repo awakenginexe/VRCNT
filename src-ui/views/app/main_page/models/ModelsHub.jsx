@@ -26,6 +26,7 @@ import {
 } from "../engines/engineModelUtils";
 import { getTranscriptionEngineMetadata } from "@logics_common/transcriptionEngineMetadata.js";
 import { ModelDownloadProgress } from "./ModelDownloadProgress.jsx";
+import { RatingMeter } from "./RatingMeter.jsx";
 import { getModelDownloadState } from "./modelDownloadDisplay.js";
 import styles from "./ModelsHub.module.scss";
 
@@ -131,8 +132,8 @@ const RecommendationCard = ({
             </header>
             <div className={styles.suitability_chips}>
                 <span className={styles.suit_badge} data-tier={suitability.tier}>{suitability.badge}</span>
-                <span className={styles.rating_chip} title="Speed Rating">⚡ {"⚡".repeat(suitability.speed)}</span>
-                <span className={styles.rating_chip} title="Accuracy Rating">⭐ {"⭐".repeat(suitability.quality)}</span>
+                <RatingMeter label="Speed" value={suitability.speed} max={3} />
+                <RatingMeter label="Accuracy" value={suitability.quality} max={3} />
             </div>
             <dl className={styles.model_facts}>
                 <div>
@@ -438,7 +439,8 @@ export const ModelsHub = () => {
                                             </div>
                                             <div className={styles.model_specs_row}>
                                                 <span>{status.capacity ?? t("main_page.models_hub.size_not_available")}</span>
-                                                <span className={styles.row_rating}>⚡ {"⚡".repeat(suit.speed)} · ⭐ {"⭐".repeat(suit.quality)}</span>
+                                                <RatingMeter label="Speed" value={suit.speed} max={3} />
+                                                <RatingMeter label="Accuracy" value={suit.quality} max={3} />
                                             </div>
                                             {(isDownloading || isCancelling) && (
                                                 <ModelDownloadProgress

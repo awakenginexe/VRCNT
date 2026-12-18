@@ -11,6 +11,7 @@ import {
     getWeightDisplayName,
 } from "@ui_configs";
 import { CTranslate2ComputeDevice } from "./CTranslate2ComputeDevice";
+import { RatingMeter } from "../../../../main_page/models/RatingMeter.jsx";
 import styles from "./TranslationModels.module.scss";
 
 const statusCopy = (t, status, preset) => {
@@ -62,15 +63,15 @@ const ModelStatus = ({ status, label }) => (
 
 const getTranslationSuitability = (preset, modelId = "") => {
     if (preset === "fast" || modelId.includes("418M")) {
-        return { tier: "cpu", badge: "⚡ CPU Friendly", speed: "⚡⚡⚡", quality: "⭐⭐" };
+        return { tier: "cpu", badge: "CPU Friendly", speed: 3, quality: 2 };
     }
     if (preset === "balanced" || modelId.includes("600M")) {
-        return { tier: "cpu", badge: "⚖️ CPU/GPU Balanced", speed: "⚡⚡", quality: "⭐⭐⭐" };
+        return { tier: "cpu", badge: "CPU / GPU Balanced", speed: 2, quality: 3 };
     }
     if (preset === "good" || modelId.includes("1.3B")) {
-        return { tier: "gpu", badge: "🚀 GPU Recommended", speed: "⚡", quality: "⭐⭐⭐" };
+        return { tier: "gpu", badge: "GPU Recommended", speed: 1, quality: 3 };
     }
-    return { tier: "gpu", badge: "🎯 High Precision", speed: "⚡", quality: "⭐⭐⭐⭐" };
+    return { tier: "gpu", badge: "High Precision", speed: 1, quality: 4 };
 };
 
 const ModelCard = ({
@@ -113,7 +114,8 @@ const ModelCard = ({
 
             <div className={styles.suitability_chips}>
                 <span className={styles.suit_badge} data-tier={suit.tier}>{suit.badge}</span>
-                <span className={styles.rating_badge}>{suit.speed} · {suit.quality}</span>
+                <RatingMeter label="Speed" value={suit.speed} max={3} />
+                <RatingMeter label="Accuracy" value={suit.quality} max={4} />
             </div>
 
             <p className={styles.card_description}>
