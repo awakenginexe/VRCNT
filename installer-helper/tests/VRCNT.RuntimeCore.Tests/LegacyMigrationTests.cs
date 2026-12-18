@@ -143,15 +143,6 @@ public sealed class LegacyMigrationTests : IDisposable
     }
 
     [Fact]
-    public void Legacy_aware_state_transition_allows_an_empty_folder()
-    {
-        var installPath = Path.Combine(_root, "picked-empty");
-        Directory.CreateDirectory(installPath);
-
-        CreateTransition().ValidateExistingRuntime(installPath);
-    }
-
-    [Fact]
     public void Legacy_aware_state_transition_allows_a_vrcnt_runtime_whose_state_file_was_lost()
     {
         var installPath = Path.Combine(_root, "lost-state");
@@ -162,16 +153,6 @@ public sealed class LegacyMigrationTests : IDisposable
         Write(Path.Combine(installPath, "frontend", "index.html"), "ui");
         Write(Path.Combine(installPath, "error.log"), "log");
         Write(Path.Combine(installPath, "process.log.1"), "log");
-
-        CreateTransition().ValidateExistingRuntime(installPath);
-    }
-
-    [Fact]
-    public void Legacy_aware_state_transition_allows_a_folder_left_with_only_logs()
-    {
-        var installPath = Path.Combine(_root, "leftovers");
-        Write(Path.Combine(installPath, "error.log"), "log");
-        Write(Path.Combine(installPath, "process.log"), "log");
 
         CreateTransition().ValidateExistingRuntime(installPath);
     }

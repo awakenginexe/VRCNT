@@ -19,7 +19,7 @@ public sealed class LegacyAwareRuntimeStateTransition(
         {
             authenticatedTransition.ValidateExistingRuntime(installPath);
         }
-        catch (InvalidDataException) when (legacyDetector.Detect(pathResolver.Resolve(installPath)).RequiresMigration)
+        catch (InvalidDataException) when (IsLegacyInstall(installPath))
         {
             // A marker-less pre-5.15 installation is migrated after its user data is preserved.
         }
@@ -35,6 +35,11 @@ public sealed class LegacyAwareRuntimeStateTransition(
                 exception);
         }
     }
+
+    // Old VRCNT-NextData data alone must not vouch for an unrelated folder, so the folder itself must hold the legacy app.
+    private bool IsLegacyInstall(string installPath) =>
+        File.Exists(Path.Combine(installPath, "VRCNT.exe")) &&
+        legacyDetector.Detect(pathResolver.Resolve(installPath)).RequiresMigration;
 
     public void WriteActiveRuntime(string installPath, RuntimeIdentity identity) =>
         authenticatedTransition.WriteActiveRuntime(installPath, identity);
