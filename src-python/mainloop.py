@@ -582,7 +582,7 @@ mapping = {
 init_mapping = {key:value for key, value in mapping.items() if key.startswith("/get/data/")}
 controller.setInitMapping(init_mapping)
 
-DEFAULT_WORKER_COUNT = 3  # 必要なら増やす
+DEFAULT_WORKER_COUNT = 8  # Activations hold a handler for a whole model load.
 
 class Main:
     def __init__(self, controller_instance: Controller, mapping_data: dict, worker_count: int = DEFAULT_WORKER_COUNT) -> None:

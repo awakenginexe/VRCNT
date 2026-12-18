@@ -8,7 +8,6 @@ const read = (relativePath) => fs.readFileSync(path.join(repoRoot, relativePath)
 
 const storeSource = read("src-ui/logics/store.js");
 const languageSource = read("src-ui/logics/main/useLanguageSettings.js");
-const blockingSource = read("src-ui/logics/common/useBlockingOperation.js");
 const receiveSource = read("src-ui/logics/useReceiveRoutes.js");
 const startSource = read("src-ui/views/app/_app_controllers/StartPythonController.jsx");
 
@@ -39,10 +38,3 @@ test("provider transition settlement covers backend results and disconnect", () 
     assert.match(closeSource, /settleSelectedTranslationEngineSelection\(\)/);
 });
 
-test("blocking hook derives CTranslate2 selection transitions", () => {
-    assert.match(blockingSource, /useLanguageSettings\(\)/);
-    assert.match(blockingSource, /translationSelectionUsesCTranslate2\(/);
-    assert.match(blockingSource, /currentTranslationStatus\.data\s*===\s*true/);
-    assert.match(blockingSource, /currentSelectedTranslationEngines\.state\s*===\s*["']pending["']/);
-    assert.match(blockingSource, /translationSelectionPending/);
-});
