@@ -46,10 +46,7 @@ import {
     useIsSoftwareUpdating,
     useWindow,
 } from "@logics_common";
-import {
-    getMainFunctionPendingCopyKey,
-    isPageBlockingOperation,
-} from "@logics_common/blockingOperationState.js";
+import { isPageBlockingOperation } from "@logics_common/blockingOperationState.js";
 import { isTauriRuntime } from "@logics_common/tauriRuntime.js";
 import {
     advanceQuickWakeUpRestoreState,
@@ -249,15 +246,9 @@ const Contents = () => {
     const overlayProps = operation === null
         ? null
         : (() => {
-            const isStartup = operation.id === "startup";
-            const phase = isStartup
-                ? (operation.phaseKey
-                    ? t(operation.phaseKey)
-                    : operation.phase ?? "")
-                : t(getMainFunctionPendingCopyKey(
-                    operation.id,
-                    operation.elapsedMs,
-                ));
+            const phase = operation.phaseKey
+                ? t(operation.phaseKey)
+                : operation.phase ?? "";
             const detail = operation.detailKey
                 ? t(operation.detailKey)
                 : operation.detail ?? "";

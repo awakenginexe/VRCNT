@@ -6,7 +6,9 @@ using System.Text.Json;
 using VRCNT.RuntimeCore.Archive;
 using VRCNT.RuntimeCore.Filesystem;
 using VRCNT.RuntimeCore.Manager;
+using VRCNT.RuntimeCore.Migration;
 using VRCNT.RuntimeCore.Models;
+using VRCNT.RuntimeCore.Paths;
 using VRCNT.RuntimeCore.Process;
 using VRCNT.RuntimeCore.Storage;
 using VRCNT.RuntimeCore.Transactions;
@@ -339,6 +341,54 @@ public sealed class TransactionEngineTests : IDisposable
         Assert.True(result.Succeeded);
         Assert.Equal("old-app", File.ReadAllText(Path.Combine(request.InstallPath, "VRCNT.exe")));
         Assert.False(Directory.Exists(paths.TransactionRoot));
+    }
+
+    [Fact]
+    public async Task RecoverPendingAsync_discards_an_interrupted_fresh_stage_that_never_touched_the_target()
+    {
+        var request = CreateRequest("fresh-stage-crash", "runtime");
+        var paths = RuntimeTransactionPaths.For(request.InstallPath, "fresh-stage-crash");
+        Directory.CreateDirectory(paths.StagingPath);
+        File.WriteAllText(Path.Combine(paths.StagingPath, "VRCNT.exe"), "new-app");
+        new TransactionJournalStore().WriteAtomic(paths.JournalPath, new RuntimeTransactionJournal(
+            "fresh-stage-crash", TransactionPhase.Stage, request.InstallPath, paths.StagingPath, paths.BackupPath,
+            request.ExpectedIdentity, false, false, false, false));
+
+        var result = await CreateEngine().RecoverPendingAsync(request.InstallPath, default);
+
+        Assert.True(result.Succeeded, result.ErrorMessage);
+        Assert.False(Directory.Exists(paths.TransactionRoot));
+        Assert.False(Directory.Exists(request.InstallPath));
+    }
+
+    [Fact]
+    public async Task ExecuteAsync_installs_into_an_existing_empty_folder_without_runtime_state()
+    {
+        var request = CreateRequest("picked-empty", "runtime");
+        Directory.CreateDirectory(request.InstallPath);
+        var resolver = new UserDataPathResolver();
+        var transition = new LegacyAwareRuntimeStateTransition(new UnverifiedStateTransition(), new LegacyInstallationDetector(resolver), resolver);
+
+        var result = await CreateEngine(stateTransition: transition).ExecuteAsync(request, null, default);
+
+        Assert.True(result.Succeeded, result.ErrorMessage);
+        Assert.Equal("new-app", File.ReadAllText(Path.Combine(request.InstallPath, "VRCNT.exe")));
+    }
+
+    [Fact]
+    public async Task ExecuteAsync_reports_a_stable_code_when_the_install_folder_holds_foreign_files()
+    {
+        var request = CreateRequest("foreign", "runtime");
+        Directory.CreateDirectory(request.InstallPath);
+        File.WriteAllText(Path.Combine(request.InstallPath, "holiday.jpg"), "photo");
+        var resolver = new UserDataPathResolver();
+        var transition = new LegacyAwareRuntimeStateTransition(new UnverifiedStateTransition(), new LegacyInstallationDetector(resolver), resolver);
+
+        var result = await CreateEngine(stateTransition: transition).ExecuteAsync(request, null, default);
+
+        Assert.False(result.Succeeded);
+        Assert.Equal("install_path_foreign", result.ErrorCode);
+        Assert.Equal("photo", File.ReadAllText(Path.Combine(request.InstallPath, "holiday.jpg")));
     }
 
     [Fact]
@@ -762,6 +812,12 @@ public sealed class TransactionEngineTests : IDisposable
             ActiveIdentity = identity;
             BackupExistedWhenWritten = _backupExists();
         }
+    }
+
+    private sealed class UnverifiedStateTransition : IRuntimeStateTransition
+    {
+        public void ValidateExistingRuntime(string installPath) => throw new InvalidDataException("runtime.json does not vouch for this folder");
+        public void WriteActiveRuntime(string installPath, RuntimeIdentity identity) { }
     }
 
     private sealed class RejectingStateTransition : IRuntimeStateTransition

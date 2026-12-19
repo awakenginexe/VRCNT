@@ -33,6 +33,9 @@ common_error:
     translation_rate_limited: "{{engines}} are rate limited. The next translation will test them automatically in {{seconds}}s."
     deepl_auth_key_invalid_length: "DeepL auth key length is not correct."
     deepl_auth_key_failed_authentication: "Auth key is incorrect or API usage limit reached."
+    google_cloud_auth_key_failed_authentication: "Google Cloud Translation API key was rejected, or the Cloud Translation API is not enabled for it."
+    google_cloud_auth_key_unchecked: "Could not check the Google Cloud Translation API key. Check your connection, that billing is on and that the Cloud Translation API is enabled, then save again."
+    mymemory_email_invalid: "Enter a valid email address, or leave it empty."
 
     invalid_value_mic_record_timeout: "It cannot be greater than '{{mic_phrase_timeout_label}}' with a value of 0 or more."
     invalid_value_mic_phrase_timeout: "It cannot be set lower than '{{mic_record_timeout_label}}' with a value of 0 or more."
@@ -296,6 +299,12 @@ main_page:
         thai_balanced_detail: "Thonburian Thai Large-v3 INT8 for a strong Thai accuracy-to-resource balance."
         thai_best_title: "Thai Best"
         thai_best_detail: "Mort666 Thai Large-v3 FP16 for the highest Thai accuracy."
+        chinese_fast_title: "Chinese Fast"
+        chinese_fast_detail: "Belle Large-v3 Turbo INT8 for quick Mandarin recognition on modest GPUs."
+        chinese_balanced_title: "Chinese Balanced"
+        chinese_balanced_detail: "Breeze ASR 25 for Taiwan Mandarin and Mandarin mixed with English."
+        chinese_best_title: "Chinese Best"
+        chinese_best_detail: "Belle Large-v3 INT8 with punctuation for the highest Mandarin accuracy."
         cloud_google_title: "Google"
         cloud_google_detail: "Cloud speech recognition with no local model download."
         cloud_bing_title: "Bing"
@@ -542,7 +551,8 @@ main_page:
         recognition_paused: "Saved · paused for recognition"
         outgoing_only: "Outgoing translation only"
         whisper_profile_hint: "Whisper chooses the strongest selected language, then decodes once."
-        whisper_thai_hint: "Whisper Thai is Thai-only. Recognition is locked to Thai and uses one active language slot."
+        whisper_thai_hint: "Whisper Tuning with a Thai model is Thai-only. Recognition is locked to Thai and uses one active language slot."
+        whisper_tuning_chinese_hint: "Whisper Tuning with a Chinese model recognizes Chinese only. Your first Chinese language sets the script: Simplified, Taiwan or Hong Kong."
         google_single_hint: "Google checks the selected language for each phrase."
         google_parallel_hint: "Google checks {{count}} languages in parallel."
         cloud_language_limit_title: "Cloud transcription limited to one language"
@@ -969,6 +979,16 @@ config_page:
         translation_compute_device:
             label: "Processing device for AI translation"
 
+        mymemory:
+            email:
+                label: "MyMemory Email (optional)"
+                desc: "MyMemory is free and needs no account. Adding your email raises the free daily limit. It is only sent to MyMemory."
+            auth_key:
+                label: "MyMemory Key (optional)"
+                desc: "Only if you have a MyMemory account key. Leave it empty otherwise."
+        google_cloud_auth_key:
+            label: "Google Cloud API Key"
+            desc: "Uses your own Google Cloud Translation API key (billed to your Google Cloud account). When using it, change {{translator}} on the main screen to Google Cloud API."
         deepl_auth_key:
             label: "DeepL Auth Key"
             desc: "When using it, please change {{translator}} on the main screen to DeepL_API. ※Some languages may not be supported."
@@ -1105,15 +1125,23 @@ config_page:
             model:
                 label: "Select Whisper Cloud model"
                 desc: "Choose whisper-large-v3 for accuracy or whisper-large-v3-turbo for lower latency and cost."
+        phrase_mode:
+            label: "Phrase End"
+            desc: "Auto ends each phrase when you pause. Manual uses the timeout settings below."
+            auto: "Auto (natural pauses)"
+            manual: "Manual (timeouts)"
         whisper_weight_type:
             label: "Whisper Model"
             desc: "Larger models have higher accuracy, but they also consume more CPU or GPU resources.\nEspecially for models larger than medium, it may be difficult or even impossible to use them depending on the performance of your CPU/GPU."
             model_template: "{{model_name}} model ({{capacity}})"
             recommended_model_template: "{{model_name}} model ({{capacity}}) (Recommended)"
         whisper_thai:
-            label: "Whisper Thai Models"
-            desc: "Thai-only faster-whisper models. Select and download a model explicitly; recognition is locked to Thai."
+            label: "Whisper Tuning Models"
+            desc: "Whisper models fine-tuned for one language: Thai, or Chinese (Mandarin, Taiwanese Hokkien, Cantonese). Select and download a model; recognition follows its language."
             experimental: "Experimental"
+            language_thai: "Thai"
+            language_chinese: "Chinese"
+            recommended: "Recommended"
         whisper_decoding_profile:
             label: "Whisper decoding profile"
             desc: "Choose the balance between VR responsiveness and decoder accuracy."
@@ -1363,6 +1391,10 @@ installer:
     progress_body: "Verified files are being prepared. This may take a few minutes."
     error_title: "Setup needs attention"
     error_body: "VRCNT could not finish this step. Check your connection and available disk space, then try again."
+    error_install_path_foreign: "This folder already has files that are not part of VRCNT, so setup did not touch it. Go back and choose an empty folder, or a new folder named VRCNT."
+    error_recovery_required: "An earlier setup attempt stopped partway. Setup kept every copy so nothing is lost, but it cannot choose between them on its own. Your settings and downloaded models are safe. Send the log below to VRCNT support."
+    error_insufficient_space: "The drive does not have enough free space for VRCNT. Free up space or choose a folder on another drive, then try again."
+    error_processes_running: "VRCNT is still running. Close VRCNT, including its tray icon, then try again."
     retry: "Try again"
     close_return_to_vrcnt: "Close and return to VRCNT"
     complete_title: "VRCNT is ready"

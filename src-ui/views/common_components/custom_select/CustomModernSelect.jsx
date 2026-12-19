@@ -248,17 +248,17 @@ export const CustomModernSelect = ({
                                     <div className={styles.option_specs}>
                                         {option.size && (
                                             <span className={styles.spec_chip}>
-                                                💾 {option.size}
+                                                {option.size}
                                             </span>
                                         )}
                                         {option.computeTarget && (
                                             <span className={styles.spec_chip}>
-                                                ⚡ {option.computeTarget}
+                                                {option.computeTarget}
                                             </span>
                                         )}
                                         {option.vram && (
                                             <span className={styles.spec_chip}>
-                                                🧠 {option.vram}
+                                                {option.vram}
                                             </span>
                                         )}
                                     </div>

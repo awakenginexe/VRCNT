@@ -5,6 +5,8 @@ export const TRANSLATION_PROVIDER_METADATA = Object.freeze({
     Papago: Object.freeze({ icon: "papago" }),
     DeepL: Object.freeze({ icon: "deepl" }),
     DeepL_API: Object.freeze({ icon: "deepl" }),
+    Google_Cloud_API: Object.freeze({ icon: "google" }),
+    MyMemory: Object.freeze({ icon: "web" }),
     Plamo_API: Object.freeze({ icon: "plamo" }),
     Gemini_API: Object.freeze({ icon: "gemini" }),
     OpenAI_API: Object.freeze({ icon: "openai" }),

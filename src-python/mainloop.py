@@ -296,6 +296,17 @@ mapping = {
     "/set/data/deepl_auth_key": {"status": False, "variable":controller.setDeeplAuthKey},
     "/delete/data/deepl_auth_key": {"status": False, "variable":controller.delDeeplAuthKey},
 
+    "/get/data/google_cloud_auth_key": {"status": False, "variable":controller.getGoogleCloudAuthKey},
+    "/set/data/google_cloud_auth_key": {"status": False, "variable":controller.setGoogleCloudAuthKey},
+    "/delete/data/google_cloud_auth_key": {"status": False, "variable":controller.delGoogleCloudAuthKey},
+
+    "/get/data/mymemory_email": {"status": False, "variable":controller.getMyMemoryEmail},
+    "/set/data/mymemory_email": {"status": False, "variable":controller.setMyMemoryEmail},
+    "/delete/data/mymemory_email": {"status": False, "variable":controller.delMyMemoryEmail},
+    "/get/data/mymemory_auth_key": {"status": False, "variable":controller.getMyMemoryAuthKey},
+    "/set/data/mymemory_auth_key": {"status": False, "variable":controller.setMyMemoryAuthKey},
+    "/delete/data/mymemory_auth_key": {"status": False, "variable":controller.delMyMemoryAuthKey},
+
     "/get/data/selectable_plamo_model_list": {"status": False, "variable":controller.getPlamoModelList},
     "/get/data/selected_plamo_model": {"status": False, "variable":controller.getPlamoModel},
     "/set/data/selected_plamo_model": {"status": False, "variable":controller.setPlamoModel},
@@ -395,6 +406,8 @@ mapping = {
 
     "/get/data/mic_phrase_timeout": {"status": True, "variable":controller.getMicPhraseTimeout},
     "/set/data/mic_phrase_timeout": {"status": True, "variable":controller.setMicPhraseTimeout},
+    "/get/data/mic_phrase_mode": {"status": True, "variable":controller.getMicPhraseMode},
+    "/set/data/mic_phrase_mode": {"status": True, "variable":controller.setMicPhraseMode},
 
     "/get/data/mic_max_phrases": {"status": True, "variable":controller.getMicMaxPhrases},
     "/set/data/mic_max_phrases": {"status": True, "variable":controller.setMicMaxPhrases},
@@ -433,6 +446,8 @@ mapping = {
 
     "/get/data/speaker_phrase_timeout": {"status": True, "variable":controller.getSpeakerPhraseTimeout},
     "/set/data/speaker_phrase_timeout": {"status": True, "variable":controller.setSpeakerPhraseTimeout},
+    "/get/data/speaker_phrase_mode": {"status": True, "variable":controller.getSpeakerPhraseMode},
+    "/set/data/speaker_phrase_mode": {"status": True, "variable":controller.setSpeakerPhraseMode},
 
     "/get/data/speaker_max_phrases": {"status": True, "variable":controller.getSpeakerMaxPhrases},
     "/set/data/speaker_max_phrases": {"status": True, "variable":controller.setSpeakerMaxPhrases},
@@ -582,7 +597,7 @@ mapping = {
 init_mapping = {key:value for key, value in mapping.items() if key.startswith("/get/data/")}
 controller.setInitMapping(init_mapping)
 
-DEFAULT_WORKER_COUNT = 3  # 必要なら増やす
+DEFAULT_WORKER_COUNT = 8  # Activations hold a handler for a whole model load.
 
 class Main:
     def __init__(self, controller_instance: Controller, mapping_data: dict, worker_count: int = DEFAULT_WORKER_COUNT) -> None:

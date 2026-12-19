@@ -36,7 +36,7 @@ const blockingOverlayStylesPath = (
     + "BlockingOperationOverlay.module.scss"
 );
 
-test("the blocking hook derives timing from all existing operation state", () => {
+test("the blocking hook tracks only app startup", () => {
     assert.equal(
         fs.existsSync(path.join(repoRoot, hookPath)),
         true,
@@ -48,75 +48,18 @@ test("the blocking hook derives timing from all existing operation state", () =>
         "currentIsBackendReady",
         "currentInitStatus",
         "currentInitProgress",
-        "currentTranslationStatus",
-        "currentTranscriptionSendStatus",
-        "currentTranscriptionReceiveStatus",
     ]) {
         assert.match(source, new RegExp(`\\b${stateName}\\b`), stateName);
     }
-
-    for (const operationId of [
-        "startup",
-        "translation",
-        "transcription_send",
-        "transcription_receive",
-    ]) {
-        assert.match(source, new RegExp(`\\b${operationId}\\b`), operationId);
-    }
-
-    const activeByIdSource = source.match(
-        /const activeById = \{([\s\S]*?)\n    \};/,
-    )?.[1] ?? "";
-    assert.match(
-        activeByIdSource,
-        /startup:[\s\S]*?currentIsBackendReady\.data\s*!==\s*true[\s\S]*?!isInitializationTerminal\(currentInitStatus\.data\)/,
-    );
-    for (const [operationId, statusName] of [
-        ["translation", "currentTranslationStatus"],
-        ["transcription_send", "currentTranscriptionSendStatus"],
-        ["transcription_receive", "currentTranscriptionReceiveStatus"],
-    ]) {
-        assert.match(
-            activeByIdSource,
-            new RegExp(
-                `${operationId}:\\s*${statusName}\\.state\\s*===\\s*["']pending["']`
-                + `[\\s\\S]*?${statusName}\\.data\\s*===\\s*false`,
-            ),
-            operationId,
-        );
-    }
-
-    assert.match(source, /startedAtByOperationRef\s*=\s*useRef\(\{\}\)/);
-    const timestampTrackingSource = source.match(
-        /Object\.entries\(activeById\)\.forEach\(\(\[id, active\]\)\s*=>\s*\{([\s\S]*?)\n        \}\);/,
-    )?.[1] ?? "";
-    assert.match(
-        timestampTrackingSource,
-        /active\s*&&\s*startedAtByOperationRef\.current\[id\]\s*===\s*undefined/,
-    );
-    assert.match(
-        timestampTrackingSource,
-        /startedAtByOperationRef\.current\[id\]\s*=\s*observedAt/,
-    );
-    assert.match(
-        timestampTrackingSource,
-        /else if\s*\(\s*!active\s*\)[\s\S]*?delete\s+startedAtByOperationRef\.current\[id\]/,
-    );
-    assert.doesNotMatch(timestampTrackingSource, /candidate/);
-    assert.ok(
-        source.indexOf("Object.entries(activeById)")
-            < source.indexOf("const candidate = getBlockingOperationCandidate"),
-        "every active operation must be timestamped before display priority is selected",
+    // Main-function activations show progress on their own row, never in the overlay.
+    assert.doesNotMatch(
+        source,
+        /currentTranslationStatus|currentTranscriptionSendStatus|currentTranscriptionReceiveStatus|useMainFunction|useLanguageSettings/,
     );
     assert.match(source, /getBlockingOperationCandidate\(\{/);
-    assert.equal((source.match(/setTimeout\(/g) ?? []).length, 1);
-    assert.equal((source.match(/clearTimeout\(timer\)/g) ?? []).length, 1);
     assert.equal((source.match(/setInterval\(/g) ?? []).length, 1);
-    assert.equal((source.match(/clearInterval\(timer\)/g) ?? []).length, 1);
-    assert.match(source, /return\s*\(\)\s*=>\s*clearTimeout\(timer\)/);
     assert.match(source, /setInterval\([\s\S]*?,\s*1_000\)/);
     assert.match(source, /return\s*\(\)\s*=>\s*clearInterval\(timer\)/);
-    assert.match(source, /elapsedMs\s*>?=\s*candidate\.delayMs/);
     assert.doesNotMatch(
         source,
         /from\s+["']jotai["']|\b(?:atom|useAtom|useAtomValue|useSetAtom)\s*\(/,
@@ -625,7 +568,7 @@ test("the final initialization status is published before the completion snapsho
 test("the app uses the overlay as its only startup surface and keeps terminal errors non-inert", () => {
     const appSource = readSource(appPath);
     assert.match(appSource, /useBlockingOperation\(\)/);
-    assert.match(appSource, /getMainFunctionPendingCopyKey\(/);
+    assert.doesNotMatch(appSource, /getMainFunctionPendingCopyKey/);
     assert.match(appSource, /const overlayProps = operation === null\s*\? null/);
     assert.match(appSource, /title:\s*t\(operation\.titleKey\)/);
     assert.match(

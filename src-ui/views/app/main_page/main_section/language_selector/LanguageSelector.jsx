@@ -3,6 +3,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useI18n } from "@useI18n";
 
 import { useLanguageSettings } from "@logics_main";
+import { getTunedLanguageLock } from "../../engines/engineModelUtils.js";
 import { useTranscription } from "@logics_configs";
 import { useStore_IsOpenedLanguageSelector } from "@store";
 import styles from "./LanguageSelector.module.scss";
@@ -113,8 +114,9 @@ const SENSEVOICE_MODEL_LANGUAGES = {
     "sensevoice-small-fp32": ["zh", "yue", "en", "ja", "ko"],
 };
 
-const getLanguageCode = ({ language, country }, engine) => {
+const getLanguageCode = ({ language, country }, engine, tunedFamily = null) => {
     if (engine === "Whisper Thai") {
+        if (tunedFamily === "chinese") return String(language ?? "").startsWith("Chinese") ? "zh" : "";
         return language === "Thai" && country === "Thailand" ? "th" : "";
     }
     if (engine === "Vosk" && language === "Chinese Traditional" && country === "Hong Kong") return "";
@@ -129,15 +131,16 @@ const getLanguageCode = ({ language, country }, engine) => {
     return LANGUAGE_CODES[language] ?? "";
 };
 
-const buildSupportGuard = ({ selectorType, targetKey, engine, voskWeightType, parakeetWeightType, sensevoiceWeightType }) => {
-    const isThaiOnly = engine === "Whisper Thai";
+const buildSupportGuard = ({ selectorType, targetKey, engine, tunedFamily, voskWeightType, parakeetWeightType, sensevoiceWeightType }) => {
+    const isThaiOnly = engine === "Whisper Thai" && tunedFamily !== "chinese";
+    const isChineseOnly = engine === "Whisper Thai" && tunedFamily === "chinese";
     const isBing = engine === "Bing";
     const isEngineLimited = isBing || engine === "Vosk" || engine === "Parakeet" || engine === "SenseVoice";
     const isPausedSingleEngineSlot = (
         (isBing || engine === "Vosk")
         && targetKey !== "1"
     );
-    const shouldRestrict = (isThaiOnly || isEngineLimited) && !isPausedSingleEngineSlot && (
+    const shouldRestrict = (isThaiOnly || isChineseOnly || isEngineLimited) && !isPausedSingleEngineSlot && (
         selectorType === "your_language" ||
         selectorType === "target_language"
     );
@@ -148,6 +151,7 @@ const buildSupportGuard = ({ selectorType, targetKey, engine, voskWeightType, pa
 
     const supportedCodes = new Set(
         isThaiOnly ? ["th"] :
+        isChineseOnly ? ["zh"] :
         engine === "Vosk" ? (VOSK_MODEL_LANGUAGES[voskWeightType] ?? []) :
         engine === "SenseVoice" ? (SENSEVOICE_MODEL_LANGUAGES[sensevoiceWeightType] ?? []) :
         (PARAKEET_MODEL_LANGUAGES[parakeetWeightType] ?? [])
@@ -158,7 +162,7 @@ const buildSupportGuard = ({ selectorType, targetKey, engine, voskWeightType, pa
         engine,
         isSupported: (languageData) => {
             if (isBing) return languageData?.bing_supported === true;
-            const languageCode = getLanguageCode(languageData, engine);
+            const languageCode = getLanguageCode(languageData, engine, tunedFamily);
             return languageCode !== "" && supportedCodes.has(languageCode);
         },
     };
@@ -190,6 +194,7 @@ export const LanguageSelector = ({ title, onClickFunction, selectorType }) => {
         selectorType,
         targetKey: currentIsOpenedLanguageSelector.data.target_key,
         engine: recognitionProfile?.engine,
+        tunedFamily: getTunedLanguageLock(recognitionProfile?.engine, recognitionProfile),
         voskWeightType: getProfileModel(recognitionProfile, "Vosk"),
         parakeetWeightType: getProfileModel(recognitionProfile, "Parakeet"),
         sensevoiceWeightType: getProfileModel(recognitionProfile, "SenseVoice"),
@@ -262,12 +267,13 @@ export const LanguageSelector = ({ title, onClickFunction, selectorType }) => {
     }, [currentSelectableLanguageList.data, query]);
 
     const groupLanguagesByFirstLetter = (languages) => {
-        return languages.reduce((acc, { language, country }) => {
-            const firstLetter = language[0].toUpperCase();
+        return languages.reduce((acc, languageData) => {
+            const firstLetter = languageData.language[0].toUpperCase();
             if (!acc[firstLetter]) {
                 acc[firstLetter] = [];
             }
-            acc[firstLetter].push({ language, country });
+            // Keep the whole entry: support checks read fields like bing_supported.
+            acc[firstLetter].push(languageData);
             return acc;
         }, {});
     };

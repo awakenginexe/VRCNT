@@ -7,6 +7,8 @@ import {
     useLanguageSettings,
 } from "@logics_main";
 import { LanguageFlag } from "../LanguageFlag.jsx";
+import { useTranscription } from "@logics_configs";
+import { getTunedLanguageLock } from "../../../engines/engineModelUtils.js";
 
 export const LanguageSelectorOpenButton = ({
     TurnedOnSvgComponent,
@@ -29,6 +31,7 @@ export const LanguageSelectorOpenButton = ({
         getCurrentYourLanguages,
         getCurrentTargetLanguages,
     } = useLanguageSettings();
+    const { currentTranscriptionProfileSend, currentTranscriptionProfileReceive } = useTranscription();
 
     const toggleSelector = () => {
         if (isThaiRecognitionSelector) return;
@@ -83,6 +86,10 @@ export const LanguageSelectorOpenButton = ({
     const selectedEntry = selectedGroup?.[target_key];
     const isThaiRecognitionSelector = (
         recognition_engine === "Whisper Thai"
+        && getTunedLanguageLock(
+            recognition_engine,
+            selector_key === "your_language" ? currentTranscriptionProfileSend.data : currentTranscriptionProfileReceive.data,
+        ) === "thai"
         && (selector_key === "your_language" || selector_key === "target_language")
     );
     const displayEntry = isThaiRecognitionSelector

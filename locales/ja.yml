@@ -33,6 +33,9 @@ common_error:
     translation_rate_limited: "{{engines}} はレート制限中です。{{seconds}}秒後、次の翻訳で自動的に再試行します。"
     deepl_auth_key_invalid_length: "認証キーの文字数が間違っています。"
     deepl_auth_key_failed_authentication: "認証キーが間違っているか、API使用制限が上限に達しています。"
+    google_cloud_auth_key_failed_authentication: "Google Cloud Translation の API キーが拒否されたか、Cloud Translation API が有効になっていません。"
+    google_cloud_auth_key_unchecked: "Google Cloud Translation の API キーを確認できませんでした。接続、課金が有効か、Cloud Translation API が有効かを確認してから、もう一度保存してください。"
+    mymemory_email_invalid: "正しいメールアドレスを入力するか、空欄にしてください。"
 
     invalid_value_mic_record_timeout: "0 以上で 「{{mic_phrase_timeout_label}}」 より大きくすることはできません。"
     invalid_value_mic_phrase_timeout: "0 以上で 「{{mic_record_timeout_label}}」 より小さくすることはできません。"
@@ -296,6 +299,12 @@ main_page:
         thai_balanced_detail: "精度とリソースのバランスに優れたThonburian Thai Large-v3 INT8です。"
         thai_best_title: "Thai Best"
         thai_best_detail: "最高精度のタイ語認識向けMort666 Thai Large-v3 FP16です。"
+        chinese_fast_title: "中国語 高速"
+        chinese_fast_detail: "Belle Large-v3 Turbo INT8。控えめなGPUでも速い標準中国語認識。"
+        chinese_balanced_title: "中国語 バランス"
+        chinese_balanced_detail: "Breeze ASR 25。台湾華語と英語混じりの華語に対応。"
+        chinese_best_title: "中国語 最高精度"
+        chinese_best_detail: "句読点付きの Belle Large-v3 INT8。標準中国語で最高の精度。"
         cloud_google_title: "Google"
         cloud_google_detail: "ローカルモデルをダウンロードせずにクラウド音声認識を使用します。"
         cloud_bing_title: "Bing"
@@ -542,7 +551,8 @@ main_page:
         recognition_paused: "保存済み・音声認識では一時停止"
         outgoing_only: "送信翻訳のみ"
         whisper_profile_hint: "Whisper は選択言語から最も強い候補を選び、1回だけデコードします。"
-        whisper_thai_hint: "Whisper Thai はタイ語専用です。認識言語はタイ語に固定され、使用する言語スロットは1つです。"
+        whisper_thai_hint: "タイ語モデルの Whisper Tuning はタイ語専用です。認識言語はタイ語に固定され、言語枠を1つだけ使います。"
+        whisper_tuning_chinese_hint: "中国語モデルの Whisper Tuning は中国語のみ認識します。最初の中国語の言語で表記（簡体字・台湾・香港）が決まります。"
         google_single_hint: "Google は各フレーズを選択中の言語で確認します。"
         google_parallel_hint: "Google は {{count}} 言語を並列に確認します。"
         sensevoice_profile_hint: "SenseVoice はモデルが対応する選択言語から検出します。"
@@ -969,6 +979,16 @@ config_page:
         translation_compute_device:
             label: "AI翻訳の処理デバイス"
 
+        mymemory:
+            email:
+                label: "MyMemory メールアドレス（任意）"
+                desc: "MyMemory は無料でアカウント不要です。メールアドレスを入れると 1 日の無料上限が増えます。MyMemory にだけ送られます。"
+            auth_key:
+                label: "MyMemory キー（任意）"
+                desc: "MyMemory のアカウントキーがある場合だけ入力してください。なければ空欄のままで大丈夫です。"
+        google_cloud_auth_key:
+            label: "Google Cloud API キー"
+            desc: "ご自身の Google Cloud Translation API キーを使います（料金はご自身の Google Cloud アカウントに請求されます）。使う時はメイン画面の{{translator}}を Google Cloud API に変更してください。"
         deepl_auth_key:
             label: "DeepL APIキーの登録"
             desc: "使用の際は、メイン画面にある {{translator}} をDeepL_APIに変更してください。\n※対応していない言語もあります。"
@@ -1105,15 +1125,23 @@ config_page:
             model:
                 label: "Whisper Cloudモデルを選択"
                 desc: "精度重視のwhisper-large-v3、または速度とコスト重視のwhisper-large-v3-turboを選択します。"
+        phrase_mode:
+            label: "フレーズの区切り"
+            desc: "自動は話の切れ目でフレーズを区切ります。手動は下のタイムアウト設定を使います。"
+            auto: "自動（話の切れ目）"
+            manual: "手動（タイムアウト）"
         whisper_weight_type:
             label: "Whisperモデルのタイプ"
             desc: "容量が大きいモデルほど精度は高いですが、その分CPUやGPUを占有します。\n※特にmediumより容量の大きいモデルは、CPU/GPUの性能によっては使用すらも困難です。"
             model_template: "{{model_name}} モデル （{{capacity}}）"
             recommended_model_template: "{{model_name}} モデル （{{capacity}}） [推奨]"
         whisper_thai:
-            label: "Whisper Thai モデル"
-            desc: "タイ語専用の faster-whisper モデルです。モデルは明示的に選択・ダウンロードし、認識言語はタイ語に固定されます。"
+            label: "Whisper Tuning モデル"
+            desc: "1つの言語向けに調整された Whisper モデルです：タイ語、または中国語（標準中国語・台湾語・広東語）。モデルを選んでダウンロードしてください。認識言語はモデルの言語に従います。"
             experimental: "実験的"
+            language_thai: "タイ語"
+            language_chinese: "中国語"
+            recommended: "おすすめ"
         whisper_decoding_profile:
             label: "Whisper デコードプロファイル"
             desc: "VR の応答性とデコード精度のバランスを選びます。"
@@ -1363,6 +1391,10 @@ installer:
     progress_body: "検証済みファイルを準備しています。数分かかる場合があります。"
     error_title: "セットアップには確認が必要です"
     error_body: "VRCNT はこの処理を完了できませんでした。接続と空きディスク容量を確認して、もう一度お試しください。"
+    error_install_path_foreign: "このフォルダーには VRCNT 以外のファイルがあるため、セットアップは変更しませんでした。戻って空のフォルダー、または VRCNT という名前の新しいフォルダーを選んでください。"
+    error_recovery_required: "以前のセットアップが途中で止まりました。データを失わないようにすべてのコピーを残していますが、どれを使うかを自動では決められません。設定とダウンロード済みモデルは無事です。下のログを VRCNT サポートに送ってください。"
+    error_insufficient_space: "ドライブの空き容量が VRCNT に足りません。空き容量を増やすか、別のドライブのフォルダーを選んでから、もう一度お試しください。"
+    error_processes_running: "VRCNT がまだ動いています。タスクトレイのアイコンも含めて VRCNT を閉じてから、もう一度お試しください。"
     retry: "再試行"
     close_return_to_vrcnt: "閉じて VRCNT に戻る"
     complete_title: "VRCNT の準備ができました"

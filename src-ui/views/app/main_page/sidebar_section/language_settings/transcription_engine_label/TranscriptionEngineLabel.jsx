@@ -190,7 +190,7 @@ const LiveTranscriptionEngineQuickPick = () => {
                                             engine={engine}
                                             className={styles.live_role_engine_icon}
                                         />
-                                        <span className={styles.live_role_engine_name}>{engine}</span>
+                                        <span className={styles.live_role_engine_name}>{getTranscriptionEngineMetadata(engine).displayName || engine}</span>
                                     </span>
                                     {model && (
                                         <span className={styles.live_role_model}>{model}</span>
@@ -262,7 +262,7 @@ const TranscriptionEngineRoleCard = ({
                             engine={engine}
                             className={styles.engine_identity_icon}
                         />
-                        <p className={styles.label_value}>{engine}</p>
+                        <p className={styles.label_value}>{getTranscriptionEngineMetadata(engine).displayName || engine}</p>
                     </span>
                     {model && <p className={styles.model_value}>{model}</p>}
                 </div>

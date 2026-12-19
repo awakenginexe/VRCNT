@@ -1,5 +1,6 @@
 using VRCNT.RuntimeCore.Models;
 using VRCNT.RuntimeCore.Hardware;
+using VRCNT.Setup;
 using VRCNT.Setup.CommandLine;
 using VRCNT.Setup.Localization;
 using VRCNT.Setup.Views;
@@ -68,6 +69,27 @@ public sealed class InstallerViewModelTests
 
         Assert.Equal(InstallerPage.Error, viewModel.CurrentPage);
         Assert.Equal("Signed release metadata could not be verified.", viewModel.ErrorDetail);
+    }
+
+    [Theory]
+    [InlineData("install_path_foreign", "Folder has other files")]
+    [InlineData("recovery_required", "Earlier setup was interrupted")]
+    [InlineData("insufficient_space", "Not enough space")]
+    [InlineData("processes_running", "Close VRCNT first")]
+    [InlineData("transaction_failed", "We could not install")]
+    public async Task Install_explains_the_failure_the_setup_engine_reported(string code, string expectedBody)
+    {
+        var operations = new DeferredProgressOperations();
+        var viewModel = CreateViewModel(operations);
+
+        var install = viewModel.InstallAsync();
+        await operations.ProgressReported.Task;
+        operations.Fail(new SetupOperationException(code, "engine detail"));
+        await install;
+
+        Assert.Equal(InstallerPage.Error, viewModel.CurrentPage);
+        Assert.Equal(expectedBody, viewModel.ErrorBody);
+        Assert.Equal("engine detail", viewModel.ErrorDetail);
     }
 
     [Fact]
@@ -427,7 +449,8 @@ public sealed class InstallerViewModelTests
                 ["cpu_title"] = "CPU", ["cpu_body"] = "CPU body", ["cpu_size"] = "1 GB", ["cpu_time"] = "5 min", ["cuda_title"] = "CUDA", ["cuda_body"] = "CUDA body", ["cuda_size"] = "2 GB", ["cuda_time"] = "10 min",
                 ["recommended"] = "Recommended", ["compatible"] = "Compatible", ["cuda_requires_nvidia"] = "Requires a compatible NVIDIA GPU", ["cuda_advisory_inconclusive"] = "CUDA is checked locally after download and before VRCNT is replaced.", ["gpu_detection_nvidia"] = "NVIDIA GPU detected.", ["gpu_detection_no_nvidia"] = "No NVIDIA GPU detected.", ["gpu_detection_inconclusive"] = "GPU detection is inconclusive.", ["cuda_advanced_warning"] = "CUDA is not verified before download.", ["cuda_advanced_override"] = "I understand and enable CUDA",
                 ["install_size"] = "Install size", ["install_time"] = "Install time", ["options_title"] = "Options", ["options_body"] = "Options body", ["install_location"] = "Install location", ["browse_install_directory"] = "Browse...", ["launch_after_setup"] = "Launch VRCNT when setup finishes", ["launch_vrcnt"] = "Launch VRCNT", ["install"] = "Install",
-                ["progress_title"] = "Installing", ["progress_body"] = "Please wait", ["error_title"] = "Error", ["error_body"] = "We could not install", ["retry"] = "Retry", ["close_return_to_vrcnt"] = "Close and return to VRCNT", ["complete_title"] = "Complete", ["complete_body"] = "Done", ["close"] = "Close",
+                ["progress_title"] = "Installing", ["progress_body"] = "Please wait", ["error_title"] = "Error", ["error_body"] = "We could not install",
+                ["error_install_path_foreign"] = "Folder has other files", ["error_recovery_required"] = "Earlier setup was interrupted", ["error_insufficient_space"] = "Not enough space", ["error_processes_running"] = "Close VRCNT first", ["retry"] = "Retry", ["close_return_to_vrcnt"] = "Close and return to VRCNT", ["complete_title"] = "Complete", ["complete_body"] = "Done", ["close"] = "Close",
                 ["activity_history"] = "Activity history", ["phase_preparing"] = "Preparing installation", ["phase_downloading"] = "Downloading packages", ["phase_verifying"] = "Verifying packages", ["phase_extracting"] = "Extracting files", ["phase_installing"] = "Applying runtime update", ["phase_finalizing"] = "Finalizing installation", ["installed_edition"] = "Installed edition", ["active_status"] = "Active",
             }, StringComparer.Ordinal);
         return new InstallerViewModel(operations, options, InstallerLocalizer.FromCatalog(languages, translations), launcher, gpuAdvisoryPolicy, gpuSelectionPolicy: gpuSelectionPolicy);

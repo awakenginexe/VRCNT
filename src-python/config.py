@@ -379,6 +379,10 @@ class ManagedList(list):
 # Descriptor for simple managed config properties to reduce repetitive getters/setters.
 # It performs optional type validation, optional allowed-values check, and calls
 # instance.saveConfig(...) on successful set.
+# Auto ends phrases at natural pauses (Silero VAD); manual uses the timeout fields.
+PHRASE_MODES = ("auto", "manual")
+
+
 class ManagedProperty:
     def __init__(self, name: str, type_: type = None, allowed=None, immediate_save: bool = False, serialize: bool = True, readonly: bool = False, mutable_tracking: bool = False):
         self.name = name
@@ -945,7 +949,7 @@ def _auth_keys_validator(val, inst):
         return None
 
     expected_keys = set(current)
-    legacy_optional_keys = {"DeepSeek_API", "Groq_Whisper_API"}
+    legacy_optional_keys = {"DeepSeek_API", "Groq_Whisper_API", "Google_Cloud_API", "MyMemory_Email", "MyMemory_API"}
     received_keys = set(val)
     if not received_keys.issubset(expected_keys):
         return None
@@ -1125,6 +1129,7 @@ class Config:
     MIC_AUTOMATIC_THRESHOLD = ManagedProperty('MIC_AUTOMATIC_THRESHOLD', type_=bool)
     MIC_RECORD_TIMEOUT = ManagedProperty('MIC_RECORD_TIMEOUT', type_=int)
     MIC_PHRASE_TIMEOUT = ManagedProperty('MIC_PHRASE_TIMEOUT', type_=int)
+    MIC_PHRASE_MODE = ManagedProperty('MIC_PHRASE_MODE', type_=str, allowed=lambda v, inst: v in PHRASE_MODES)
     MIC_MAX_PHRASES = ManagedProperty('MIC_MAX_PHRASES', type_=int)
     MIC_AVG_LOGPROB = ManagedProperty('MIC_AVG_LOGPROB', type_=(int, float))
     MIC_NO_SPEECH_PROB = ManagedProperty('MIC_NO_SPEECH_PROB', type_=(int, float))
@@ -1148,6 +1153,7 @@ class Config:
     SPEAKER_AUTOMATIC_THRESHOLD = ManagedProperty('SPEAKER_AUTOMATIC_THRESHOLD', type_=bool)
     SPEAKER_RECORD_TIMEOUT = ManagedProperty('SPEAKER_RECORD_TIMEOUT', type_=int)
     SPEAKER_PHRASE_TIMEOUT = ManagedProperty('SPEAKER_PHRASE_TIMEOUT', type_=int)
+    SPEAKER_PHRASE_MODE = ManagedProperty('SPEAKER_PHRASE_MODE', type_=str, allowed=lambda v, inst: v in PHRASE_MODES)
     SPEAKER_MAX_PHRASES = ManagedProperty('SPEAKER_MAX_PHRASES', type_=int)
     SPEAKER_AVG_LOGPROB = ManagedProperty('SPEAKER_AVG_LOGPROB', type_=(int, float))
     SPEAKER_NO_SPEECH_PROB = ManagedProperty('SPEAKER_NO_SPEECH_PROB', type_=(int, float))
@@ -1255,7 +1261,7 @@ class Config:
 
     def init_config(self):
         # Read Only
-        self._VERSION = "6.2.0"
+        self._VERSION = "6.3.0"
         if getattr(sys, 'frozen', False):
             self._PATH_LOCAL = os_path.dirname(sys.executable)
         else:
@@ -1442,6 +1448,7 @@ class Config:
         self._MIC_AUTOMATIC_THRESHOLD = False
         self._MIC_RECORD_TIMEOUT = 3
         self._MIC_PHRASE_TIMEOUT = 3
+        self._MIC_PHRASE_MODE = "auto"
         self._MIC_MAX_PHRASES = 10
         self._MIC_WORD_FILTER = []
         self._HOTKEYS = {
@@ -1476,6 +1483,7 @@ class Config:
         self._SPEAKER_AUTOMATIC_THRESHOLD = False
         self._SPEAKER_RECORD_TIMEOUT = 3
         self._SPEAKER_PHRASE_TIMEOUT = 3
+        self._SPEAKER_PHRASE_MODE = "auto"
         self._SPEAKER_MAX_PHRASES = 10
         self._SPEAKER_AVG_LOGPROB = -0.8
         self._SPEAKER_NO_SPEECH_PROB = 0.6
@@ -1493,6 +1501,9 @@ class Config:
         self._OSC_PORT = 9000
         self._AUTH_KEYS = {
             "DeepL_API": None,
+            "Google_Cloud_API": None,
+            "MyMemory_Email": None,
+            "MyMemory_API": None,
             "Plamo_API": None,
             "Gemini_API": None,
             "OpenAI_API": None,

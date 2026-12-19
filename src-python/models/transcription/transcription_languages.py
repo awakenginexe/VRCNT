@@ -242,6 +242,7 @@ transcription_lang = {
         "China":{
             "Google": "cmn-Hans-CN",
             "Whisper": "zh",
+            "Whisper Thai": "zh",
             "Parakeet": "",
             "Vosk": "zh",
             "SenseVoice": "zh",
@@ -249,6 +250,7 @@ transcription_lang = {
         "Hong Kong":{
             "Google": "cmn-Hans-HK",
             "Whisper": "zh",
+            "Whisper Thai": "zh",
             "Parakeet": "",
             "Vosk": "zh",
             "SenseVoice": "zh",
@@ -258,6 +260,7 @@ transcription_lang = {
         "Taiwan":{
             "Google": "cmn-Hant-TW",
             "Whisper": "zh",
+            "Whisper Thai": "zh",
             "Parakeet": "",
             "Vosk": "zh",
             "SenseVoice": "zh",
@@ -265,6 +268,7 @@ transcription_lang = {
         "Hong Kong":{
             "Google": "yue-Hant-HK",
             "Whisper": "yue",
+            "Whisper Thai": "zh",
             "Parakeet": "",
             "Vosk": "",
             "SenseVoice": "yue",

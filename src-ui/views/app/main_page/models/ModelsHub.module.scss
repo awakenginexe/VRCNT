@@ -93,21 +93,14 @@
         border-color: rgba(167, 139, 250, 0.28);
     }
 
-    &[data-tier="thai"] {
+    &[data-tier="thai"],
+    &[data-tier="chinese"] {
         background: rgba(245, 158, 11, 0.14);
         color: #fbbf24;
         border-color: rgba(245, 158, 11, 0.28);
     }
 }
 
-.rating_chip {
-    border-radius: var(--lg_radius_pill);
-    padding: 0.2rem 0.5rem;
-    font-size: 0.9rem;
-    font-weight: 750;
-    background: rgba(255, 255, 255, 0.05);
-    color: var(--dark_200_color);
-}
 
 .model_name_row {
     display: flex;
@@ -131,10 +124,6 @@
     margin-top: 0.2rem;
 }
 
-.row_rating {
-    font-size: 0.9rem;
-    color: var(--dark_350_color);
-}
 
 .hero {
     display: flex;

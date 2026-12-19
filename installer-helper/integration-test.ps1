@@ -218,12 +218,17 @@ manifest = {
   Set-Content -LiteralPath "$unownedDestination/config.json" -Value '{"legacy":true}' -Encoding utf8
   Set-Content -LiteralPath "$unownedDestination/weights/model.bin" -Value 'legacy weights' -Encoding utf8
   Set-Content -LiteralPath "$unownedDestination/logs/legacy.log" -Value 'legacy log' -Encoding utf8
+  # A file VRCNT never writes marks the folder as someone else's, so setup must not replace it.
+  Set-Content -LiteralPath "$unownedDestination/notes.txt" -Value 'user file' -Encoding utf8
   $unowned = Invoke-Helper $release (Join-Path $testRoot 'unowned-cache') $unownedDestination 'http://127.0.0.1:1'
   if ($unowned.ExitCode -eq 0) {
     throw "Unowned runtime replacement unexpectedly succeeded:`n$($unowned.Output)"
   }
   if (Test-Path (Join-Path $env:LOCALAPPDATA 'VRCNTData')) {
     throw 'Unowned runtime replacement modified the user-data root before ownership validation.'
+  }
+  if (-not (Test-Path "$unownedDestination/notes.txt")) {
+    throw 'Unowned runtime replacement removed a file that is not part of VRCNT.'
   }
   if ($Scenario -eq 'InvalidTargetPreservation') {
     Write-Output 'Release helper invalid-target preservation scenario passed.'

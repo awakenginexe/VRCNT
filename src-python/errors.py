@@ -63,6 +63,9 @@ class ErrorCode(str, Enum):
     VALIDATION_SPEAKER_RECORD_TIMEOUT = "VALIDATION_SPEAKER_RECORD_TIMEOUT"
     VALIDATION_SPEAKER_PHRASE_TIMEOUT = "VALIDATION_SPEAKER_PHRASE_TIMEOUT"
     VALIDATION_SPEAKER_MAX_PHRASES = "VALIDATION_SPEAKER_MAX_PHRASES"
+    VALIDATION_MIC_PHRASE_MODE = "VALIDATION_MIC_PHRASE_MODE"
+    VALIDATION_SPEAKER_PHRASE_MODE = "VALIDATION_SPEAKER_PHRASE_MODE"
+    VALIDATION_MYMEMORY_EMAIL = "VALIDATION_MYMEMORY_EMAIL"
     VALIDATION_INVALID_IP = "VALIDATION_INVALID_IP"
     VALIDATION_CANNOT_SET_IP = "VALIDATION_CANNOT_SET_IP"
     
@@ -71,6 +74,7 @@ class ErrorCode(str, Enum):
     # ============================================================================
     AUTH_DEEPL_LENGTH = "AUTH_DEEPL_LENGTH"
     AUTH_DEEPL_FAILED = "AUTH_DEEPL_FAILED"
+    AUTH_GOOGLE_CLOUD_FAILED = "AUTH_GOOGLE_CLOUD_FAILED"
     AUTH_PLAMO_LENGTH = "AUTH_PLAMO_LENGTH"
     AUTH_PLAMO_FAILED = "AUTH_PLAMO_FAILED"
     AUTH_GEMINI_LENGTH = "AUTH_GEMINI_LENGTH"
@@ -103,6 +107,7 @@ class ErrorCode(str, Enum):
     # ============================================================================
     CONNECTION_LMSTUDIO_FAILED = "CONNECTION_LMSTUDIO_FAILED"
     CONNECTION_OLLAMA_FAILED = "CONNECTION_OLLAMA_FAILED"
+    CONNECTION_GOOGLE_CLOUD_FAILED = "CONNECTION_GOOGLE_CLOUD_FAILED"
     CONNECTION_LMSTUDIO_URL_INVALID = "CONNECTION_LMSTUDIO_URL_INVALID"
     
     # ============================================================================
@@ -338,6 +343,24 @@ ERROR_METADATA: Dict[ErrorCode, Dict[str, Any]] = {
         "severity": "warning",
         "user_action_required": True,
     },
+    ErrorCode.VALIDATION_MIC_PHRASE_MODE: {
+        "category": ErrorCategory.VALIDATION,
+        "message": "Mic phrase mode must be auto or manual",
+        "severity": "warning",
+        "user_action_required": True,
+    },
+    ErrorCode.VALIDATION_SPEAKER_PHRASE_MODE: {
+        "category": ErrorCategory.VALIDATION,
+        "message": "Speaker phrase mode must be auto or manual",
+        "severity": "warning",
+        "user_action_required": True,
+    },
+    ErrorCode.VALIDATION_MYMEMORY_EMAIL: {
+        "category": ErrorCategory.VALIDATION,
+        "message": "MyMemory email address is not valid",
+        "severity": "warning",
+        "user_action_required": True,
+    },
     ErrorCode.VALIDATION_SPEAKER_MAX_PHRASES: {
         "category": ErrorCategory.VALIDATION,
         "message": "Speaker max phrases value is out of range",
@@ -367,6 +390,12 @@ ERROR_METADATA: Dict[ErrorCode, Dict[str, Any]] = {
     ErrorCode.AUTH_DEEPL_FAILED: {
         "category": ErrorCategory.AUTH,
         "message": "Authentication failure of deepL auth key",
+        "severity": "error",
+        "user_action_required": True,
+    },
+    ErrorCode.AUTH_GOOGLE_CLOUD_FAILED: {
+        "category": ErrorCategory.AUTH,
+        "message": "Google Cloud Translation rejected the API key",
         "severity": "error",
         "user_action_required": True,
     },
@@ -515,6 +544,12 @@ ERROR_METADATA: Dict[ErrorCode, Dict[str, Any]] = {
     ErrorCode.CONNECTION_OLLAMA_FAILED: {
         "category": ErrorCategory.CONNECTION,
         "message": "Cannot connect to ollama server",
+        "severity": "error",
+        "user_action_required": True,
+    },
+    ErrorCode.CONNECTION_GOOGLE_CLOUD_FAILED: {
+        "category": ErrorCategory.CONNECTION,
+        "message": "Could not check the Google Cloud Translation API key",
         "severity": "error",
         "user_action_required": True,
     },
@@ -695,6 +730,12 @@ ENDPOINT_ERROR_MAPPING: Dict[str, Dict[str, ErrorCode]] = {
     "/set/data/speaker_max_phrases": {
         "OUT_OF_RANGE": ErrorCode.VALIDATION_SPEAKER_MAX_PHRASES,
     },
+    "/set/data/mic_phrase_mode": {
+        "OUT_OF_RANGE": ErrorCode.VALIDATION_MIC_PHRASE_MODE,
+    },
+    "/set/data/speaker_phrase_mode": {
+        "OUT_OF_RANGE": ErrorCode.VALIDATION_SPEAKER_PHRASE_MODE,
+    },
     "/set/data/osc_ip_address": {
         "INVALID": ErrorCode.VALIDATION_INVALID_IP,
         "CANNOT_SET": ErrorCode.VALIDATION_CANNOT_SET_IP,
@@ -702,6 +743,12 @@ ENDPOINT_ERROR_MAPPING: Dict[str, Dict[str, ErrorCode]] = {
     "/set/data/deepl_auth_key": {
         "LENGTH": ErrorCode.AUTH_DEEPL_LENGTH,
         "FAILED": ErrorCode.AUTH_DEEPL_FAILED,
+    },
+    "/set/data/google_cloud_auth_key": {
+        "FAILED": ErrorCode.AUTH_GOOGLE_CLOUD_FAILED,
+    },
+    "/set/data/mymemory_email": {
+        "INVALID": ErrorCode.VALIDATION_MYMEMORY_EMAIL,
     },
     "/set/data/plamo_auth_key": {
         "LENGTH": ErrorCode.AUTH_PLAMO_LENGTH,

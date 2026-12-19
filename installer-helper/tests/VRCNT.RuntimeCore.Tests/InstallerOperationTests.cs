@@ -287,7 +287,8 @@ public sealed class InstallerOperationTests : IDisposable
         var operations = CreateOperations(engine, dataRoot);
         var options = new SetupCommandLineOptions(false, false, true, false, false, RuntimeVariant.Cuda, installPath, currentAppPath, [], null, "switch-token", statusPath);
 
-        await Assert.ThrowsAsync<InvalidOperationException>(() => operations.ExecuteRuntimeAsync(options, null, default));
+        var failure = await Assert.ThrowsAsync<SetupOperationException>(() => operations.ExecuteRuntimeAsync(options, null, default));
+        Assert.Equal("preflight_rejected", failure.Code);
         Assert.False(File.Exists(statusPath));
         Assert.True(new RuntimeSwitchStatusStore(dataRoot, statusPath).HasMatchingRetryClear("switch-nonce", "switch-token", "cuda", installPath, currentAppPath, 1));
         statusPath = WritePendingSwitch(dataRoot, currentAppPath, "retry-nonce", "retry-token");

@@ -2,13 +2,11 @@ import test from "node:test";
 import assert from "node:assert/strict";
 
 import {
-    BLOCKING_OPERATION_DELAY_MS,
     getBlockingOperationCandidate,
     getMainFunctionPendingCopyKey,
     isPageBlockingOperation,
     readBooleanBackendResult,
     resolveFailedMainFunction,
-    translationSelectionUsesCTranslate2,
 } from "../blockingOperationState.js";
 
 const createInput = (overrides = {}) => ({
@@ -138,15 +136,15 @@ test("a terminal startup error stays visible without reporting completed progres
     }), false);
 });
 
-test("only a pending activation whose old value is false is selected", () => {
+test("pending activations never produce a blocking candidate", () => {
     const operation = getBlockingOperationCandidate(createInput({
         translationStatus: { state: "pending", data: false },
+        transcriptionSendStatus: { state: "pending", data: false },
+        transcriptionReceiveStatus: { state: "pending", data: false },
+        translationSelectionPending: true,
     }));
 
-    assert.equal(operation.id, "translation");
-    assert.equal(operation.titleKey, "main_page.translation");
-    assert.equal(operation.delayMs, 250);
-    assert.deepEqual(operation.progress, { kind: "indeterminate" });
+    assert.equal(operation, null);
 });
 
 test("a pending deactivation whose old value is true is ignored", () => {
@@ -159,36 +157,6 @@ test("a pending deactivation whose old value is true is ignored", () => {
     assert.equal(operation, null);
 });
 
-test("enabled CTranslate2 provider transitions reuse translation blocking", () => {
-    const operation = getBlockingOperationCandidate(createInput({
-        translationStatus: { state: "ok", data: true },
-        translationSelectionPending: true,
-    }));
-
-    assert.equal(operation.id, "translation");
-    assert.equal(operation.titleKey, "main_page.translation");
-    assert.equal(operation.delayMs, BLOCKING_OPERATION_DELAY_MS);
-});
-
-test("provider transition helper checks primary providers only", () => {
-    assert.equal(translationSelectionUsesCTranslate2({
-        current: "Google",
-        proposed: "CTranslate2",
-    }), true);
-    assert.equal(translationSelectionUsesCTranslate2({
-        current: "CTranslate2",
-        proposed: "Bing",
-    }), true);
-    assert.equal(translationSelectionUsesCTranslate2({
-        current: ["Google", "CTranslate2"],
-        proposed: ["Google", "Bing"],
-    }), false);
-    assert.equal(translationSelectionUsesCTranslate2({
-        current: ["Google", "Bing"],
-        proposed: "Bing",
-    }), false);
-});
-
 test("foreground pending state is not a blocking-operation input", () => {
     const operation = getBlockingOperationCandidate({
         ...createInput(),
@@ -196,42 +164,6 @@ test("foreground pending state is not a blocking-operation input", () => {
     });
 
     assert.equal(operation, null);
-});
-
-test("activation priority is translation, then send, then receive", () => {
-    const allPending = createInput({
-        translationStatus: { state: "pending", data: false },
-        transcriptionSendStatus: { state: "pending", data: false },
-        transcriptionReceiveStatus: { state: "pending", data: false },
-    });
-    assert.equal(getBlockingOperationCandidate(allPending).id, "translation");
-
-    assert.equal(getBlockingOperationCandidate({
-        ...allPending,
-        translationStatus: { state: "ok", data: false },
-    }).id, "transcription_send");
-
-    assert.equal(getBlockingOperationCandidate({
-        ...allPending,
-        translationStatus: { state: "ok", data: false },
-        transcriptionSendStatus: { state: "ok", data: false },
-    }).id, "transcription_receive");
-});
-
-test("every activation uses the exact blocking delay", () => {
-    assert.equal(BLOCKING_OPERATION_DELAY_MS, 250);
-
-    const statusFields = [
-        "translationStatus",
-        "transcriptionSendStatus",
-        "transcriptionReceiveStatus",
-    ];
-    for (const statusField of statusFields) {
-        const operation = getBlockingOperationCandidate(createInput({
-            [statusField]: { state: "pending", data: false },
-        }));
-        assert.equal(operation.delayMs, BLOCKING_OPERATION_DELAY_MS, statusField);
-    }
 });
 
 test("pending copy changes at exactly five and thirty seconds", () => {

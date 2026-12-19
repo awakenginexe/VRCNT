@@ -136,7 +136,10 @@ public sealed class SetupCommandOperations : ISetupCommandOperations
                     statusStore.WriteTerminal("failed", targetVariant == RuntimeVariant.Cuda ? "cuda" : "cpu", shutdownHandoff!, result.ErrorCode, result.ErrorMessage);
                     terminalStatusWritten = true;
                 }
-                throw new InvalidOperationException(result.ErrorMessage ?? result.ErrorCode ?? "Runtime installation failed.");
+                throw new SetupOperationException(
+                    result.ErrorCode ?? "transaction_failed",
+                    result.ErrorMessage ?? result.ErrorCode ?? "Runtime installation failed.",
+                    DescribeInstallFolder(installPath, paths.DataRoot, targetVariant, result));
             }
             if (!options.IsSwitch)
             {
@@ -168,6 +171,23 @@ public sealed class SetupCommandOperations : ISetupCommandOperations
                 else statusStore.WriteTerminal("failed", targetVariant == RuntimeVariant.Cuda ? "cuda" : "cpu", shutdownHandoff, "transaction_failed", exception.Message);
             }
             throw;
+        }
+    }
+
+    private static string DescribeInstallFolder(string installPath, string dataRoot, RuntimeVariant variant, RuntimeOperationResult result)
+    {
+        try
+        {
+            var exists = Directory.Exists(installPath);
+            var entries = exists ? Directory.EnumerateFileSystemEntries(installPath).Select(Path.GetFileName).Take(20).ToArray() : [];
+            return string.Join('\n',
+                $"setup_version={ManagerCapabilities.Current.Version} variant={variant} code={result.ErrorCode} rolled_back={result.RolledBack} recovery_required={result.RecoveryRequired}",
+                $"install_path={SetupDiagnostics.RedactProfile(installPath)} exists={exists} entries=[{string.Join(", ", entries)}]",
+                $"runtime_state={(File.Exists(Path.Combine(dataRoot, "runtime.json")) ? "present" : "missing")} marker={(File.Exists(Path.Combine(installPath, "VRCNT.runtime.json")) ? "present" : "missing")}");
+        }
+        catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
+        {
+            return $"install_folder_unreadable={exception.GetType().Name}";
         }
     }
 

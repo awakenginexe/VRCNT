@@ -6,6 +6,7 @@ nvidia-cufft-cu12==11.3.3.83
 faster-whisper==1.2.1
 ctranslate2==4.8.1
 onnxruntime-gpu==1.19.2
+opencc==1.4.2
 -f https://k2-fsa.github.io/sherpa/onnx/cuda.html
 sherpa-onnx==1.13.0+cuda12.cudnn9
 vosk==0.3.45

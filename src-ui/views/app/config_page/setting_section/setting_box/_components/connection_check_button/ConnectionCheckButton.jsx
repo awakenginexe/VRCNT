@@ -5,10 +5,10 @@ export const ConnectionCheckButton = (props) => {
     const { t } = useI18n();
 
     const label = props.state === "pending"
-        ? `${t("config_page.common.connection_check.checking")} 🌀`
+        ? `${t("config_page.common.connection_check.checking")}`
         : props.variable === true
-            ? `${t("config_page.common.connection_check.connected")} ✅`
-            : `${t("config_page.common.connection_check.disconnected")} ❌`;
+            ? `${t("config_page.common.connection_check.connected")}`
+            : `${t("config_page.common.connection_check.disconnected")}`;
 
     return (
         <div className={styles.container}>

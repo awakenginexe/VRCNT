@@ -33,10 +33,12 @@ export const _useBackendErrorHandling = () => {
         updateMicRecordTimeout,
         updateMicPhraseTimeout,
         updateMicMaxWords,
+        updateMicPhraseMode,
 
         updateSpeakerRecordTimeout,
         updateSpeakerPhraseTimeout,
         updateSpeakerMaxWords,
+        updateSpeakerPhraseMode,
         updateGroqWhisperAuthKey,
 
         downloadFailedWhisperWeightTypeStatus,
@@ -50,6 +52,8 @@ export const _useBackendErrorHandling = () => {
 
     const {
         updateDeepLAuthKey,
+        updateGoogleCloudAuthKey,
+        updateMyMemoryEmail,
 
         updatePlamoAuthKey,
         updateSelectedPlamoModel,
@@ -268,6 +272,12 @@ export const _useBackendErrorHandling = () => {
                 updateMicPhraseTimeout(data);
                 showNotification_Error(t("common_error.invalid_value_mic_phrase_timeout", { mic_record_timeout_label: t("config_page.transcription.mic_record_timeout.label") }), { category_id: error_code });
                 return;
+            case "VALIDATION_MIC_PHRASE_MODE":
+                updateMicPhraseMode(data);
+                return;
+            case "VALIDATION_SPEAKER_PHRASE_MODE":
+                updateSpeakerPhraseMode(data);
+                return;
             case "VALIDATION_MIC_MAX_PHRASES":
                 updateMicMaxWords(data);
                 showNotification_Error(t("common_error.invalid_value_mic_max_phrase"), { category_id: error_code });
@@ -300,6 +310,18 @@ export const _useBackendErrorHandling = () => {
             case "AUTH_DEEPL_FAILED":
                 updateDeepLAuthKey(data);
                 showNotification_Error(t("common_error.deepl_auth_key_failed_authentication"), { category_id: error_code });
+                return;
+            case "VALIDATION_MYMEMORY_EMAIL":
+                updateMyMemoryEmail(data);
+                showNotification_Error(t("common_error.mymemory_email_invalid"), { category_id: error_code });
+                return;
+            case "CONNECTION_GOOGLE_CLOUD_FAILED":
+                updateGoogleCloudAuthKey(data);
+                showNotification_Error(t("common_error.google_cloud_auth_key_unchecked"), { category_id: error_code });
+                return;
+            case "AUTH_GOOGLE_CLOUD_FAILED":
+                updateGoogleCloudAuthKey(data);
+                showNotification_Error(t("common_error.google_cloud_auth_key_failed_authentication"), { category_id: error_code });
                 return;
             case "AUTH_PLAMO_LENGTH":
             case "AUTH_PLAMO_FAILED":

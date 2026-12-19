@@ -448,6 +448,25 @@ class TranslationAttemptTests(unittest.TestCase):
                 self.assertEqual(web_translator.call_count, 1)
                 self.assertEqual(web_translator.call_args.kwargs["timeout"], 5.0)
 
+    def test_chinese_traditional_target_is_converted_to_taiwan_script(self):
+        with patch.object(self.translator, "_translate_once", return_value="软件和网络"):
+            attempt = self._attempt(
+                target_language="Chinese Traditional",
+                target_country="Taiwan",
+            )
+
+        self.assertEqual(attempt.status, TranslationStatus.SUCCESS)
+        self.assertEqual(attempt.message, "軟體和網路")
+
+    def test_chinese_simplified_target_is_left_unchanged(self):
+        with patch.object(self.translator, "_translate_once", return_value="软件和网络"):
+            attempt = self._attempt(
+                target_language="Chinese Simplified",
+                target_country="China",
+            )
+
+        self.assertEqual(attempt.message, "软件和网络")
+
     def test_timeout_exceptions_are_exact_and_classified(self):
         self.assertEqual(
             translation_translator.PROVIDER_TIMEOUT_EXCEPTIONS,

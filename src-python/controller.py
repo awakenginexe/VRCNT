@@ -14,7 +14,7 @@ import hmac
 from os import path as os_path
 import uuid
 from device_manager import device_manager
-from config import config
+from config import PHRASE_MODES, config
 from model import (
     collapseTranslationEngineSelection,
     model,
@@ -130,6 +130,10 @@ def writeRuntimeActivationProof(activation_context: dict, proof: dict) -> None:
     with open(pipe_path, "w", encoding="utf-8", newline="\n") as pipe:
         pipe.write(json.dumps(proof, separators=(",", ":")))
         pipe.write("\n")
+
+# A light check: the address is only passed to MyMemory to raise its free quota.
+_EMAIL_PATTERN = re.compile(r"[^@\s]+@[^@\s]+\.[^@\s]+")
+
 
 class Controller:
     def __init__(self) -> None:
@@ -1652,7 +1656,12 @@ class Controller:
         )
         engine = self._getSourceTranscriptionEngine(source)
         language_values = (
-            runtime_language_slots(engine, tab_languages, direction)
+            runtime_language_slots(
+                engine,
+                tab_languages,
+                direction,
+                tuned_model=self._getSourceTranscriptionProfile(source).get("models", {}).get("Whisper Thai"),
+            )
             if only_enabled
             else tab_languages.values()
         )
@@ -4311,6 +4320,20 @@ class Controller:
         return response
 
     @staticmethod
+    def getMicPhraseMode(*args, **kwargs) -> dict:
+        return {"status":200, "result":config.MIC_PHRASE_MODE}
+
+    @staticmethod
+    def setMicPhraseMode(data, *args, **kwargs) -> dict:
+        if data in PHRASE_MODES:
+            config.MIC_PHRASE_MODE = data
+            return {"status":200, "result":config.MIC_PHRASE_MODE}
+        return VRCTError.create_error_response(
+            ErrorCode.VALIDATION_MIC_PHRASE_MODE,
+            data=config.MIC_PHRASE_MODE
+        )
+
+    @staticmethod
     def getMicMaxPhrases(*args, **kwargs) -> dict:
         return {"status":200, "result":config.MIC_MAX_PHRASES}
 
@@ -4488,6 +4511,20 @@ class Controller:
         return response
 
     @staticmethod
+    def getSpeakerPhraseMode(*args, **kwargs) -> dict:
+        return {"status":200, "result":config.SPEAKER_PHRASE_MODE}
+
+    @staticmethod
+    def setSpeakerPhraseMode(data, *args, **kwargs) -> dict:
+        if data in PHRASE_MODES:
+            config.SPEAKER_PHRASE_MODE = data
+            return {"status":200, "result":config.SPEAKER_PHRASE_MODE}
+        return VRCTError.create_error_response(
+            ErrorCode.VALIDATION_SPEAKER_PHRASE_MODE,
+            data=config.SPEAKER_PHRASE_MODE
+        )
+
+    @staticmethod
     def getSpeakerMaxPhrases(*args, **kwargs) -> dict:
         return {"status":200, "result":config.SPEAKER_MAX_PHRASES}
 
@@ -4599,7 +4636,7 @@ class Controller:
         return {"status":200, "result":config.AUTH_KEYS["DeepL_API"]}
 
     def setDeeplAuthKey(self, data, *args, **kwargs) -> dict:
-        printLog("Set DeepL Auth Key", data)
+        printLog("Set DeepL Auth Key")
         translator_name = "DeepL_API"
         try:
             data = str(data)
@@ -4640,11 +4677,110 @@ class Controller:
         self.updateTranslationEngineAndEngineList()
         return {"status":200, "result":config.AUTH_KEYS[translator_name]}
 
+    @staticmethod
+    def getGoogleCloudAuthKey(*args, **kwargs) -> dict:
+        return {"status":200, "result":config.AUTH_KEYS["Google_Cloud_API"]}
+
+    def setGoogleCloudAuthKey(self, data, *args, **kwargs) -> dict:
+        printLog("Set Google Cloud Auth Key")
+        translator_name = "Google_Cloud_API"
+        try:
+            data = str(data).strip()
+            checked = model.authenticationTranslatorGoogleCloudAuthKey(auth_key=data) if data else False
+            if checked is True:
+                auth_keys = config.AUTH_KEYS
+                auth_keys[translator_name] = data
+                config.AUTH_KEYS = auth_keys
+                config.SELECTABLE_TRANSLATION_ENGINE_STATUS[translator_name] = True
+                self.updateTranslationEngineAndEngineList()
+                response = {"status":200, "result":config.AUTH_KEYS[translator_name]}
+            else:
+                # None: Google could not be reached or would not say (billing, API off).
+                response = VRCTError.create_error_response(
+                    ErrorCode.CONNECTION_GOOGLE_CLOUD_FAILED if checked is None else ErrorCode.AUTH_GOOGLE_CLOUD_FAILED,
+                    data=config.AUTH_KEYS[translator_name]
+                )
+        except Exception as e:
+            errorLogging()
+            response = VRCTError.create_exception_error_response(
+                e,
+                data=config.AUTH_KEYS[translator_name]
+            )
+        return response
+
+    def delGoogleCloudAuthKey(self, *args, **kwargs) -> dict:
+        translator_name = "Google_Cloud_API"
+        auth_keys = config.AUTH_KEYS
+        auth_keys[translator_name] = None
+        config.AUTH_KEYS = auth_keys
+        config.SELECTABLE_TRANSLATION_ENGINE_STATUS[translator_name] = False
+        self.updateTranslationEngineAndEngineList()
+        return {"status":200, "result":config.AUTH_KEYS[translator_name]}
+
+    @staticmethod
+    def _saveMyMemoryCredential(name: str, value) -> None:
+        auth_keys = config.AUTH_KEYS
+        auth_keys[name] = value
+        config.AUTH_KEYS = auth_keys
+        model.setTranslatorMyMemoryCredentials(
+            config.AUTH_KEYS["MyMemory_Email"],
+            config.AUTH_KEYS["MyMemory_API"],
+        )
+
+    @staticmethod
+    def getMyMemoryEmail(*args, **kwargs) -> dict:
+        return {"status":200, "result":config.AUTH_KEYS["MyMemory_Email"]}
+
+    def setMyMemoryEmail(self, data, *args, **kwargs) -> dict:
+        printLog("Set MyMemory Email")
+        try:
+            data = "" if data is None else str(data).strip()
+            if data and not _EMAIL_PATTERN.fullmatch(data):
+                return VRCTError.create_error_response(
+                    ErrorCode.VALIDATION_MYMEMORY_EMAIL,
+                    data=config.AUTH_KEYS["MyMemory_Email"]
+                )
+            self._saveMyMemoryCredential("MyMemory_Email", data or None)
+            response = {"status":200, "result":config.AUTH_KEYS["MyMemory_Email"]}
+        except Exception as e:
+            errorLogging()
+            response = VRCTError.create_exception_error_response(
+                e,
+                data=config.AUTH_KEYS["MyMemory_Email"]
+            )
+        return response
+
+    def delMyMemoryEmail(self, *args, **kwargs) -> dict:
+        self._saveMyMemoryCredential("MyMemory_Email", None)
+        return {"status":200, "result":config.AUTH_KEYS["MyMemory_Email"]}
+
+    @staticmethod
+    def getMyMemoryAuthKey(*args, **kwargs) -> dict:
+        return {"status":200, "result":config.AUTH_KEYS["MyMemory_API"]}
+
+    def setMyMemoryAuthKey(self, data, *args, **kwargs) -> dict:
+        printLog("Set MyMemory AuthKey")
+        try:
+            data = "" if data is None else str(data).strip()
+            self._saveMyMemoryCredential("MyMemory_API", data or None)
+            response = {"status":200, "result":config.AUTH_KEYS["MyMemory_API"]}
+        except Exception as e:
+            errorLogging()
+            response = VRCTError.create_exception_error_response(
+                e,
+                data=config.AUTH_KEYS["MyMemory_API"]
+            )
+        return response
+
+    def delMyMemoryAuthKey(self, *args, **kwargs) -> dict:
+        self._saveMyMemoryCredential("MyMemory_API", None)
+        return {"status":200, "result":config.AUTH_KEYS["MyMemory_API"]}
+
     def getPlamoAuthKey(self, *args, **kwargs) -> dict:
         return {"status":200, "result":config.AUTH_KEYS["Plamo_API"]}
 
     def setPlamoAuthKey(self, data, *args, **kwargs) -> dict:
-        printLog("Set Plamo Auth Key", data)
+        printLog("Set Plamo Auth Key")
         translator_name = "Plamo_API"
         try:
             data = str(data)
@@ -4731,7 +4867,7 @@ class Controller:
         return {"status":200, "result":config.AUTH_KEYS["Gemini_API"]}
 
     def setGeminiAuthKey(self, data, *args, **kwargs) -> dict:
-        printLog("Set Gemini Auth Key", data)
+        printLog("Set Gemini Auth Key")
         translator_name = "Gemini_API"
         try:
             data = str(data)
@@ -4957,7 +5093,7 @@ class Controller:
         return {"status": 200, "result": data}
 
     def setOpenAIAuthKey(self, data, *args, **kwargs) -> dict:
-        printLog("Set OpenAI Auth Key", data)
+        printLog("Set OpenAI Auth Key")
         translator_name = "OpenAI_API"
         try:
             data = str(data)
@@ -5045,7 +5181,7 @@ class Controller:
         return {"status":200, "result":config.AUTH_KEYS["Groq_API"]}
 
     def setGroqAuthKey(self, data, *args, **kwargs) -> dict:
-        printLog("Set Groq Auth Key", data)
+        printLog("Set Groq Auth Key")
         translator_name = "Groq_API"
         try:
             data = str(data)
@@ -5135,7 +5271,7 @@ class Controller:
         return {"status": 200, "result": config.AUTH_KEYS["Groq_Whisper_API"]}
 
     def setGroqWhisperAuthKey(self, data, *args, **kwargs) -> dict:
-        printLog("Set Groq Whisper Auth Key", "<redacted>")
+        printLog("Set Groq Whisper Auth Key")
         try:
             data = str(data)
             if not data.startswith("gsk") or len(data) < 40:
@@ -5195,7 +5331,7 @@ class Controller:
         return {"status":200, "result":config.AUTH_KEYS["OpenRouter_API"]}
 
     def setOpenRouterAuthKey(self, data, *args, **kwargs) -> dict:
-        printLog("Set OpenRouter Auth Key", data)
+        printLog("Set OpenRouter Auth Key")
         translator_name = "OpenRouter_API"
         try:
             data = str(data)
@@ -7259,7 +7395,7 @@ class Controller:
         )
 
     def _applyFastStartupTranslationStatus(self, connected_network: bool, ctranslate2_available: bool) -> None:
-        online_engines = {"Google", "Bing", "Papago", "DeepL"}
+        online_engines = {"Google", "Bing", "Papago", "DeepL", "MyMemory"}
         for engine in config.SELECTABLE_TRANSLATION_ENGINE_STATUS.keys():
             if engine == "CTranslate2":
                 config.SELECTABLE_TRANSLATION_ENGINE_STATUS[engine] = ctranslate2_available
@@ -7335,6 +7471,21 @@ class Controller:
                                     status = True
                                 else:
                                     auth_key_invalid = True
+                        case "MyMemory":
+                            model.setTranslatorMyMemoryCredentials(
+                                config.AUTH_KEYS["MyMemory_Email"],
+                                config.AUTH_KEYS["MyMemory_API"],
+                            )
+                            status = connected_network is True
+                        case "Google_Cloud_API":
+                            # Offline is not a rejected key: keep the saved key.
+                            if config.AUTH_KEYS[engine] is None or connected_network is not True:
+                                status = False
+                            else:
+                                checked = model.authenticationTranslatorGoogleCloudAuthKey(auth_key=config.AUTH_KEYS[engine])
+                                status = checked is True
+                                # Only a rejected key is cleared; a failed check keeps it.
+                                auth_key_invalid = checked is False
                         case "Plamo_API":
                             if config.AUTH_KEYS[engine] is None:
                                 status = False

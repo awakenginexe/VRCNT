@@ -33,6 +33,9 @@ common_error:
     translation_rate_limited: "{{engines}} ถูกจำกัดอัตรา ระบบจะทดสอบอีกครั้งอัตโนมัติกับคำแปลถัดไปใน {{seconds}} วินาที"
     deepl_auth_key_invalid_length: "ความยาวของ DeepL Auth Key ไม่ถูกต้อง"
     deepl_auth_key_failed_authentication: "Auth Key ไม่ถูกต้อง หรือถึงขีดจำกัดการใช้งาน API"
+    google_cloud_auth_key_failed_authentication: "คีย์ API ของ Google Cloud Translation ถูกปฏิเสธ หรือยังไม่ได้เปิดใช้ Cloud Translation API"
+    google_cloud_auth_key_unchecked: "ตรวจสอบคีย์ API ของ Google Cloud Translation ไม่ได้ ตรวจสอบการเชื่อมต่อ การเปิดใช้การเรียกเก็บเงิน และการเปิดใช้ Cloud Translation API แล้วบันทึกอีกครั้ง"
+    mymemory_email_invalid: "กรอกอีเมลที่ถูกต้อง หรือเว้นว่างไว้"
 
     invalid_value_mic_record_timeout: "ค่านี้ต้องไม่มากกว่า '{{mic_phrase_timeout_label}}' และต้องเป็น 0 ขึ้นไป"
     invalid_value_mic_phrase_timeout: "ค่านี้ต้องไม่ต่ำกว่า '{{mic_record_timeout_label}}' และต้องเป็น 0 ขึ้นไป"
@@ -296,6 +299,12 @@ main_page:
         thai_balanced_detail: "Thonburian Thai Large-v3 INT8 สำหรับสมดุลความแม่นยำและทรัพยากร"
         thai_best_title: "ไทยแม่นยำสูงสุด"
         thai_best_detail: "Mort666 Thai Large-v3 FP16 สำหรับความแม่นยำภาษาไทยสูงสุด"
+        chinese_fast_title: "จีน เร็ว"
+        chinese_fast_detail: "Belle Large-v3 Turbo INT8 สำหรับรู้จำภาษาจีนกลางได้เร็วบน GPU ระดับกลาง"
+        chinese_balanced_title: "จีน สมดุล"
+        chinese_balanced_detail: "Breeze ASR 25 สำหรับภาษาจีนกลางแบบไต้หวันและจีนกลางปนอังกฤษ"
+        chinese_best_title: "จีน แม่นยำสุด"
+        chinese_best_detail: "Belle Large-v3 INT8 พร้อมเครื่องหมายวรรคตอน สำหรับความแม่นยำภาษาจีนกลางสูงสุด"
         cloud_google_title: "Google"
         cloud_google_detail: "รู้จำเสียงบนคลาวด์โดยไม่ต้องดาวน์โหลดโมเดลลงเครื่อง"
         cloud_bing_title: "Bing"
@@ -542,7 +551,8 @@ main_page:
         recognition_paused: "บันทึกไว้ · พักการถอดเสียง"
         outgoing_only: "ใช้แปลขาออกเท่านั้น"
         whisper_profile_hint: "Whisper จะเลือกภาษาที่มีโอกาสสูงสุดจากรายการ แล้วถอดรหัสเพียงครั้งเดียว"
-        whisper_thai_hint: "Whisper Thai รองรับเฉพาะภาษาไทย ล็อกภาษาการรู้จำเป็นภาษาไทยและใช้ช่องภาษาเพียงหนึ่งช่อง"
+        whisper_thai_hint: "Whisper Tuning ที่ใช้โมเดลภาษาไทยรองรับเฉพาะภาษาไทย การรู้จำจะล็อกเป็นภาษาไทยและใช้ช่องภาษาเพียงช่องเดียว"
+        whisper_tuning_chinese_hint: "Whisper Tuning ที่ใช้โมเดลภาษาจีนรู้จำเฉพาะภาษาจีน ภาษาจีนภาษาแรกที่คุณเลือกจะกำหนดรูปแบบอักษร: จีนตัวย่อ ไต้หวัน หรือฮ่องกง"
         google_single_hint: "Google จะตรวจแต่ละวลีด้วยภาษาที่เลือก"
         google_parallel_hint: "Google กำลังตรวจ {{count}} ภาษาพร้อมกัน"
         sensevoice_profile_hint: "SenseVoice จะตรวจจับจากภาษาที่เลือกและโมเดลรองรับ"
@@ -969,6 +979,16 @@ config_page:
         translation_compute_device:
             label: "อุปกรณ์ประมวลผลสำหรับการแปลด้วย AI"
 
+        mymemory:
+            email:
+                label: "อีเมล MyMemory (ไม่บังคับ)"
+                desc: "MyMemory ใช้ฟรีและไม่ต้องมีบัญชี การใส่อีเมลจะเพิ่มขีดจำกัดฟรีต่อวัน อีเมลจะส่งไปที่ MyMemory เท่านั้น"
+            auth_key:
+                label: "คีย์ MyMemory (ไม่บังคับ)"
+                desc: "ใส่เฉพาะเมื่อคุณมีคีย์บัญชี MyMemory ถ้าไม่มีให้เว้นว่างไว้"
+        google_cloud_auth_key:
+            label: "คีย์ Google Cloud API"
+            desc: "ใช้คีย์ API ของ Google Cloud Translation ของคุณเอง (ค่าใช้จ่ายเรียกเก็บจากบัญชี Google Cloud ของคุณ) เมื่อต้องการใช้ ให้เปลี่ยน {{translator}} บนหน้าจอหลักเป็น Google Cloud API"
         deepl_auth_key:
             label: "DeepL Auth Key"
             desc: "เมื่อต้องการใช้งาน โปรดเปลี่ยน {{translator}} บนหน้าหลักเป็น DeepL_API ※บางภาษาอาจไม่รองรับ"
@@ -1106,15 +1126,23 @@ config_page:
             model:
                 label: "เลือกโมเดล Whisper Cloud"
                 desc: "เลือก whisper-large-v3 เพื่อความแม่นยำ หรือ whisper-large-v3-turbo เพื่อความหน่วงและต้นทุนที่ต่ำกว่า"
+        phrase_mode:
+            label: "การจบวลี"
+            desc: "อัตโนมัติจะจบวลีเมื่อคุณหยุดพูด ส่วนแบบกำหนดเองจะใช้การตั้งค่าเวลาด้านล่าง"
+            auto: "อัตโนมัติ (ช่วงหยุดพูด)"
+            manual: "กำหนดเอง (หมดเวลา)"
         whisper_weight_type:
             label: "โมเดล Whisper"
             desc: "โมเดลขนาดใหญ่มีความแม่นยำสูงกว่า แต่ใช้ทรัพยากร CPU หรือ GPU มากกว่า\nโดยเฉพาะโมเดลที่ใหญ่กว่า medium อาจใช้งานได้ยากหรือใช้งานไม่ได้ ขึ้นอยู่กับประสิทธิภาพ CPU/GPU ของคุณ"
             model_template: "โมเดล {{model_name}} ({{capacity}})"
             recommended_model_template: "โมเดล {{model_name}} ({{capacity}}) (แนะนำ)"
         whisper_thai:
-            label: "โมเดล Whisper Thai"
-            desc: "โมเดล faster-whisper สำหรับภาษาไทยเท่านั้น เลือกและดาวน์โหลดโมเดลด้วยตนเอง และล็อกภาษาการรู้จำเป็นภาษาไทย"
+            label: "โมเดล Whisper Tuning"
+            desc: "โมเดล Whisper ที่ปรับแต่งสำหรับภาษาเดียว: ภาษาไทย หรือภาษาจีน (จีนกลาง ไต้หวัน กวางตุ้ง) เลือกและดาวน์โหลดโมเดล การรู้จำจะใช้ภาษาของโมเดลนั้น"
             experimental: "ทดลอง"
+            language_thai: "ไทย"
+            language_chinese: "จีน"
+            recommended: "แนะนำ"
         whisper_decoding_profile:
             label: "โปรไฟล์การถอดรหัส Whisper"
             desc: "เลือกระหว่างความลื่นไหลใน VR และความแม่นยำของตัวถอดรหัส"
@@ -1364,6 +1392,10 @@ installer:
     progress_body: "กำลังเตรียมไฟล์ที่ตรวจสอบแล้ว อาจใช้เวลาสักครู่"
     error_title: "ต้องตรวจสอบการติดตั้ง"
     error_body: "VRCNT ไม่สามารถทำขั้นตอนนี้ให้เสร็จได้ ตรวจสอบการเชื่อมต่อและพื้นที่ว่างในดิสก์ แล้วลองอีกครั้ง"
+    error_install_path_foreign: "โฟลเดอร์นี้มีไฟล์อื่นที่ไม่ใช่ของ VRCNT ตัวติดตั้งจึงไม่แตะต้องโฟลเดอร์นี้ ย้อนกลับแล้วเลือกโฟลเดอร์ว่าง หรือโฟลเดอร์ใหม่ชื่อ VRCNT"
+    error_recovery_required: "การติดตั้งครั้งก่อนหยุดกลางคัน ตัวติดตั้งเก็บทุกสำเนาไว้เพื่อไม่ให้ข้อมูลหาย แต่เลือกเองไม่ได้ว่าจะใช้สำเนาไหน การตั้งค่าและโมเดลที่ดาวน์โหลดไว้ยังปลอดภัย โปรดส่งไฟล์ล็อกด้านล่างให้ฝ่ายช่วยเหลือของ VRCNT"
+    error_insufficient_space: "ไดรฟ์มีพื้นที่ว่างไม่พอสำหรับ VRCNT โปรดเพิ่มพื้นที่ว่างหรือเลือกโฟลเดอร์บนไดรฟ์อื่น แล้วลองอีกครั้ง"
+    error_processes_running: "VRCNT ยังทำงานอยู่ โปรดปิด VRCNT รวมถึงไอคอนในถาดระบบ แล้วลองอีกครั้ง"
     retry: "ลองอีกครั้ง"
     close_return_to_vrcnt: "ปิดและกลับไปที่ VRCNT"
     complete_title: "VRCNT พร้อมใช้งาน"

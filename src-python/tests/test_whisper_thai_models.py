@@ -21,8 +21,9 @@ import models.transcription.transcription_whisper as whisper
 
 class WhisperThaiCatalogTests(unittest.TestCase):
     def test_catalog_has_the_six_approved_models_in_order(self):
+        # Chinese models follow; see test_whisper_tuning_models.
         self.assertEqual(
-            THAI_WHISPER_MODEL_IDS,
+            THAI_WHISPER_MODEL_IDS[:6],
             (
                 "thai-thonburian-small",
                 "thai-thonburian-medium",
@@ -33,7 +34,7 @@ class WhisperThaiCatalogTests(unittest.TestCase):
             ),
         )
         self.assertEqual(
-            [model["display_name"] for model in getWhisperThaiModelCatalog()],
+            [model["display_name"] for model in getWhisperThaiModelCatalog()[:6]],
             [
                 "Thonburian Thai Small (Experimental)",
                 "Thonburian Thai Medium",
@@ -48,7 +49,11 @@ class WhisperThaiCatalogTests(unittest.TestCase):
         catalog = getWhisperThaiModelCatalog()
 
         self.assertEqual(
-            [model["id"] for model in catalog if model["experimental"]],
+            [
+                model["id"]
+                for model in catalog
+                if model["experimental"] and model["language_family"] == "thai"
+            ],
             ["thai-thonburian-small"],
         )
         self.assertEqual(

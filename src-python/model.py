@@ -91,12 +91,29 @@ LOCAL_WHISPER_AUDIO_QUEUE_SIZE = 24
 TRANSCRIPTION_PIPELINE_METRIC_HISTORY_SIZE = 256
 
 
+def _tunedWhisperModel(direction: str) -> str:
+    """Return the Whisper Tuning model of the profile used for ``direction``."""
+
+    profile = getattr(
+        config,
+        "TRANSCRIPTION_PROFILE_RECEIVE" if direction == "received" else "TRANSCRIPTION_PROFILE_SEND",
+        None,
+    )
+    models = profile.get("models", {}) if isinstance(profile, dict) else {}
+    return models.get("Whisper Thai") or getattr(config, "WHISPER_THAI_WEIGHT_TYPE", "")
+
+
 def _runtimeTranscriptionLanguageLists(
     engine: str,
     selected_languages: dict,
     direction: str,
 ) -> tuple[list[str], list[str]]:
-    active_slots = runtime_language_slots(engine, selected_languages, direction)
+    active_slots = runtime_language_slots(
+        engine,
+        selected_languages,
+        direction,
+        tuned_model=_tunedWhisperModel(direction),
+    )
     return (
         [slot["language"] for slot in active_slots],
         [slot["country"] for slot in active_slots],
@@ -1189,6 +1206,14 @@ class Model:
         self.ensure_initialized()
         result = self.translator.authenticationDeepLAuthKey(auth_key)
         return result
+
+    def authenticationTranslatorGoogleCloudAuthKey(self, auth_key: str):
+        self.ensure_initialized()
+        return self.translator.authenticationGoogleCloudAuthKey(auth_key)
+
+    def setTranslatorMyMemoryCredentials(self, email, api_key) -> None:
+        self.ensure_initialized()
+        self.translator.setMyMemoryCredentials(email, api_key)
 
     def authenticationTranslatorPlamoAuthKey(self, auth_key: str) -> bool:
         result = self.translator.authenticationPlamoAuthKey(auth_key, root_path=config.PATH_LOCAL)
@@ -2498,6 +2523,7 @@ class Model:
             phrase_timeout = config.MIC_PHRASE_TIMEOUT
             if record_timeout > phrase_timeout:
                 record_timeout = phrase_timeout
+            phrase_mode = config.MIC_PHRASE_MODE
 
             if transcription_engine == "Bing":
                 def recorder_factory():
@@ -2515,6 +2541,7 @@ class Model:
                         phrase_time_limit=record_timeout,
                         phrase_timeout=phrase_timeout,
                         record_timeout=record_timeout,
+                        phrase_mode=phrase_mode,
                     )
 
             try:
@@ -2571,7 +2598,8 @@ class Model:
                     self.mic_transcriber = AudioTranscriber(
                         speaker=False,
                         source=self.mic_audio_recorder.source,
-                        phrase_timeout=phrase_timeout,
+                        # Auto: every VAD segment is already a whole phrase.
+                        phrase_timeout=0 if phrase_mode == "auto" else phrase_timeout,
                         max_phrases=config.MIC_MAX_PHRASES,
                         transcription_engine=transcription_engine,
                         root=config.PATH_DATA,
@@ -3103,6 +3131,7 @@ class Model:
             phrase_timeout = config.SPEAKER_PHRASE_TIMEOUT
             if record_timeout > phrase_timeout:
                 record_timeout = phrase_timeout
+            phrase_mode = config.SPEAKER_PHRASE_MODE
 
             if transcription_engine == "Bing":
                 def recorder_factory():
@@ -3120,6 +3149,7 @@ class Model:
                         phrase_time_limit=record_timeout,
                         phrase_timeout=phrase_timeout,
                         record_timeout=record_timeout,
+                        phrase_mode=phrase_mode,
                     )
 
             try:
@@ -3176,7 +3206,8 @@ class Model:
                     self.speaker_transcriber = AudioTranscriber(
                         speaker=True,
                         source=self.speaker_audio_recorder.source,
-                        phrase_timeout=phrase_timeout,
+                        # Auto: every VAD segment is already a whole phrase.
+                        phrase_timeout=0 if phrase_mode == "auto" else phrase_timeout,
                         max_phrases=config.SPEAKER_MAX_PHRASES,
                         transcription_engine=transcription_engine,
                         root=config.PATH_DATA,

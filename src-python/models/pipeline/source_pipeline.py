@@ -40,6 +40,8 @@ CLOUD_TRANSLATION_PROVIDERS = frozenset(
     (
         "DeepL",
         "DeepL_API",
+        "Google_Cloud_API",
+        "MyMemory",
         "Plamo_API",
         "Gemini_API",
         "OpenAI_API",

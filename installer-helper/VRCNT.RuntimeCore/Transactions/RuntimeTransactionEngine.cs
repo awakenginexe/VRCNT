@@ -263,7 +263,6 @@ public sealed class RuntimeTransactionEngine(
                     return Task.FromResult(new RuntimeOperationResult(false, false, true, "unsafe_journal", "The pending runtime transaction journal is unsafe."));
                 var targetExists = Directory.Exists(installPath);
                 var backupExists = Directory.Exists(journal.BackupPath);
-                var stagingExists = Directory.Exists(journal.StagingPath);
                 if (backupExists && !targetExists)
                 {
                     directoryMover.Move(PathIdentity.Normalize(journal.BackupPath), PathIdentity.Normalize(installPath));
@@ -274,8 +273,7 @@ public sealed class RuntimeTransactionEngine(
                     return Task.FromResult(new RuntimeOperationResult(false, false, true, "recovery_required", "The staged runtime may not have completed activation; preserving the transaction for recovery."));
                 else if ((journal.ActiveMoveIntent || journal.StagedMoveIntent) && !targetExists)
                     return Task.FromResult(new RuntimeOperationResult(false, false, true, "recovery_required", "The interrupted replacement has no recoverable active runtime."));
-                else if (stagingExists && !targetExists)
-                    return Task.FromResult(new RuntimeOperationResult(false, false, true, "recovery_required", "The interrupted transaction has staging material without an active runtime."));
+                // No move intent means the target was never touched; the transaction holds only our own staging.
                 DeleteTransaction(transactionRoot);
             }
             return Task.FromResult(new RuntimeOperationResult(true, false, false, null, null));
@@ -366,7 +364,8 @@ public sealed class RuntimeTransactionEngine(
         catch (Exception exception) when (exception is IOException or UnauthorizedAccessException or InvalidDataException) { return false; }
     }
     private static RuntimeOperationResult Fail(string code, string message) => new(false, false, false, code, message);
-    private static string Classify(Exception exception) => exception is InvalidDataException && exception.Message.StartsWith("activation_", StringComparison.Ordinal) ? exception.Message
+    private static string Classify(Exception exception) => exception is RuntimeInstallException install ? install.Code
+        : exception is InvalidDataException && exception.Message.StartsWith("activation_", StringComparison.Ordinal) ? exception.Message
         : exception is InvalidDataException && exception.Message.Contains("volume", StringComparison.OrdinalIgnoreCase) ? "cross_volume"
         : exception is InvalidDataException && exception.Message.Contains("unsafe path", StringComparison.OrdinalIgnoreCase) ? "unsafe_archive"
         : "transaction_failed";

@@ -25,7 +25,11 @@ import {
     getActiveModelAvailability,
     getProfileControlVisibility,
 } from "./transcriptionProfileUi.js";
-import { WHISPER_CLOUD_MODELS, WHISPER_GPU_MEMORY_GB } from "./engineModelUtils.js";
+import {
+    getPhraseModeOptions,
+    WHISPER_CLOUD_MODELS,
+    WHISPER_GPU_MEMORY_GB,
+} from "./engineModelUtils.js";
 import { getTranscriptionEngineMetadata } from "@logics_common/transcriptionEngineMetadata.js";
 import { getTranscriptionEngineIconSource } from "@logics_common/transcriptionEngineIconSources.js";
 import { getTranslationProviderIcon } from "@logics_common/translationProviderMetadata.js";
@@ -289,12 +293,16 @@ export const EnginesWorkspace = () => {
         setMicPhraseTimeout,
         currentMicMaxWords,
         setMicMaxWords,
+        currentMicPhraseMode,
+        setMicPhraseMode,
         currentSpeakerRecordTimeout,
         setSpeakerRecordTimeout,
         currentSpeakerPhraseTimeout,
         setSpeakerPhraseTimeout,
         currentSpeakerMaxWords,
         setSpeakerMaxWords,
+        currentSpeakerPhraseMode,
+        setSpeakerPhraseMode,
     } = useTranscription();
     const { currentGroqAuthKey } = useTranslation();
     const { showNotification_Warning } = useNotificationStatus();
@@ -393,6 +401,7 @@ export const EnginesWorkspace = () => {
         }
         setter(patch);
     };
+    const phraseModeOptions = useMemo(() => getPhraseModeOptions(t), [t]);
     const timeoutOptions = useMemo(
         () => Array.from({ length: 31 }, (_, id) => ({ id, title: String(id) })),
         [],
@@ -425,11 +434,19 @@ export const EnginesWorkspace = () => {
     };
     const outgoingRuntimeSettings = [
         {
+            id: "mic-phrase-mode",
+            label: t("config_page.transcription.phrase_mode.label"),
+            value: currentMicPhraseMode.data,
+            options: phraseModeOptions,
+            onChange: setMicPhraseMode,
+        },
+        {
             id: "mic-record-timeout",
             label: t("config_page.transcription.mic_record_timeout.label"),
             value: currentMicRecordTimeout.data,
             options: timeoutOptions,
             onChange: setMicRecordTimeout,
+            disabled: currentMicPhraseMode.data === "auto",
         },
         {
             id: "mic-phrase-timeout",
@@ -437,6 +454,7 @@ export const EnginesWorkspace = () => {
             value: currentMicPhraseTimeout.data,
             options: timeoutOptions,
             onChange: setMicPhraseTimeout,
+            disabled: currentMicPhraseMode.data === "auto",
         },
         {
             id: "mic-max-words",
@@ -448,11 +466,19 @@ export const EnginesWorkspace = () => {
     ];
     const incomingRuntimeSettings = [
         {
+            id: "speaker-phrase-mode",
+            label: t("config_page.transcription.phrase_mode.label"),
+            value: currentSpeakerPhraseMode.data,
+            options: phraseModeOptions,
+            onChange: setSpeakerPhraseMode,
+        },
+        {
             id: "speaker-record-timeout",
             label: t("config_page.transcription.speaker_record_timeout.label"),
             value: currentSpeakerRecordTimeout.data,
             options: timeoutOptions,
             onChange: setSpeakerRecordTimeout,
+            disabled: currentSpeakerPhraseMode.data === "auto",
         },
         {
             id: "speaker-phrase-timeout",
@@ -460,6 +486,7 @@ export const EnginesWorkspace = () => {
             value: currentSpeakerPhraseTimeout.data,
             options: timeoutOptions,
             onChange: setSpeakerPhraseTimeout,
+            disabled: currentSpeakerPhraseMode.data === "auto",
         },
         {
             id: "speaker-max-words",

@@ -33,6 +33,9 @@ common_error:
     translation_rate_limited: "{{engines}} 已达到速率限制。{{seconds}} 秒后，下一次翻译会自动重新测试。"
     deepl_auth_key_invalid_length: "授权密钥字符数错误。"
     deepl_auth_key_failed_authentication: "授权密钥错误或已达API使用上限。"
+    google_cloud_auth_key_failed_authentication: "Google Cloud Translation API 密钥被拒绝，或未启用 Cloud Translation API。"
+    google_cloud_auth_key_unchecked: "无法验证 Google Cloud Translation API 密钥。请检查网络连接、是否已启用结算以及 Cloud Translation API，然后重新保存。"
+    mymemory_email_invalid: "请输入有效的邮箱地址，或留空。"
 
     invalid_value_mic_record_timeout: "数值应为 0 至 「{{mic_phrase_timeout_label}}」"
     invalid_value_mic_phrase_timeout: "转录间隔时间大于0秒且不能小于「{{mic_record_timeout_label}}」"
@@ -296,6 +299,12 @@ main_page:
         thai_balanced_detail: "Thonburian Thai Large-v3 INT8，在泰语准确度和资源之间取得平衡。"
         thai_best_title: "泰语最佳"
         thai_best_detail: "Mort666 Thai Large-v3 FP16，提供最高泰语准确度。"
+        chinese_fast_title: "中文 快速"
+        chinese_fast_detail: "Belle Large-v3 Turbo INT8，在一般 GPU 上也能快速识别普通话。"
+        chinese_balanced_title: "中文 均衡"
+        chinese_balanced_detail: "Breeze ASR 25，适合台湾普通话及中英夹杂的普通话。"
+        chinese_best_title: "中文 最佳"
+        chinese_best_detail: "带标点的 Belle Large-v3 INT8，普通话准确度最高。"
         cloud_google_title: "Google"
         cloud_google_detail: "使用云端语音识别，无需下载本地模型。"
         cloud_bing_title: "Bing"
@@ -542,7 +551,8 @@ main_page:
         recognition_paused: "已保存 · 暂停用于语音识别"
         outgoing_only: "仅用于传出翻译"
         whisper_profile_hint: "Whisper 会从所选语言中选择概率最高的一种，然后只解码一次。"
-        whisper_thai_hint: "Whisper Thai 仅支持泰语。识别语言固定为泰语，并且只使用一个语言槽位。"
+        whisper_thai_hint: "使用泰语模型的 Whisper Tuning 仅支持泰语。识别语言固定为泰语，且只使用一个语言栏位。"
+        whisper_tuning_chinese_hint: "使用中文模型的 Whisper Tuning 只识别中文。你选择的第一个中文语言决定文字：简体、台湾或香港。"
         google_single_hint: "Google 会用所选语言检查每个短语。"
         google_parallel_hint: "Google 正在并行检查 {{count}} 种语言。"
         sensevoice_profile_hint: "SenseVoice 会在模型支持的所选语言中进行检测。"
@@ -969,6 +979,16 @@ config_page:
         translation_compute_device:
             label: "AI 翻译的处理设备"
 
+        mymemory:
+            email:
+                label: "MyMemory 邮箱（可选）"
+                desc: "MyMemory 免费且无需账号。填写邮箱可提高每日免费额度，邮箱只会发送给 MyMemory。"
+            auth_key:
+                label: "MyMemory 密钥（可选）"
+                desc: "仅在你有 MyMemory 账号密钥时填写，否则留空即可。"
+        google_cloud_auth_key:
+            label: "Google Cloud API 密钥"
+            desc: "使用你自己的 Google Cloud Translation API 密钥（费用计入你的 Google Cloud 账号）。使用时请将主界面的{{translator}}改为 Google Cloud API。"
         deepl_auth_key:
             label: "DeepL 授权密匙"
             desc: "在使用的时候,使用时请在主屏幕上通过 DeepL_API 选择 {{translator}}\n※某些语言可能不支持"
@@ -1105,15 +1125,23 @@ config_page:
             model:
                 label: "选择 Whisper Cloud 模型"
                 desc: "选择准确度更高的 whisper-large-v3，或延迟和成本更低的 whisper-large-v3-turbo。"
+        phrase_mode:
+            label: "短语结束"
+            desc: "自动会在你停顿时结束每个短语。手动则使用下方的超时设置。"
+            auto: "自动（自然停顿）"
+            manual: "手动（超时）"
         whisper_weight_type:
             label: "Whisper 模型类型"
             desc: "容量越大的模型精度越高，但会占用更多 CPU/GPU 资源。\n※特别是比 medium 更大的模型，根据 CPU/GPU 性能可能难以使用。"
             model_template: "{{model_name}} 模型 ({{capacity}})"
             recommended_model_template: "{{model_name}} 模型 ({{capacity}}) (推荐)"
         whisper_thai:
-            label: "Whisper Thai 模型"
-            desc: "仅支持泰语的 faster-whisper 模型。请明确选择并下载模型，识别语言固定为泰语。"
+            label: "Whisper Tuning 模型"
+            desc: "针对单一语言微调的 Whisper 模型：泰语，或中文（普通话、台语、粤语）。请选择并下载模型，识别语言跟随该模型。"
             experimental: "实验性"
+            language_thai: "泰语"
+            language_chinese: "中文"
+            recommended: "推荐"
         whisper_decoding_profile:
             label: "Whisper 解码配置"
             desc: "选择 VR 响应速度与解码准确度之间的平衡。"
@@ -1363,6 +1391,10 @@ installer:
     progress_body: "正在准备已验证的文件。可能需要几分钟。"
     error_title: "安装需要处理"
     error_body: "VRCNT 无法完成此步骤。请检查网络连接和可用磁盘空间，然后重试。"
+    error_install_path_foreign: "此文件夹中有不属于 VRCNT 的文件，安装程序没有改动它。请返回并选择一个空文件夹，或新建一个名为 VRCNT 的文件夹。"
+    error_recovery_required: "之前的一次安装中途停止了。为避免丢失数据，安装程序保留了所有副本，但无法自行决定使用哪一个。你的设置和已下载的模型都是安全的。请将下方日志发送给 VRCNT 支持。"
+    error_insufficient_space: "驱动器可用空间不足，无法安装 VRCNT。请释放空间或选择其他驱动器上的文件夹，然后重试。"
+    error_processes_running: "VRCNT 仍在运行。请关闭 VRCNT（包括托盘图标），然后重试。"
     retry: "重试"
     close_return_to_vrcnt: "关闭并返回 VRCNT"
     complete_title: "VRCNT 已准备就绪"

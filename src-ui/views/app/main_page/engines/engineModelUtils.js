@@ -30,6 +30,13 @@ export const WHISPER_GPU_MEMORY_GB = {
     "thai-thonburian-large-v2": 2,
     "thai-thonburian-large-v3-int8": 2,
     "thai-mort666-large-v3-fp16": 2,
+    "breeze-asr-25-int8": 2,
+    "chinese-belle-large-v3-turbo-int8": 1.1,
+    "chinese-belle-large-v3-punct-int8": 2,
+    "chinese-taiwan-small": 0.4,
+    "chinese-breeze-asr-26-taigi-int8": 2,
+    "chinese-cantonese-small": 0.4,
+    "chinese-cantonese-large-v3-turbo": 1.1,
 };
 
 export const WHISPER_PRESETS = [
@@ -77,6 +84,40 @@ export const WHISPER_THAI_PRESETS = [
         decodingProfile: "accurate",
     },
 ];
+
+export const WHISPER_CHINESE_PRESETS = [
+    {
+        id: "fast",
+        candidates: ["chinese-belle-large-v3-turbo-int8"],
+        decodingProfile: "fast",
+    },
+    {
+        id: "balanced",
+        candidates: ["breeze-asr-25-int8"],
+        decodingProfile: "balanced",
+    },
+    {
+        id: "best_accuracy",
+        candidates: ["chinese-belle-large-v3-punct-int8"],
+        decodingProfile: "accurate",
+    },
+];
+
+export const isChineseTunedModel = (modelId = "") => (
+    modelId === "breeze-asr-25-int8" || String(modelId).startsWith("chinese-")
+);
+
+export const getTunedLanguageFamily = (modelId) => (
+    isChineseTunedModel(modelId) ? "chinese" : "thai"
+);
+
+// Whisper Tuning (engine id "Whisper Thai") limits recognition languages to
+// the language of the profile's tuned model; other engines return null.
+export const getTunedLanguageLock = (engine, profile) => (
+    engine === "Whisper Thai"
+        ? getTunedLanguageFamily(profile?.models?.["Whisper Thai"])
+        : null
+);
 
 export const CLOUD_RECOMMENDATIONS = [
     {
@@ -185,10 +226,11 @@ export const getPresetForModel = (modelId) => (
 
 export const MODEL_FILTER_CATEGORIES = [
     { id: "all", labelKey: "main_page.models_hub.filter_all", fallback: "All Models" },
-    { id: "cpu", labelKey: "main_page.models_hub.filter_cpu", fallback: "⚡ CPU Friendly" },
-    { id: "gpu", labelKey: "main_page.models_hub.filter_gpu", fallback: "🚀 GPU Accelerated" },
-    { id: "cloud", labelKey: "main_page.models_hub.filter_cloud", fallback: "☁️ Cloud Zero-Load" },
-    { id: "thai", labelKey: "main_page.models_hub.filter_thai", fallback: "🇹🇭 Thai Specialist" },
+    { id: "cpu", labelKey: "main_page.models_hub.filter_cpu", fallback: "CPU Friendly" },
+    { id: "gpu", labelKey: "main_page.models_hub.filter_gpu", fallback: "GPU Accelerated" },
+    { id: "cloud", labelKey: "main_page.models_hub.filter_cloud", fallback: "Cloud" },
+    { id: "thai", labelKey: "main_page.models_hub.filter_thai", fallback: "Thai Specialist" },
+    { id: "chinese", labelKey: "main_page.models_hub.filter_chinese", fallback: "Chinese Specialist" },
 ];
 
 export const getModelsHubCopyKey = (key) => (
@@ -206,8 +248,18 @@ export const getModelSuitability = (engine, modelId = "") => {
             speed: 3,
             quality: 3,
             tier: "cloud",
-            badge: "☁️ Zero PC Load",
+            badge: "Zero PC Load",
             summary: "Groq-hosted Cloud AI · 0% CPU/VRAM usage",
+        };
+    }
+
+    if (isChineseTunedModel(id)) {
+        return {
+            speed: 2,
+            quality: 3,
+            tier: "chinese",
+            badge: "Chinese Specialist",
+            summary: "Whisper fine-tuned for Mandarin, Taiwanese or Cantonese",
         };
     }
 
@@ -216,7 +268,7 @@ export const getModelSuitability = (engine, modelId = "") => {
             speed: 2,
             quality: 3,
             tier: "thai",
-            badge: "🇹🇭 Thai Specialist",
+            badge: "Thai Specialist",
             summary: "BioDataLab Thonburian fine-tuned for Thai",
         };
     }
@@ -226,7 +278,7 @@ export const getModelSuitability = (engine, modelId = "") => {
             speed: 3,
             quality: 2,
             tier: "cpu",
-            badge: "⚡ CPU Friendly",
+            badge: "CPU Friendly",
             summary: "Low-resource local recognition for CPU runtimes",
         };
     }
@@ -236,7 +288,7 @@ export const getModelSuitability = (engine, modelId = "") => {
             speed: 3,
             quality: 2,
             tier: "cpu",
-            badge: "⚡ CPU Friendly",
+            badge: "CPU Friendly",
             summary: "Ultra-fast response · Lightweight memory footprint",
         };
     }
@@ -246,7 +298,7 @@ export const getModelSuitability = (engine, modelId = "") => {
             speed: 2,
             quality: 2,
             tier: "cpu",
-            badge: "⚖️ CPU / GPU Balanced",
+            badge: "CPU / GPU Balanced",
             summary: "Great balance of accuracy and speech speed",
         };
     }
@@ -255,7 +307,12 @@ export const getModelSuitability = (engine, modelId = "") => {
         speed: 2,
         quality: 3,
         tier: "gpu",
-        badge: "🚀 GPU Recommended",
+        badge: "GPU Recommended",
         summary: "High precision · Best on NVIDIA CUDA GPU",
     };
 };
+
+export const getPhraseModeOptions = (t) => [
+    { id: "auto", title: t("config_page.transcription.phrase_mode.auto") },
+    { id: "manual", title: t("config_page.transcription.phrase_mode.manual") },
+];

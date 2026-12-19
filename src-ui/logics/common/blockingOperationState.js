@@ -1,15 +1,5 @@
-export const BLOCKING_OPERATION_DELAY_MS = 250;
 export const WARM_OPERATION_MS = 5_000;
 export const LONG_OPERATION_MS = 30_000;
-
-const primaryTranslationProvider = (selection) => (
-    Array.isArray(selection) ? selection[0] : selection
-);
-
-export const translationSelectionUsesCTranslate2 = (transition) => (
-    primaryTranslationProvider(transition?.current) === "CTranslate2"
-    || primaryTranslationProvider(transition?.proposed) === "CTranslate2"
-);
 
 export const isPageBlockingOperation = ({ isBlocking, operation }) => (
     isBlocking === true
@@ -20,24 +10,6 @@ export const isPageBlockingOperation = ({ isBlocking, operation }) => (
 export const isInitializationTerminal = (initStatus) => (
     initStatus?.phase === "done" && initStatus?.visible === false
 );
-
-const ACTIVATION_OPERATIONS = [
-    {
-        id: "translation",
-        statusField: "translationStatus",
-        titleKey: "main_page.translation",
-    },
-    {
-        id: "transcription_send",
-        statusField: "transcriptionSendStatus",
-        titleKey: "main_page.transcription_send",
-    },
-    {
-        id: "transcription_receive",
-        statusField: "transcriptionReceiveStatus",
-        titleKey: "main_page.transcription_receive",
-    },
-];
 
 const FAILED_MAIN_FUNCTION_BY_ENDPOINT = new Map([
     ["/set/enable/translation", "translation"],
@@ -66,10 +38,6 @@ export const getBlockingOperationCandidate = ({
     isBackendReady,
     initStatus,
     initProgress,
-    translationStatus,
-    transcriptionSendStatus,
-    transcriptionReceiveStatus,
-    translationSelectionPending = false,
 }) => {
     if (initStatus?.phase === "error") {
         return {
@@ -102,26 +70,7 @@ export const getBlockingOperationCandidate = ({
         };
     }
 
-    for (const operation of ACTIVATION_OPERATIONS) {
-        const status = {
-            translationStatus,
-            transcriptionSendStatus,
-            transcriptionReceiveStatus,
-        }[operation.statusField];
-        const activationPending = status?.state === "pending"
-            && status.data === false;
-        const selectionPending = operation.id === "translation"
-            && translationSelectionPending;
-        if (activationPending || selectionPending) {
-            return {
-                id: operation.id,
-                titleKey: operation.titleKey,
-                delayMs: BLOCKING_OPERATION_DELAY_MS,
-                progress: { kind: "indeterminate" },
-            };
-        }
-    }
-
+    // Main-function activations report progress on their own row instead.
     return null;
 };
 

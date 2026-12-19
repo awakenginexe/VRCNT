@@ -36,7 +36,7 @@ test("Whisper Thai reuses normal Whisper hardware controls with dedicated recomm
     );
 });
 
-test("quick engine tiles keep all engines and clarify Whisper Thai", async () => {
+test("quick engine tiles keep all engines and show Whisper Thai as Whisper Tuning", async () => {
     const optionsUrl = pathToFileURL(
         path.join(
             root,
@@ -59,7 +59,7 @@ test("quick engine tiles keep all engines and clarify Whisper Thai", async () =>
             .map(({ id, label }) => [id, label]),
         [
             ["Whisper", "Whisper\n(CPU/GPU)"],
-            ["Whisper Thai", "Whisper Thai\n(CPU/GPU)"],
+            ["Whisper Thai", "Whisper Tuning\n(CPU/GPU)"],
         ],
     );
 });

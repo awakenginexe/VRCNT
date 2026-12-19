@@ -17,6 +17,7 @@ from speech_recognition import Recognizer, AudioData, AudioFile
 from speech_recognition.exceptions import UnknownValueError
 from datetime import timedelta
 from pyaudiowpatch import get_sample_size, paInt16
+from models.chinese_script import to_traditional_chinese
 from models.pipeline.latest_queue import QueueClosed
 from models.pipeline.pipeline_types import PipelineSource, PipelineStatusEvent
 from .transcription_languages import transcription_lang
@@ -133,6 +134,7 @@ class AudioTranscriber:
         self.phrase_timeout = phrase_timeout
         self.max_phrases = max_phrases
         self.transcript_data: List[Dict[str, Any]] = []
+        self._language_countries: Dict[str, str] = {}
         self.transcript_changed_event = Event()
         self.audio_recognizer = Recognizer()
         self.audio_recognizer.operation_timeout = GOOGLE_RECOGNITION_TIMEOUT_SECONDS
@@ -496,6 +498,10 @@ class AudioTranscriber:
         vad_parameters: Optional[Union[dict, Any]] = None,
         on_audio_consumed: Optional[Callable[[], None]] = None,
     ) -> bool:
+        language_countries: Dict[str, str] = {}
+        for language, country in zip(languages, countries):
+            language_countries.setdefault(language, country)
+        self._language_countries = language_countries
         try:
             if audio_queue.empty():
                 if self.transcription_engine == "Whisper Cloud":
@@ -521,7 +527,9 @@ class AudioTranscriber:
             chunk.captured_at_monotonic,
         )
         final_chunk = chunk
-        if not (
+        # A zero phrase timeout (Auto mode) makes every chunk its own phrase, so
+        # draining would discard all but the last; take them one at a time.
+        if self.phrase_timeout > 0 and not (
             self.transcription_engine in ("Whisper", "Whisper Thai")
             and getattr(audio_queue, "preserve_pending_audio", False)
         ):
@@ -676,15 +684,14 @@ class AudioTranscriber:
                                 audio_trimmed_ms=trimmed_ms,
                             )
 
-                        language_codes = (
-                            ("th",)
-                            if is_thai
-                            else tuple(
-                                code
-                                for language, country in zip(languages[:3], countries[:3])
-                                if (code := _languageCode("Whisper", language, country))
-                            )
+                        language_codes = tuple(
+                            code
+                            for language, country in zip(languages[:3], countries[:3])
+                            if (code := _languageCode(self.transcription_engine, language, country))
                         )
+                        if is_thai:
+                            # Whisper Tuning runs one language: the policy's slot.
+                            language_codes = language_codes[:1] or ("th",)
                         transcription_options = dict(
                             beam_size=_getWhisperBeamSize(
                                 context.whisper_decoding_profile
@@ -708,9 +715,7 @@ class AudioTranscriber:
                         else:
                             inference_result = lease.transcribe(
                                 audio_data,
-                                language="th" if is_thai else (
-                                    language_codes[0] if language_codes else None
-                                ),
+                                language=language_codes[0] if language_codes else None,
                                 **transcription_options,
                             )
                         segments = inference_result.segments
@@ -737,7 +742,12 @@ class AudioTranscriber:
                             return False
 
                         if is_thai:
-                            result_language = "Thai"
+                            result_language = _languageForCode(
+                                self.transcription_engine,
+                                language_codes[0],
+                                languages,
+                                countries,
+                            ) or "Thai"
                             detected_language_probability = getattr(
                                 info,
                                 "language_probability",
@@ -1015,6 +1025,11 @@ class AudioTranscriber:
     def updateTranscript(self, result: dict) -> None:
         source_info = self.audio_sources
         transcript = self.transcript_data
+        result["text"] = to_traditional_chinese(
+            result.get("text", ""),
+            result.get("language"),
+            self._language_countries.get(result.get("language")),
+        )
 
         if source_info["new_phrase"] or len(transcript) == 0:
             if len(transcript) > self.max_phrases:

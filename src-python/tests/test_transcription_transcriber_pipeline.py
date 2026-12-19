@@ -372,11 +372,13 @@ def make_model_config(engine="Whisper", compute_type="auto"):
         SELECTED_SPEAKER_DEVICE="speaker-device",
         MIC_RECORD_TIMEOUT=1,
         MIC_PHRASE_TIMEOUT=3,
+        MIC_PHRASE_MODE="manual",
         MIC_THRESHOLD=100,
         MIC_AUTOMATIC_THRESHOLD=False,
         MIC_MAX_PHRASES=10,
         SPEAKER_RECORD_TIMEOUT=1,
         SPEAKER_PHRASE_TIMEOUT=3,
+        SPEAKER_PHRASE_MODE="manual",
         SPEAKER_THRESHOLD=100,
         SPEAKER_AUTOMATIC_THRESHOLD=False,
         SPEAKER_MAX_PHRASES=10,
@@ -479,6 +481,30 @@ class TranscriberPipelineTests(unittest.TestCase):
         self.assertEqual(len(trimmed), 1)
         self.assertEqual(trimmed[0].audio_trimmed_ms, 1000)
         self.assertNotIn("audio_data", trimmed[0].to_payload())
+
+    def test_auto_phrase_mode_transcribes_each_queued_phrase(self):
+        lease = FakeLease()
+        transcriber = make_transcriber(lease, make_pipeline_context(lease))
+        transcriber.phrase_timeout = 0  # Auto: every queued chunk is a whole phrase.
+        spoken_at = datetime.now(timezone.utc)
+        chunks = queue_with(*(
+            AudioChunk(
+                pcm(1200, samples=(index + 1) * 16000),
+                spoken_at + timedelta(seconds=index),
+                time.perf_counter(),
+            )
+            for index in range(3)
+        ))
+
+        for _ in range(3):
+            self.assertTrue(transcriber.transcribeAudioQueue(
+                chunks, ["English"], ["United States"]
+            ))
+
+        self.assertEqual(
+            [len(call[0]) for call in lease.calls],
+            [1 * 16000, 2 * 16000, 3 * 16000],
+        )
 
     def test_audio_buffer_reports_trimmed_duration(self):
         lease = FakeLease()
@@ -801,6 +827,29 @@ class TranscriberPipelineTests(unittest.TestCase):
         self.assertEqual("th", lease.calls[0][1]["language"])
         self.assertEqual([], lease.restricted_calls)
         self.assertEqual("Thai", transcriber.getTranscript()["language"])
+
+    def test_whisper_tuning_chinese_model_uses_the_chinese_slot_language(self):
+        lease = FakeRestrictedWhisperLease()
+        context = make_pipeline_context(lease)
+        transcriber = make_transcriber(lease, context)
+        transcriber.transcription_engine = "Whisper Thai"
+
+        result = transcriber.transcribeAudioQueue(
+            queue_with(
+                AudioChunk(
+                    pcm(1200),
+                    datetime.now(timezone.utc),
+                    time.perf_counter(),
+                )
+            ),
+            ["Chinese Traditional"],
+            ["Taiwan"],
+        )
+
+        self.assertTrue(result)
+        self.assertEqual("zh", lease.calls[0][1]["language"])
+        self.assertEqual([], lease.restricted_calls)
+        self.assertEqual("Chinese Traditional", transcriber.getTranscript()["language"])
 
     def test_vad_rejected_music_like_audio_never_becomes_a_transcript(self):
         lease = EmptyWhisperLease()
@@ -1295,6 +1344,40 @@ class TranscriberPipelineTests(unittest.TestCase):
         transcript = transcriber.getTranscript()
         self.assertEqual("สวัสดี", transcript["text"])
         self.assertEqual("Thai", transcript["language"])
+
+    def _transcribe_google_once(self, text, languages, countries, winning_code):
+        transcriber = make_non_whisper_transcriber("Google", [], [])
+        transcriber.audio_recognizer = SimpleNamespace(
+            recognize_google=lambda audio, language, with_confidence: (
+                (text, 0.9) if language == winning_code else ("", 0.0)
+            ),
+        )
+        self.assertTrue(transcriber.transcribeAudioQueue(
+            queue_with(AudioChunk(pcm(100), datetime.now(timezone.utc), time.perf_counter())),
+            languages,
+            countries,
+        ))
+        return transcriber.getTranscript()
+
+    def test_chinese_traditional_result_is_converted_to_taiwan_script(self):
+        transcript = self._transcribe_google_once(
+            "软件和网络",
+            ["Chinese Simplified", "Chinese Traditional"],
+            ["China", "Taiwan"],
+            "cmn-Hant-TW",
+        )
+        self.assertEqual("Chinese Traditional", transcript["language"])
+        self.assertEqual("軟體和網路", transcript["text"])
+
+    def test_chinese_simplified_result_is_left_unchanged(self):
+        transcript = self._transcribe_google_once(
+            "软件和网络",
+            ["Chinese Simplified", "Chinese Traditional"],
+            ["China", "Taiwan"],
+            "cmn-Hans-CN",
+        )
+        self.assertEqual("Chinese Simplified", transcript["language"])
+        self.assertEqual("软件和网络", transcript["text"])
 
     def test_google_equal_confidence_uses_profile_slot_order(self):
         transcriber = make_non_whisper_transcriber("Google", [], [])

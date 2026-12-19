@@ -266,6 +266,32 @@ export const SETTINGS_ARRAY = [
         logics_template_id: "get_set_delete",
         base_endpoint_name: "deepl_auth_key",
     },
+    // Google Cloud Translation
+    {
+        Category: "Translation",
+        Base_Name: "GoogleCloudAuthKey",
+        default_value: "",
+        ui_template_id: "input",
+        logics_template_id: "get_set_delete",
+        base_endpoint_name: "google_cloud_auth_key",
+    },
+    // MyMemory (both optional)
+    {
+        Category: "Translation",
+        Base_Name: "MyMemoryEmail",
+        default_value: "",
+        ui_template_id: "input",
+        logics_template_id: "get_set_delete",
+        base_endpoint_name: "mymemory_email",
+    },
+    {
+        Category: "Translation",
+        Base_Name: "MyMemoryAuthKey",
+        default_value: "",
+        ui_template_id: "input",
+        logics_template_id: "get_set_delete",
+        base_endpoint_name: "mymemory_auth_key",
+    },
     // Plamo
     {
         Category: "Translation",
@@ -487,6 +513,14 @@ export const SETTINGS_ARRAY = [
     // Mic
     {
         Category: "Transcription",
+        Base_Name: "MicPhraseMode",
+        default_value: "auto",
+        ui_template_id: "select",
+        logics_template_id: "get_set",
+        base_endpoint_name: "mic_phrase_mode",
+    },
+    {
+        Category: "Transcription",
         Base_Name: "MicRecordTimeout",
         default_value: 0,
         ui_template_id: "slider",
@@ -518,6 +552,14 @@ export const SETTINGS_ARRAY = [
         base_endpoint_name: "mic_word_filter",
     },
     // Speaker
+    {
+        Category: "Transcription",
+        Base_Name: "SpeakerPhraseMode",
+        default_value: "auto",
+        ui_template_id: "select",
+        logics_template_id: "get_set",
+        base_endpoint_name: "speaker_phrase_mode",
+    },
     {
         Category: "Transcription",
         Base_Name: "SpeakerRecordTimeout",
