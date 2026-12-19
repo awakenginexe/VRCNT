@@ -13,13 +13,13 @@
 </p>
 
 <p align="center">
-  <a data-virustotal-file="VRCNT.Setup.exe" href="https://www.virustotal.com/gui/file/cc5bb50984206c8d5882c493094952ea547a87f7d182e061bd1de5cd37601427">
+  <a data-virustotal-file="VRCNT.Setup.exe" href="https://www.virustotal.com/gui/file/1aa30488f3d71bf9fd73e591654e993986bef8e6b7f84e1dfba36c33fdba8213">
     <img alt="VirusTotal scan for VRCNT.Setup.exe" src="Readme/VirusTotal-Setup.svg" />
   </a>
-  <a data-virustotal-file="VRCNT.exe" href="https://www.virustotal.com/gui/file/944b13fa6f4bd0a77b19d3017ca513c1843b0cc180a8b3ea7a615d78e9d999b9">
+  <a data-virustotal-file="VRCNT.exe" href="https://www.virustotal.com/gui/file/6142f316be378d56af96e6a7d45aac23706c8dce1a1d5c884769e42ee92679b1">
     <img alt="VirusTotal scan for VRCNT.exe" src="Readme/VirusTotal-VRCNT.svg" />
   </a>
-  <a data-virustotal-file="VRCNT-backend.exe" href="https://www.virustotal.com/gui/file/2d78f73450fbd37dc12b2823b160a3abce559cbfe0bb48ab75c6c4ed495e00cc">
+  <a data-virustotal-file="VRCNT-backend.exe" href="https://www.virustotal.com/gui/file/8279f533282dba47af8a85d9caa6427c1a17412ecf61704efe8f4111b9f6b259">
     <img alt="VirusTotal scan for VRCNT-backend.exe" src="Readme/VirusTotal-backend.svg" />
   </a>
 </p>
