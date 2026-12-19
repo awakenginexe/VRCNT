@@ -302,6 +302,8 @@ jobs:
             if ($httpStatus -match '^HTTP/\S+\s+404(?:\s|$)') {
               $releaseBody = $null
               $releaseExists = $false
+              # The expected 404 leaves gh's exit code 1, which Actions' pwsh wrapper would return.
+              $global:LASTEXITCODE = 0
             } else {
               throw 'Could not resolve the GitHub Release notes; the release API did not report HTTP 404.'
             }

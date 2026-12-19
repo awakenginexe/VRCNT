@@ -360,3 +360,52 @@ test("variant multipart splitter creates variable parts and a schema-two combine
         fs.rmSync(tempDirectory, { recursive: true, force: true });
     }
 });
+
+test("release notes step succeeds when no release exists for the tag yet", () => {
+    const lines = workflow.split(/\r?\n/);
+    const start = lines.findIndex((line) => line.includes("name: Resolve release notes"));
+    const runLine = lines.findIndex((line, index) => index > start && /^\s{8}run:\s*\|\s*$/.test(line));
+    const block = [];
+    for (const line of lines.slice(runLine + 1)) {
+        if (line.trim() && !line.startsWith("          ")) break;
+        block.push(line.startsWith("          ") ? line.slice(10) : "");
+    }
+    const tempDirectory = fs.mkdtempSync(path.join(os.tmpdir(), "vrcnt-release-notes-"));
+    try {
+        // gh stub: no release (view fails), API answers 404, both exit 1 like the real CLI.
+        const stub = [
+            "function gh {",
+            "  $global:LASTEXITCODE = 1",
+            "  if ($args[0] -eq 'api') { 'HTTP/2.0 404 Not Found'; '{\"message\":\"Not Found\"}' } else { 'release not found' }",
+            "}",
+        ].join("\n");
+        const scriptPath = path.join(tempDirectory, "step.ps1");
+        fs.writeFileSync(scriptPath, `${stub}\n${block.join("\n")}`);
+        const githubEnv = path.join(tempDirectory, "env");
+        const githubOutput = path.join(tempDirectory, "output");
+        fs.writeFileSync(githubEnv, "");
+        fs.writeFileSync(githubOutput, "");
+        // Same wrapper GitHub Actions uses for `shell: pwsh`.
+        const command = `. '${scriptPath}'; if ((Test-Path -LiteralPath variable:\\LASTEXITCODE)) { exit $LASTEXITCODE }`;
+        const result = spawnSync("pwsh", ["-NoProfile", "-NonInteractive", "-Command", command], {
+            encoding: "utf8",
+            env: {
+                ...process.env,
+                RUNNER_TEMP: tempDirectory,
+                GITHUB_ENV: githubEnv,
+                GITHUB_OUTPUT: githubOutput,
+                RELEASE_TAG: "v9.9.9",
+                RELEASE_REPOSITORY: "awakenginexe/VRCNT",
+                VERSION: "9.9.9",
+                INSTALLER_NAME: "VRCNT_9.9.9_Setup.exe",
+                PACKAGE_MANIFEST_NAME: "package-manifest.json",
+                HASHES_NAME: "SHA256SUMS.txt",
+            },
+        });
+        assert.equal(result.status, 0, `step failed:\n${result.stdout}\n${result.stderr}`);
+        assert.match(fs.readFileSync(githubOutput, "utf8"), /release_exists=false/);
+        assert.match(fs.readFileSync(path.join(tempDirectory, "vrcnt-release-notes.md"), "utf8"), /VRCNT 9\.9\.9/);
+    } finally {
+        fs.rmSync(tempDirectory, { recursive: true, force: true });
+    }
+});
