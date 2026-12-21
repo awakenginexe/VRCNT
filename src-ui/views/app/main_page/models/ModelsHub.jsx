@@ -363,7 +363,6 @@ export const ModelsHub = () => {
                                 }}
                                 status={candidate}
                                 suitability={suitability}
-                                isRecommended={candidate?.recommended === true}
                                 onAction={() => handleModelAction("Whisper Thai", modelId)}
                                 onCancel={(id) => group?.cancel(id)}
                                 actionDisabled={!candidate || group?.statuses.some((status) => status?.is_pending === true)}

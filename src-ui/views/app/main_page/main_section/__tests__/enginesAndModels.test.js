@@ -162,6 +162,8 @@ test("model hub keeps recommendations on preset cards without the automatic mode
     assert.doesNotMatch(models, /main_page\.models_hub\.automatic_label/);
     assert.match(models, /isRecommended=\{recommendation\.presetId === preset\.id\}/);
     assert.match(models, /data-recommended=\{isRecommended\}/);
+    // Language-tuned models are not a general recommendation for every user.
+    assert.doesNotMatch(models, /isRecommended=\{candidate\?\.recommended/);
     assert.match(models, /WHISPER_THAI_PRESETS/);
     assert.match(models, /CLOUD_RECOMMENDATIONS/);
     assert.match(models, /CPU_RECOMMENDATIONS/);
