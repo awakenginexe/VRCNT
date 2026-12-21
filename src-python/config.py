@@ -1261,7 +1261,7 @@ class Config:
 
     def init_config(self):
         # Read Only
-        self._VERSION = "6.3.0"
+        self._VERSION = "6.4.0"
         if getattr(sys, 'frozen', False):
             self._PATH_LOCAL = os_path.dirname(sys.executable)
         else:

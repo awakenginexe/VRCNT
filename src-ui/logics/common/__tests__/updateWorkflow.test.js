@@ -21,7 +21,8 @@ test("Windows release names are explicit and the backend sidecar is VRCNT-brande
     assert.match(releaseScript, /REQUIRED_PAYLOAD_FILES = \("VRCNT\.exe", "VRCNT-backend\.exe", "VRCNT\.runtime\.json"\)/);
     assert.match(navigation, /updateOpenedQuickSetting\("update_software"\)/);
     assert.match(navigation, /className=\{styles\.update_button\}/);
-    assert.match(navigation, /main_page\.quick_setting_latest/);
+    assert.match(navigation, /main_page\.quick_setting_update/);
+    assert.match(navigation, /`v\$\{packageInfo\.version\}`/);
     assert.match(navigationStyles, /\.update_button/);
 
     for (const locale of ["en", "ja", "ko", "th", "zh-Hans", "zh-Hant"]) {

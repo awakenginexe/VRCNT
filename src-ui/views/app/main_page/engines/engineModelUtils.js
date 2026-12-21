@@ -239,14 +239,68 @@ export const getModelsHubCopyKey = (key) => (
         : `main_page.models_hub.${key ?? ""}`
 );
 
-export const getModelSuitability = (engine, modelId = "") => {
+export const MODEL_RATING_MAX = 5;
+
+// Relative [speed, accuracy] on a 1-5 scale. Model size sets the base
+// (tiny > small > medium/turbo > large for speed, the reverse for accuracy);
+// within a family the preset order (fast < balanced < best) breaks ties,
+// e.g. FP16 or accurate-decoding presets rank slower and more accurate.
+// These are rankings for picking a model, not benchmark results.
+const WHISPER_MODEL_RATINGS = {
+    "tiny": [5, 1],
+    "base": [5, 1],
+    "small": [4, 2],
+    "medium": [3, 3],
+    "large-v3-turbo-int8": [4, 3],
+    "large-v3-turbo": [3, 4],
+    "large-v1": [2, 3],
+    "large-v2": [2, 4],
+    "large-v3": [2, 5],
+    "thai-thonburian-small": [4, 2],
+    "thai-thonburian-medium": [3, 3],
+    "thai-thonburian-distilled-large-v3": [3, 3],
+    "thai-thonburian-large-v2": [2, 4],
+    "thai-thonburian-large-v3-int8": [2, 4],
+    "thai-mort666-large-v3-fp16": [1, 5],
+    "chinese-taiwan-small": [4, 2],
+    "chinese-cantonese-small": [4, 2],
+    "chinese-belle-large-v3-turbo-int8": [4, 3],
+    "chinese-cantonese-large-v3-turbo": [3, 3],
+    "breeze-asr-25-int8": [2, 4],
+    "chinese-breeze-asr-26-taigi-int8": [2, 4],
+    "chinese-belle-large-v3-punct-int8": [1, 5],
+};
+
+export const getModelRatings = (engine, modelId = "") => {
+    const id = (modelId || "").toLowerCase();
+    const eng = (engine || "").toLowerCase();
+    const rate = ([speed, quality]) => ({ speed, quality });
+
+    if (WHISPER_MODEL_RATINGS[id]) return rate(WHISPER_MODEL_RATINGS[id]);
+    if (eng === "whisper cloud" || id.startsWith("whisper-large")) {
+        return rate(id.includes("turbo") ? [5, 4] : [4, 5]);
+    }
+    if (eng === "google" || eng === "bing" || eng.includes("cloud") || id.includes("cloud")) return rate([4, 3]);
+    if (eng.includes("vosk") || id.includes("vosk")) return rate(id.includes("large") ? [3, 3] : [5, 2]);
+    if (eng.includes("sensevoice") || id.includes("sensevoice")) return rate(id.includes("fp32") ? [4, 3] : [5, 3]);
+    if (id.includes("600m") || id.includes("0.6b")) return rate([3, 3]);
+    if (id.includes("tiny") || id.includes("base")) return rate([5, 1]);
+    if (id.includes("small")) return rate([4, 2]);
+    if (id.includes("medium") || id.includes("turbo") || id.includes("distil")) return rate([3, 3]);
+    return rate([2, 4]);
+};
+
+export const getModelSuitability = (engine, modelId = "") => ({
+    ...getModelBadge(engine, modelId),
+    ...getModelRatings(engine, modelId),
+});
+
+const getModelBadge = (engine, modelId = "") => {
     const id = (modelId || "").toLowerCase();
     const eng = (engine || "").toLowerCase();
 
     if (eng.includes("cloud") || eng === "google" || eng === "bing" || id.includes("cloud")) {
         return {
-            speed: 3,
-            quality: 3,
             tier: "cloud",
             badge: "Zero PC Load",
             summary: "Groq-hosted Cloud AI · 0% CPU/VRAM usage",
@@ -255,8 +309,6 @@ export const getModelSuitability = (engine, modelId = "") => {
 
     if (isChineseTunedModel(id)) {
         return {
-            speed: 2,
-            quality: 3,
             tier: "chinese",
             badge: "Chinese Specialist",
             summary: "Whisper fine-tuned for Mandarin, Taiwanese or Cantonese",
@@ -265,8 +317,6 @@ export const getModelSuitability = (engine, modelId = "") => {
 
     if (eng.includes("thai") || id.includes("thai")) {
         return {
-            speed: 2,
-            quality: 3,
             tier: "thai",
             badge: "Thai Specialist",
             summary: "BioDataLab Thonburian fine-tuned for Thai",
@@ -275,8 +325,6 @@ export const getModelSuitability = (engine, modelId = "") => {
 
     if (eng.includes("vosk") || eng.includes("sensevoice") || id.includes("vosk") || id.includes("sensevoice")) {
         return {
-            speed: 3,
-            quality: 2,
             tier: "cpu",
             badge: "CPU Friendly",
             summary: "Low-resource local recognition for CPU runtimes",
@@ -285,8 +333,6 @@ export const getModelSuitability = (engine, modelId = "") => {
 
     if (id.includes("tiny") || id.includes("base") || id.includes("small-") || id === "sensevoice-small-int8") {
         return {
-            speed: 3,
-            quality: 2,
             tier: "cpu",
             badge: "CPU Friendly",
             summary: "Ultra-fast response · Lightweight memory footprint",
@@ -295,8 +341,6 @@ export const getModelSuitability = (engine, modelId = "") => {
 
     if (id.includes("small") || id.includes("600m")) {
         return {
-            speed: 2,
-            quality: 2,
             tier: "cpu",
             badge: "CPU / GPU Balanced",
             summary: "Great balance of accuracy and speech speed",
@@ -304,8 +348,6 @@ export const getModelSuitability = (engine, modelId = "") => {
     }
 
     return {
-        speed: 2,
-        quality: 3,
         tier: "gpu",
         badge: "GPU Recommended",
         summary: "High precision · Best on NVIDIA CUDA GPU",

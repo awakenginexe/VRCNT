@@ -228,34 +228,32 @@
     font-weight: 880;
 }
 
-.model_facts {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.6rem;
-    margin: 1rem 0;
-}
-
-.model_facts div {
-    min-width: 0;
-    border-radius: 0.6rem;
-    padding: 0.65rem 0.75rem;
-    background: rgba(255, 255, 255, 0.035);
-}
-
-.model_facts dt {
+.card_header .model_id {
+    margin-top: 0.15rem;
     color: var(--dark_400_color);
+    font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
     font-size: 0.9rem;
-    font-weight: 800;
+    font-weight: 500;
+    overflow-wrap: anywhere;
 }
 
-.model_facts dd {
-    overflow: hidden;
-    margin: 0.22rem 0 0;
-    color: var(--dark_150_color);
+.ratings {
+    display: grid;
+    gap: 0.4rem;
+    margin-top: 0.85rem;
+}
+
+.model_meta {
+    min-height: 1.3rem;
+    margin: 0.85rem 0 1rem;
+    color: var(--dark_250_color);
     font-size: 0.9rem;
-    font-weight: 750;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+
+    &[data-installed="true"] {
+        color: #8df1cc;
+    }
 }
 
 .download_progress {

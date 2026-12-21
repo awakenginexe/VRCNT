@@ -148,7 +148,7 @@ test.after(async () => {
     await viteServer?.close();
 });
 
-test("the rendered badge shows Ready and Loading states", () => {
+test("the rendered badge hides when Ready and shows Loading", () => {
     const readyMarkup = renderWithI18n(createElement(LiveTranscriptionReadinessBadge, {
         readiness: { state: "ready", missing: [] },
     }));
@@ -156,9 +156,8 @@ test("the rendered badge shows Ready and Loading states", () => {
         readiness: { state: "loading", missing: [] },
     }));
 
-    assert.match(readyMarkup, /role="status"/);
-    assert.match(readyMarkup, /data-state="ready"/);
-    assert.match(readyMarkup, /Ready \(live localized\)/);
+    assert.equal(readyMarkup, "");
+    assert.match(loadingMarkup, /role="status"/);
     assert.match(loadingMarkup, /data-state="loading"/);
     assert.match(loadingMarkup, /Loading \(live localized\)/);
 });

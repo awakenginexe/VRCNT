@@ -10,6 +10,8 @@ import {
     useStore_SelectedConfigTabId,
 } from "@store";
 import { useIsOpenedConfigPage, usePipelineStatus, useSoftwareVersion } from "@logics_common";
+import { useMainFunction } from "@logics_main";
+import packageInfo from "@root/package.json";
 import { selectAudioBacklogProgress, selectPipelineStatusSummary } from "@logics_common/pipelineStatusUtils.js";
 import {
     canNavigateDuringOnboarding,
@@ -67,6 +69,11 @@ export const LiveWeaveNavigation = () => {
         [currentPipelineStatus.data],
     );
     const hasQueuedAudio = audioBacklog.some(({ total }) => total > 1);
+    const { currentTranscriptionSendStatus, currentTranscriptionReceiveStatus } = useMainFunction();
+    const isSessionRunning = currentTranscriptionSendStatus.data === true || currentTranscriptionReceiveStatus.data === true;
+    const sessionHealth = summary.health === "error" ? "error" : (hasQueuedAudio ? "backlog" : summary.health);
+    // Idle pipeline reports "healthy"; only show the pill while a session runs or something needs attention.
+    const showSessionHealth = isSessionRunning || sessionHealth !== "healthy";
     const [runtime, setRuntime] = useState(getCachedRuntimeState);
 
     useEffect(() => {
@@ -161,9 +168,10 @@ export const LiveWeaveNavigation = () => {
                 })}
             </nav>
             <div className={styles.utility_area}>
-                <span
+                {showSessionHealth && <span
                     className={styles.session_health}
-                    data-health={summary.health === "error" ? "error" : (hasQueuedAudio ? "backlog" : summary.health)}
+                    role="status"
+                    data-health={sessionHealth}
                 >
                     {audioBacklog.length > 0 ? (
                         <span className={styles.backlog_status}>
@@ -188,18 +196,16 @@ export const LiveWeaveNavigation = () => {
                             ? t("main_page.live_weave.session_live")
                             : t(`main_page.pipeline_status.${summary.health}`)
                     )}
-                </span>
+                </span>}
                 <button
                     type="button"
                     className={styles.update_button}
                     data-update-available={hasUpdateAvailable}
                     onClick={() => updateOpenedQuickSetting("update_software")}
                 >
-                    {t(
-                        hasUpdateAvailable
-                            ? "main_page.quick_setting_update"
-                            : "main_page.quick_setting_latest",
-                    )}
+                    {hasUpdateAvailable
+                        ? t("main_page.quick_setting_update")
+                        : `v${packageInfo.version}`}
                 </button>
                 <DesktopOverlayButton forceCompact />
             </div>
