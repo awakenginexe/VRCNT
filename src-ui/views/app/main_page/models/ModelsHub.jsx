@@ -22,6 +22,7 @@ import {
     CPU_RECOMMENDATIONS,
     getModelSuitability,
     MODEL_RATING_MAX,
+    WHISPER_GPU_MEMORY_GB,
     getModelsHubCopyKey,
     MODEL_FILTER_CATEGORIES,
 } from "../engines/engineModelUtils";
@@ -89,22 +90,13 @@ const TUNED_PRESET_GROUPS = [
     { key: "chinese", presets: WHISPER_CHINESE_PRESETS, copy: CHINESE_PRESET_COPY },
 ];
 
-const getStatusLabel = (downloadState, t) => {
-    if (downloadState === "installed") return t("main_page.models_hub.installed");
-    if (downloadState === "cancelling") return t("main_page.models_hub.cancelling_download");
-    if (downloadState === "preparing") return t("main_page.models_hub.preparing_download");
-    if (downloadState === "downloading") return t("main_page.models_hub.downloading");
-    if (downloadState === "failed") return t("main_page.models_hub.download_failed");
-    if (downloadState === "unavailable") return t("main_page.models_hub.model_unavailable");
-    return t("main_page.models_hub.download_needed");
-};
-
 const RecommendationCard = ({
     t,
     definition,
     status,
     suitability,
     isRecommended = false,
+    isCuda = false,
     onAction,
     onCancel,
     actionLabel,
@@ -115,6 +107,12 @@ const RecommendationCard = ({
     const isCancelling = downloadState === "cancelling";
     const isUnavailable = downloadState === "unavailable";
     const hasModelStatus = Boolean(status);
+    const gpuMemoryGb = isCuda ? WHISPER_GPU_MEMORY_GB[definition.modelId] : undefined;
+    const meta = [
+        status?.capacity,
+        gpuMemoryGb && t("main_page.engines_workspace.model_gpu_memory", { size: gpuMemoryGb }),
+        downloadState === "installed" && hasModelStatus && t("main_page.models_hub.installed"),
+    ].filter(Boolean);
 
     return (
         <article
@@ -127,33 +125,21 @@ const RecommendationCard = ({
             <header className={styles.card_header}>
                 <div>
                     <h2>{t(getModelsHubCopyKey(definition.titleKey))}</h2>
+                    {definition.modelId && <p className={styles.model_id}>{definition.modelId}</p>}
                     <p>{t(getModelsHubCopyKey(definition.detailKey))}</p>
                 </div>
                 {isRecommended && <span className={styles.recommended_badge}>{t("main_page.models_hub.recommended")}</span>}
             </header>
             <div className={styles.suitability_chips}>
                 <span className={styles.suit_badge} data-tier={suitability.tier}>{suitability.badge}</span>
+            </div>
+            <div className={styles.ratings}>
                 <RatingMeter label="Speed" value={suitability.speed} max={MODEL_RATING_MAX} />
                 <RatingMeter label="Accuracy" value={suitability.quality} max={MODEL_RATING_MAX} />
             </div>
-            <dl className={styles.model_facts}>
-                <div>
-                    <dt>{t("main_page.models_hub.model_label")}</dt>
-                    <dd>{definition.modelId ?? t(`main_page.models_hub.${definition.modelLabelKey ?? "language_specific_model"}`)}</dd>
-                </div>
-                <div>
-                    <dt>{t("main_page.models_hub.download_size")}</dt>
-                    <dd>{status?.capacity ?? (hasModelStatus ? t("main_page.models_hub.size_not_available") : t("main_page.models_hub.not_applicable"))}</dd>
-                </div>
-                <div>
-                    <dt>{t("main_page.models_hub.profile_label")}</dt>
-                    <dd>{definition.profile ?? t("main_page.models_hub.local_runtime")}</dd>
-                </div>
-                <div>
-                    <dt>{t("main_page.models_hub.status_label")}</dt>
-                    <dd>{definition.statusKey ? t(`main_page.models_hub.${definition.statusKey}`) : getStatusLabel(downloadState, t)}</dd>
-                </div>
-            </dl>
+            <p className={styles.model_meta} data-installed={downloadState === "installed" && hasModelStatus}>
+                {meta.join(" · ")}
+            </p>
             {hasModelStatus && (
                 <ModelDownloadProgress status={status} onCancel={() => onCancel?.(status.id)} />
             )}
@@ -338,6 +324,7 @@ export const ModelsHub = () => {
                                 }}
                                 status={candidate}
                                 suitability={suitability}
+                                isCuda={selectedDevice?.device === "cuda"}
                                 isRecommended={recommendation.presetId === preset.id}
                                 onAction={() => handleModelAction("Whisper", modelId)}
                                 onCancel={(id) => cancelDownloadWhisperWeightTypeStatus(id)}
@@ -364,6 +351,7 @@ export const ModelsHub = () => {
                                 }}
                                 status={candidate}
                                 suitability={suitability}
+                                isCuda={selectedDevice?.device === "cuda"}
                                 onAction={() => handleModelAction("Whisper Thai", modelId)}
                                 onCancel={(id) => group?.cancel(id)}
                                 actionDisabled={!candidate || group?.statuses.some((status) => status?.is_pending === true)}
@@ -384,6 +372,7 @@ export const ModelsHub = () => {
                                 definition={definition}
                                 status={status}
                                 suitability={suitability}
+                                isCuda={selectedDevice?.device === "cuda"}
                                 onAction={() => definition.languageSpecific
                                     ? openAdvancedModels(definition.engine)
                                     : handleModelAction(definition.engine, definition.modelId)}
@@ -404,6 +393,7 @@ export const ModelsHub = () => {
                                 t={t}
                                 definition={definition}
                                 suitability={suitability}
+                                isCuda={selectedDevice?.device === "cuda"}
                                 onAction={() => definition.engine === "Whisper Cloud" && !cloudConfigured
                                     ? openAdvanced()
                                     : updateExperienceRoute("live")}
