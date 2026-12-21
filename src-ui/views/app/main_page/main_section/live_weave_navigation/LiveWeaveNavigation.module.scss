@@ -191,6 +191,22 @@
         background: color-mix(in srgb, var(--success_bc_color) 16%, var(--surface_2_color));
         color: var(--success_bc_color);
     }
+
+    // Up to date: quiet version text, not a call to action.
+    &[data-update-available="false"] {
+        min-width: 0;
+        border-color: transparent;
+        background: transparent;
+        color: var(--dark_400_color);
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+
+        &:hover {
+            border-color: transparent;
+            background: var(--surface_2_color);
+            color: var(--dark_150_color);
+        }
+    }
 }
 
 .utility_area {
@@ -218,6 +234,23 @@
     font-weight: 850;
     white-space: nowrap;
     text-align: center;
+
+    // Running and healthy: a status line with a dot, so it does not read as a button.
+    &[data-health="healthy"] {
+        gap: 0.5rem;
+        min-width: 0;
+        border-color: transparent;
+        background: transparent;
+
+        &::before {
+            content: "";
+            width: 0.55rem;
+            height: 0.55rem;
+            border-radius: 50%;
+            background: var(--success_bc_color);
+            box-shadow: 0 0 0 0.2rem color-mix(in srgb, var(--success_bc_color) 22%, transparent);
+        }
+    }
 
     &[data-health="slow"] {
         border-color: color-mix(in srgb, var(--warning_color) 46%, transparent);

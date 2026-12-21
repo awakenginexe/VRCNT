@@ -36,6 +36,8 @@ export const LiveTranscriptionReadinessBadge = ({ readiness }) => {
             return detail;
         },
     });
+    // Ready is the normal state: stay quiet and only surface loading or problems.
+    if (presentation.state === "ready") return null;
     return (
         <div className={styles.badge} role="status" data-state={presentation.state}>
             <span className={styles.label}>
