@@ -46,6 +46,29 @@ test("Chinese presets, VRAM and badges cover the Chinese models", async () => {
     assert.equal(utils.getModelSuitability("Whisper Thai", "thai-thonburian-small").tier, "thai");
 });
 
+test("speed and accuracy ratings follow model size within each preset family", async () => {
+    const utils = await load("src-ui", "views", "app", "main_page", "engines", "engineModelUtils.js");
+    const families = {
+        whisper: utils.WHISPER_PRESETS,
+        thai: utils.WHISPER_THAI_PRESETS,
+        chinese: utils.WHISPER_CHINESE_PRESETS,
+    };
+    for (const [name, presets] of Object.entries(families)) {
+        const ratings = presets.map((preset) => utils.getModelRatings("Whisper", preset.candidates[0]));
+        for (let index = 1; index < ratings.length; index += 1) {
+            assert.ok(ratings[index].quality > ratings[index - 1].quality, `${name} accuracy rises at ${index}`);
+            assert.ok(ratings[index].speed <= ratings[index - 1].speed, `${name} speed does not rise at ${index}`);
+        }
+        for (const { speed, quality } of ratings) {
+            assert.ok(speed >= 1 && speed <= utils.MODEL_RATING_MAX && quality >= 1 && quality <= utils.MODEL_RATING_MAX);
+        }
+    }
+    assert.notDeepEqual(
+        utils.getModelRatings("Whisper Thai", "thai-thonburian-small"),
+        utils.getModelRatings("Whisper Thai", "thai-mort666-large-v3-fp16"),
+    );
+});
+
 test("the recognition-language lock follows the profile's tuned model", async () => {
     const { getTunedLanguageLock } = await load("src-ui", "views", "app", "main_page", "engines", "engineModelUtils.js");
     const profile = (model) => ({ models: { "Whisper Thai": model } });

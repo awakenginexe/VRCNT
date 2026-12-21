@@ -21,6 +21,7 @@ import {
     CLOUD_RECOMMENDATIONS,
     CPU_RECOMMENDATIONS,
     getModelSuitability,
+    MODEL_RATING_MAX,
     getModelsHubCopyKey,
     MODEL_FILTER_CATEGORIES,
 } from "../engines/engineModelUtils";
@@ -132,8 +133,8 @@ const RecommendationCard = ({
             </header>
             <div className={styles.suitability_chips}>
                 <span className={styles.suit_badge} data-tier={suitability.tier}>{suitability.badge}</span>
-                <RatingMeter label="Speed" value={suitability.speed} max={3} />
-                <RatingMeter label="Accuracy" value={suitability.quality} max={3} />
+                <RatingMeter label="Speed" value={suitability.speed} max={MODEL_RATING_MAX} />
+                <RatingMeter label="Accuracy" value={suitability.quality} max={MODEL_RATING_MAX} />
             </div>
             <dl className={styles.model_facts}>
                 <div>
@@ -438,8 +439,8 @@ export const ModelsHub = () => {
                                             </div>
                                             <div className={styles.model_specs_row}>
                                                 <span>{status.capacity ?? t("main_page.models_hub.size_not_available")}</span>
-                                                <RatingMeter label="Speed" value={suit.speed} max={3} />
-                                                <RatingMeter label="Accuracy" value={suit.quality} max={3} />
+                                                <RatingMeter label="Speed" value={suit.speed} max={MODEL_RATING_MAX} />
+                                                <RatingMeter label="Accuracy" value={suit.quality} max={MODEL_RATING_MAX} />
                                             </div>
                                             {(isDownloading || isCancelling) && (
                                                 <ModelDownloadProgress
